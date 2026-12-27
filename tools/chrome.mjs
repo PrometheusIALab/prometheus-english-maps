@@ -77,6 +77,17 @@ export async function launch() {
         },
       };
     },
+    /** Corta la red también para los service workers, que no heredan el corte de la página. */
+    async workersOffline() {
+      const { targetInfos } = await send('Target.getTargets');
+      const sw = targetInfos.filter((t) => t.type === 'service_worker');
+      for (const t of sw) {
+        const { sessionId } = await send('Target.attachToTarget', { targetId: t.targetId, flatten: true });
+        await send('Network.enable', {}, sessionId);
+        await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }, sessionId);
+      }
+      return sw.length;
+    },
     async close() {
       await send('Browser.close').catch(() => {});
       await Promise.race([new Promise((r) => proc.once('exit', r)), sleep(3000)]);

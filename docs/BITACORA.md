@@ -1,5 +1,24 @@
 # Bitácora
 
+## 27/12/2026 · Publicación (v0.1.1) · Claude Code
+
+**Pedido de Edu:** publicar la biblioteca en Cloudflare, en `english-maps.prometheusialab.com`.
+
+**Qué se hizo**
+- `npx wrangler deploy` desde `main`, con la sesión de Wrangler que ya tenía la notebook. Se creó el Worker `prometheus-english-maps` con el dominio propio; `workers.dev` quedó apagado (404).
+- Al verificar en línea apareció el script de estadísticas de Cloudflare (`cloudflareinsights`), que se inserta solo en el dominio. La CSP ya lo bloqueaba. Se agregó `Cache-Control: no-transform` en las páginas (`src/_headers`) y dejó de insertarse. No se tocó la configuración de la cuenta. Si se suma una página nueva, agregar su ruta ahí.
+- `tools/verificar-publicado.mjs` (nuevo) y una prueba más en `test/sitio.test.mjs`.
+
+**Verificación en el sitio publicado:** los 66 PDF coinciden con el SHA original; las 66 fichas muestran créditos; cabeceras, 404 y licencias; filtro, guardado, apertura sin conexión y aviso en Chrome con ancho de celular emulado; consola sin errores.
+
+**No se probó:** celular físico, Safari, Firefox ni impresión en papel.
+
+**Pendientes, en orden** (reemplaza la lista de la entrada anterior)
+1. Edu prueba el sitio en su celular, incluido «Guardar sin conexión» en modo avión.
+2. Con su aprobación del piloto, agregar la tarjeta en el portal Academy y el enlace desde Technical English.
+3. Conectar este repositorio con Cloudflare (Workers, Settings, Builds) para que un push a `main` publique solo. Hasta entonces, `npx wrangler deploy`.
+4. Fase 2: solo con aprobación y presupuesto.
+
 ## 27/12/2026 · Fase 1: biblioteca (v0.1.0) · Claude Code
 
 **Pedido de Edu:** ejecutar la fase 1 de [ENCARGO-FASE-1.md](ENCARGO-FASE-1.md) con el paquete semilla v0.1, respetar licencias y dejar el prototipo probado en `main`, sin ramas sueltas.

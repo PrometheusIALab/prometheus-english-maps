@@ -2,7 +2,7 @@
 
 Biblioteca gratuita de 66 mapas de gramática inglesa en PDF, del A1 al C2. Se puede buscar, filtrar por nivel, ver, imprimir, descargar y guardar cada lámina para usarla sin conexión.
 
-**Estado:** v0.1.0, prototipo de la fase 1 probado en local. **Todavía no está publicado**: espera la aprobación de Edu.
+**Sitio:** https://english-maps.prometheusialab.com · v0.1.1, fase 1 publicada el 27/12/2026 con la aprobación de Edu.
 
 ## De quién es cada cosa
 
@@ -27,6 +27,15 @@ npm run build          # npm test + build: es lo que debe usar la publicación
 ```
 
 En el modo `celular` no aparece «Guardar sin conexión»: el navegador solo lo permite en sitios con HTTPS. Esa función se prueba en la computadora o cuando el sitio esté publicado.
+
+## Publicar un cambio
+
+El push a `main` **no publica solo**: GitHub y Cloudflare todavía no están conectados para este proyecto. Después del push:
+
+```
+npx wrangler deploy    # corre las pruebas, arma dist/ y publica; se frena si algo falla
+npm run verificar      # comprueba el sitio en línea
+```
 
 ## Estructura
 

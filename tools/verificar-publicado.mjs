@@ -1,0 +1,56 @@
+// Comprueba el sitio publicado. Uso: node tools/verificar-publicado.mjs [url]
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { blobSha } from './lib.mjs';
+import { launch, sleep } from './chrome.mjs';
+
+const base = (process.argv[2] || 'https://english-maps.prometheusialab.com').replace(/\/$/, '');
+const { assets } = JSON.parse(await readFile(new URL('../catalogo-procedencia.json', import.meta.url), 'utf8'));
+const ok = (m) => console.log('✔', m);
+
+const queue = [...assets];
+await Promise.all(Array.from({ length: 6 }, async () => {
+  for (let a; (a = queue.shift());) {
+    const r = await fetch(`${base}/${a.source_pdf.path}`);
+    assert.equal(r.status, 200, a.id);
+    assert.equal(r.headers.get('content-type'), 'application/pdf', a.id);
+    assert.equal(r.headers.get('content-security-policy'), null, a.id);
+    assert.equal(blobSha(Buffer.from(await r.arrayBuffer())), a.source_pdf.sha, a.id);
+    const p = await fetch(`${base}/fichas/${a.id}/`);
+    assert.equal(p.status, 200, a.id);
+    const html = await p.text();
+    assert.match(html, /Óscar R\. Garrucho[\s\S]*CC BY 4\.0/, a.id);
+    assert.doesNotMatch(html, /cloudflareinsights/, `${a.id}: script de estadísticas insertado`);
+  }
+}));
+ok('66 fichas con créditos y 66 PDF idénticos al original');
+
+const home = await fetch(base + '/');
+for (const h of ['content-security-policy', 'x-content-type-options', 'referrer-policy', 'x-frame-options', 'permissions-policy']) assert.ok(home.headers.get(h), h);
+assert.equal((await fetch(base + '/no-existe/')).status, 404);
+assert.equal((await fetch(base + '/licencias/cc-by-4.0.txt')).status, 200);
+ok('cabeceras de seguridad, 404 y licencias');
+
+const chrome = await launch();
+try {
+  const page = await chrome.page();
+  await page.size(390, 844);
+  const count = `document.querySelectorAll('.lamina:not([hidden])').length`;
+  await page.goto(base + '/#B1');
+  await page.until(`${count} === 12`);
+  await page.goto(base + '/fichas/A1-02/');
+  await page.until(`navigator.serviceWorker.controller && !document.querySelector('#guardar').hidden`);
+  await page.evaluate(`document.querySelector('#guardar').click()`);
+  await page.until(`/Guardada/.test(document.querySelector('#estado-guardado').textContent)`, 20000);
+  assert.deepEqual(page.errors, []);
+  ok('filtro, guardado y consola sin errores');
+  const off = { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 };
+  await page.send('Network.emulateNetworkConditions', off);
+  assert.ok(await chrome.workersOffline(), 'no hay service worker');
+  await page.goto(base + '/fichas/A1-02/');
+  await sleep(300);
+  assert.equal(await page.evaluate(`fetch(document.querySelector('#descargar').href).then((r) => r.arrayBuffer()).then((b) => b.byteLength)`), assets.find((a) => a.id === 'A1-02').source_pdf.bytes);
+  await page.goto(base + '/fichas/B1-01/');
+  assert.match(await page.evaluate(`document.querySelector('h1').textContent`), /No hay conexión/);
+  ok('sin conexión: la guardada abre y la otra avisa');
+} finally { await chrome.close(); }

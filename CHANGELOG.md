@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.1.1 · 27/12/2026 · publicada
+
+- Sitio en línea: https://english-maps.prometheusialab.com
+- Cabecera `no-transform` en las páginas para que Cloudflare no inserte su script de estadísticas.
+- `npm run verificar`: comprueba el sitio publicado, incluidos los 66 PDF y el uso sin conexión.
+
 ## 0.1.0 · 27/12/2026 · prototipo de la fase 1 (sin publicar)
 
 - Biblioteca de 66 láminas con índice por nivel, búsqueda sin acentos y filtros por guardadas y estudiadas.

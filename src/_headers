@@ -11,3 +11,11 @@
   Cache-Control: public, max-age=2592000
 /sw.js
   Cache-Control: no-cache
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/fichas/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/creditos/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/sin-conexion/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
