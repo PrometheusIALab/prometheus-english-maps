@@ -1,5 +1,23 @@
 # Bitácora
 
+## 27/12/2026 · Clase de artículos (v0.9.0) · Claude Code
+
+**Clase:** `src/clases/A1-08.js`, sobre el mapa A1-08. Ramas: `uno`, `sonido`, `trabajo`, `the`, `general`, `fijas`.
+
+**Decisiones**
+- *One* se marca «casi» donde vale como traducción de «un» (*one chair*): remarca la cantidad y se puede corregir sin que cuente como error.
+- Las consignas en general llevan «(en general)», porque «me gustan los perros» también puede hablar de unos en particular.
+- `pronunciar` decide «de» o «di» para *the* por la letra que sigue. Con *the hour* o *the uniform* daría mal, así que la clase no usa esas frases.
+- No se enseña *some*: es otro mapa.
+
+**Peso:** la caché inicial de la app es de 475 KB sin comprimir; el límite se mide comprimido (400 KB) y la prueba pasa.
+
+**Comprobado antes de publicar:** las tres suites completas (39, 11 y 22); los 36 ejercicios respondidos bien y mal a 320 px; pantallas a 390 px.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
+**Sigue:** A1-09.
+
 ## 27/12/2026 · Clase de plurales (v0.8.0) · Claude Code
 
 **Clase:** `src/clases/A1-07.js`, sobre el mapa A1-07. Ramas: `ese`, `es`, `ies`, `ves`, `cambian`, `are`. No usa *there is / there are*, que es el mapa A1-11. *Persons* se marca «casi»: existe, pero no es la forma común.

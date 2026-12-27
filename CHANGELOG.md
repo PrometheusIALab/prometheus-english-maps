@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.9.0 · 27/12/2026 · Clase de artículos
+
+- Clase de *a, an, the* en `/A1-08/`: seis ramas y 36 ejercicios, incluido cuándo no va ningún artículo.
+
 ## 0.8.0 · 27/12/2026 · Clase de plurales
 
 - Clase de plurales en `/A1-07/`: seis ramas y 36 ejercicios.
