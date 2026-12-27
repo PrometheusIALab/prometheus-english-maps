@@ -1,5 +1,22 @@
 # Bitácora
 
+## 27/12/2026 · English Maps Trainer y *do / does* (v0.6.0) · Claude Code
+
+**Pedido de Edu:** «Práctica» no identifica a la app entre las demás de capacitación ni la distingue de Technical English. Eligió **English Maps Trainer**, con el mismo esquema que Python Academy y Python Trainer.
+
+**Nombre y dirección**
+- Dirección: `english-maps-trainer.prometheusialab.com`. `practica.prometheusialab.com` sigue en el mismo Worker solo para la mudanza.
+- `src/mudanza.js` corre en `/practica/` del sitio de mapas y en cualquier dominio que empiece con `practica.`; toma el destino de `PRACTICA` (`src/paginas.mjs`).
+- No se renombraron el Worker (`prometheus-practica-ingles`), `wrangler.practica.json`, `dist-practica/` ni las claves `pem:practica:v1`: la conexión que hizo Edu en Cloudflare y el progreso de cada persona dependen de ellos.
+
+**Clase:** `src/clases/A1-05.js`. *What*, *where*, *when* y *what time* van solo con do/does.
+
+**Error encontrado en las pruebas:** en modo celular, Chrome agranda `innerWidth` junto con el contenido, así que comparar contra él nunca detectaba un desborde. Ahora se compara con el ancho pedido y con todas las ramas abiertas. Apareció un desborde de 7 px a 320 px en *present simple*, ya corregido.
+
+**Prueba lenta sin explicar:** una corrida de `practica.test.mjs` no terminó en 115 s con las tres suites en paralelo; no se repitió. Cada orden a Chrome ahora falla a los 30 s con su nombre (`tools/chrome.mjs`).
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
 ## 27/12/2026 · Dirección propia para la app (v0.5.0) · Claude Code
 
 **Decisión de Edu:** la app de práctica tiene su propia dirección, `practica.prometheusialab.com`, para manejar aparte la publicidad y las estadísticas.
@@ -15,7 +32,7 @@
 
 **Efecto a tener en cuenta:** la copia del progreso está solo en la app. Las marcas «Estudiada» de las láminas no tienen descarga propia.
 
-**Pendiente:** conectar `prometheus-practica-ingles` con GitHub en el panel de Cloudflare (lo hace Edu). Hasta entonces, la app se publica a mano: `npm run build && npx wrangler deploy --config wrangler.practica.json`.
+**Conexión con GitHub:** Edu la hizo el 27/12/2026. Si hiciera falta publicar a mano: `npm run build && npx wrangler deploy --config wrangler.practica.json`.
 
 **No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
 

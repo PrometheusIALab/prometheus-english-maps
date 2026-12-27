@@ -71,14 +71,14 @@ export async function build({ root = here, out = join(here, 'dist') } = {}) {
   return { maps, ...r };
 }
 
-/** App de práctica: practica.prometheusialab.com */
+/** English Maps Trainer: english-maps-trainer.prometheusialab.com */
 export async function buildPractica({ root = here, out = join(here, 'dist-practica') } = {}) {
   const clases = [];
   for (const f of (await readdir(join(root, 'src/clases'))).sort()) clases.push(comprobarClase((await import(pathToFileURL(join(root, 'src/clases', f)).href)).default));
   comprobarPronunciacion(clases);
   const r = await escribir({
     root, out, cabeceras: '_headers-practica', manifiesto: 'practica.webmanifest', inicial: ['/', ...clases.map((c) => `/${c.id}/`)],
-    codigo: [['/motor.js', 'motor.js'], ...clases.map((c) => [`/clase-${c.id}.js`, `clases/${c.id}.js`]), ['/clase.js', 'clase.js'], ['/temas.js', 'temas.js'], ...COMUN],
+    codigo: [['/motor.js', 'motor.js'], ...clases.map((c) => [`/clase-${c.id}.js`, `clases/${c.id}.js`]), ['/clase.js', 'clase.js'], ['/temas.js', 'temas.js'], ['/mudanza.js', 'mudanza.js'], ...COMUN],
     paginas: [['index.html', P.temasPage(clases)], ...clases.map((c, i) => [`${c.id}/index.html`, P.clasePage(c, clases[i + 1])]),
       ['creditos/index.html', P.practicaCreditsPage()], ['sin-conexion/index.html', P.practicaOfflinePage()], ['404.html', P.practicaNotFoundPage()]],
   });

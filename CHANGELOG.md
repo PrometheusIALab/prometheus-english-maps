@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.6.0 · 27/12/2026 · English Maps Trainer y clase de *do / does*
+
+- La app de práctica pasa a llamarse **English Maps Trainer**, en https://english-maps-trainer.prometheusialab.com.
+- Las dos direcciones anteriores llevan a la nueva y pasan el progreso guardado en ese navegador.
+- Clase de *do / does* en `/A1-05/`: seis ramas y 36 ejercicios.
+- Corregido: en celulares de 320 px, la tabla de *present simple* se pasaba del borde.
+
 ## 0.5.0 · 27/12/2026 · dirección propia para la app de práctica
 
 - La app se publica en https://practica.prometheusialab.com, en su propio Worker, con cabeceras, manifiesto, créditos y modo sin conexión separados.

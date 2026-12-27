@@ -192,7 +192,7 @@ $('#exportar').addEventListener('click', () => {
   let texto;
   try { texto = M.crearRespaldo(almacen, M.hoy()); } catch { avisar(DANADO); return; }
   const url = URL.createObjectURL(new Blob([texto], { type: 'application/json' }));
-  nodo('a', { href: url, download: `practica-ingles-progreso-${M.hoy()}.json` }).click();
+  nodo('a', { href: url, download: `english-maps-trainer-progreso-${M.hoy()}.json` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
   avisar('Copia descargada.');
 });

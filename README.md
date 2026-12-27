@@ -7,9 +7,11 @@ Este repositorio publica dos sitios independientes, cada uno en su Worker de Clo
 | Sitio | Dirección | Carpeta que se publica | Configuración |
 |---|---|---|---|
 | Mapas: biblioteca de láminas en PDF | https://english-maps.prometheusialab.com | `dist/` | `wrangler.json` |
-| App de práctica: clases con ejercicios (*to be*, *have got*, *present simple*) | https://practica.prometheusialab.com | `dist-practica/` | `wrangler.practica.json` |
+| English Maps Trainer: clases con ejercicios (*to be*, *have got*, *present simple*, *do / does*) | https://english-maps-trainer.prometheusialab.com | `dist-practica/` | `wrangler.practica.json` |
 
-`npm run build` genera los dos. No se enlazan entre sí; se juntan en la ficha de Academy. Versión v0.5.0.
+`npm run build` genera los dos. No se enlazan entre sí; se juntan en la ficha de Academy. Versión v0.6.0.
+
+Por dentro, la app conserva el nombre corto `practica` (carpetas, configuración y el Worker `prometheus-practica-ingles`): la conexión con Cloudflare depende de esos nombres.
 
 ## De quién es cada cosa
 
@@ -38,7 +40,7 @@ En el modo `celular` no aparece «Guardar sin conexión»: el navegador solo lo 
 
 ## Publicar un cambio
 
-El Worker de los mapas (`prometheus-english-maps`) está conectado a este repositorio con Workers Builds: cada push a `main` corre `npm run build` y, si pasa, `npx wrangler deploy`. El de la app (`prometheus-practica-ingles`) usa el mismo repositorio con `npx wrangler deploy --config wrangler.practica.json`; el estado de su conexión está en `docs/BITACORA.md`. Después, comprobar siempre el sitio:
+El Worker de los mapas (`prometheus-english-maps`) está conectado a este repositorio con Workers Builds: cada push a `main` corre `npm run build` y, si pasa, `npx wrangler deploy`. El de la app (`prometheus-practica-ingles`) usa el mismo repositorio con `npx wrangler deploy --config wrangler.practica.json`, también en cada push. Después, comprobar siempre el sitio:
 
 ```
 npm run verificar      # comprueba los dos sitios en línea

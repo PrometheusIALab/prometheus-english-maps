@@ -50,12 +50,12 @@ const layout = ({ title, description, body, page, level = '', script = '', pract
 <link rel="icon" href="/assets/prometheus-isotipo-128.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="stylesheet" href="/app.css">
-<script type="module" src="/app.js"></script>${script && `\n<script type="module" src="${script}"></script>`}
+${practica ? `<link rel="canonical" href="${PRACTICA}">\n<script type="module" src="/mudanza.js"></script>\n` : ''}<script type="module" src="/app.js"></script>${script && `\n<script type="module" src="${script}"></script>`}
 </head>
 <body data-page="${page}"${level ? ` class="${level}"` : ''}>
 <a class="skip" href="#contenido">Ir al contenido</a>
 <header class="top">
-<a class="logo" href="/" aria-label="${practica ? 'Práctica de inglés' : 'English Maps'}, inicio"><img src="/assets/logo-prometheus-560.png" width="280" height="40" alt="PrometheusIALab"></a>
+<a class="logo" href="/" aria-label="${practica ? 'English Maps Trainer' : 'English Maps'}, inicio"><img src="/assets/logo-prometheus-560.png" width="280" height="40" alt="PrometheusIALab"></a>
 <nav aria-label="Principal"><a href="https://prometheusialab.com/academy/">Academy</a><a href="https://technical-english.prometheusialab.com/">Technical English</a></nav>
 </header>
 <main id="contenido" tabindex="-1">
@@ -123,16 +123,16 @@ export const mapPage = (m, prev, next) => layout({
 <nav class="pasos" aria-label="Otras fichas">${prev ? `<a rel="prev" href="/fichas/${prev.id}/">${icon('volver')}<span><small>${prev.id}</small>${esc(prev.title)}</span></a>` : '<span></span>'}${next ? `<a rel="next" href="/fichas/${next.id}/"><span><small>${next.id}</small>${esc(next.title)}</span>${icon('seguir')}</a>` : ''}</nav>`,
 });
 
-/* ---------- App de práctica ----------
+/* ---------- English Maps Trainer ----------
    Es otro sitio, con dirección propia (dist-practica/). Los mapas no la enlazan ni ella a los mapas. */
-export const PRACTICA = 'https://practica.prometheusialab.com/';
+export const PRACTICA = 'https://english-maps-trainer.prometheusialab.com/';
 
 export const temasPage = (clases) => layout({
-  page: 'temas', practica: true, script: '/temas.js', title: 'Práctica de inglés · PrometheusIALab',
+  page: 'temas', practica: true, script: '/temas.js', title: 'English Maps Trainer · Practicá inglés con ejercicios',
   description: 'Clases de gramática inglesa con teoría en español, ejemplos con pronunciación y ejercicios con corrección.',
   body: `<div class="intro">
-<h1>Practicá inglés, tema por tema</h1>
-<p>Teoría en español, ejemplos con pronunciación y ejercicios que te explican cada error. Gratis y sin registro.</p>
+<h1>English Maps Trainer</h1>
+<p>Practicá inglés tema por tema: teoría en español, ejemplos con pronunciación y ejercicios que te explican cada error. Gratis y sin registro.</p>
 </div>
 <h2 class="temas-nivel"><b class="codigo A1">A1</b> Para empezar</h2>
 <ol class="temas">
@@ -156,7 +156,7 @@ ${r.error ? `<p class="trampa"><span>No se dice <s lang="en">${esc(r.error[0])}<
 </li>`;
 
 export const clasePage = (c, sig) => layout({
-  page: 'clase', practica: true, level: c.id.slice(0, 2), title: `${c.titulo} · Práctica de inglés`, script: '/clase.js',
+  page: 'clase', practica: true, level: c.id.slice(0, 2), title: `${c.titulo} · English Maps Trainer`, script: '/clase.js',
   description: `Aprendé y practicá ${c.titulo.toLowerCase()} con teoría en español, ejemplos y ejercicios con corrección.`,
   body: `<a class="volver" href="/">${icon('volver')}Todos los temas</a>
 <div class="clase" data-clase="${c.id}" data-datos="/clase-${c.id}.js">
@@ -194,8 +194,8 @@ ${sig ? `<a class="boton siguiente" href="/${sig.id}/">Siguiente clase: «${esc(
 
 /* La dirección que tuvo la app hasta la v0.4.0: pasa el progreso y sigue a la nueva. */
 export const mudanzaPage = () => layout({
-  page: 'texto', script: '/mudanza.js', title: 'La práctica cambió de dirección · PrometheusIALab', description: 'La app de práctica tiene dirección propia.',
-  body: `<div class="prosa"><h1>La práctica cambió de dirección</h1><p>Ahora está en practica.prometheusialab.com. Entrá con este botón para llevarte el progreso de este navegador.</p><p><a class="boton principal" id="mudanza" href="${PRACTICA}">Ir a la práctica</a></p></div>`,
+  page: 'texto', script: '/mudanza.js', title: 'English Maps Trainer cambió de dirección', description: 'La app de práctica tiene dirección propia.',
+  body: `<div class="prosa"><h1>La práctica ahora es English Maps Trainer</h1><p>Tiene dirección propia: english-maps-trainer.prometheusialab.com. Entrá con este botón para llevarte el progreso de este navegador.</p><p><a class="boton principal" id="mudanza" href="${PRACTICA}">Ir a English Maps Trainer</a></p></div>`,
 });
 
 export const creditsPage = () => layout({
@@ -217,18 +217,18 @@ export const notFoundPage = () => layout({
 });
 
 export const practicaCreditsPage = () => layout({
-  page: 'texto', practica: true, title: 'Créditos · Práctica de inglés', description: 'Créditos de los mapas en que se basan las clases.',
+  page: 'texto', practica: true, title: 'Créditos · English Maps Trainer', description: 'Créditos de los mapas en que se basan las clases.',
   body: `<a class="volver" href="/">${icon('volver')}Todos los temas</a>
 <div class="prosa"><h1>Créditos</h1>
 <p>Las clases son una adaptación de los mapas <a href="${REPO}">English all levels · Mario’s English Maps</a>, de Óscar R. Garrucho (oskarko), <a href="${CC}">CC BY 4.0</a>.</p></div>`,
 });
 
 export const practicaOfflinePage = () => layout({
-  page: 'texto', practica: true, title: 'Sin conexión · Práctica de inglés', description: 'No hay conexión y esta página no está guardada.',
+  page: 'texto', practica: true, title: 'Sin conexión · English Maps Trainer', description: 'No hay conexión y esta página no está guardada.',
   body: `<div class="prosa"><h1>No hay conexión</h1><p>Esta página no está guardada en tu dispositivo. Los temas que ya están en la portada funcionan sin internet.</p><p><a class="boton principal" href="/">Ver los temas</a></p></div>`,
 });
 
 export const practicaNotFoundPage = () => layout({
-  page: 'texto', practica: true, title: 'Página no encontrada · Práctica de inglés', description: 'Esta dirección no existe.',
+  page: 'texto', practica: true, title: 'Página no encontrada · English Maps Trainer', description: 'Esta dirección no existe.',
   body: `<div class="prosa"><h1>Esta página no existe</h1><p>Puede que el enlace esté incompleto. Todos los temas están en la portada.</p><p><a class="boton principal" href="/">Ver los temas</a></p></div>`,
 });

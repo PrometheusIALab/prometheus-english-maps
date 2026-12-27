@@ -11,6 +11,7 @@ import { PRACTICA } from '../src/paginas.mjs';
 import C from '../src/clases/A1-02.js';
 import GOT from '../src/clases/A1-03.js';
 import SIMPLE from '../src/clases/A1-04.js';
+import DO from '../src/clases/A1-05.js';
 import { hoy, sumar } from '../src/motor.js';
 
 let out, server, chrome, page;
@@ -51,7 +52,7 @@ test('la portada de la app lista los temas y muestra el avance de cada uno', asy
   await page.until(`/1 rama para repasar hoy/.test(document.querySelector('.tema').textContent)`);
   await foto('temas-390');
   assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('.tema')].map((a) => [a.pathname, a.querySelector('.estado').textContent])`),
-    [['/A1-02/', '1 rama para repasar hoy'], ['/A1-03/', 'Sin empezar'], ['/A1-04/', 'Sin empezar']]);
+    [['/A1-02/', '1 rama para repasar hoy'], ['/A1-03/', 'Sin empezar'], ['/A1-04/', 'Sin empezar'], ['/A1-05/', 'Sin empezar']]);
   assert.equal(await page.evaluate(`document.querySelector('.logo').pathname`), '/');
   await tocar('.tema', 'Have got');
   await page.until(`location.pathname === '/A1-03/' && document.querySelector('[data-lista]')`);
@@ -88,6 +89,21 @@ test('la dirección vieja pasa el progreso a la nueva, sin pisar lo que ya haya 
     await mudar();
     assert.equal(await page.evaluate(`localStorage.getItem('pem:practica:v1')`), null);
   } finally { await vieja.close(); await rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); }
+});
+
+test('practica.… lleva a la dirección actual con el progreso; en la actual no redirige', async () => {
+  // Chrome resuelve practica.localhost en esta máquina: mismo servidor, otro origen, como los dos dominios del Worker.
+  const viejo = server.url.replace('127.0.0.1', 'practica.localhost');
+  await page.goto(server.url + '/creditos/');
+  await page.evaluate(`localStorage.clear()`);
+  const { identifier } = await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `if (location.hostname.startsWith('practica.')) {
+    localStorage.setItem('pem:practica:v1', ${J(NUEVE)});
+    new MutationObserver(() => { const c = document.querySelector('[rel=canonical]'); if (c && c.href === ${J(PRACTICA)}) c.href = ${J(server.url + '/')}; }).observe(document, { childList: true, subtree: true });
+  }` });
+  await page.send('Page.navigate', { url: viejo + '/A1-02/' });
+  await page.until(`location.href === ${J(server.url + '/')} && /1 rama para repasar/.test(document.querySelector('.tema').textContent)`);
+  assert.deepEqual(await guardado(), JSON.parse(NUEVE));
+  await page.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
 });
 
 test('la práctica no pregunta nada antes de enseñar; la guiada explica cada opción y habilita su rama', async () => {
@@ -156,7 +172,7 @@ test('se completa una pregunta solo con teclado', async () => {
   assert.ok(await page.evaluate(`document.querySelector('.pregunta-tanda').contains(document.activeElement)`));
 });
 
-for (const X of [GOT, SIMPLE]) test(`${X.corto}: seis ramas con su guiada, tanda completa y progreso separado de to be`, async () => {
+for (const X of [GOT, SIMPLE, DO]) test(`${X.corto}: seis ramas con su guiada, tanda completa y progreso separado de to be`, async () => {
   await abrir(NUEVE, `/${X.id}/`);
   assert.match(await texto('#avance-texto'), /Todavía no empezaste/);
   for (const r of X.ramas) {
@@ -175,7 +191,7 @@ for (const X of [GOT, SIMPLE]) test(`${X.corto}: seis ramas con su guiada, tanda
   const g = await guardado();
   assert.deepEqual(g.clases['A1-02'], JSON.parse(NUEVE).clases['A1-02']);
   assert.equal(Object.keys(g.clases[X.id].puntos).length, 6);
-  assert.equal(await page.evaluate(`document.querySelectorAll('.siguiente').length`), X === SIMPLE ? 0 : 1);
+  assert.equal(await page.evaluate(`document.querySelectorAll('.siguiente').length`), X === DO ? 0 : 1);
   await page.goto(server.url + URL_CLASE);
   assert.equal(await page.evaluate(`document.querySelector('.siguiente').pathname`), '/A1-03/');
 });
@@ -236,7 +252,7 @@ test('sin espacio o con progreso dañado avisa, no lo pisa y se puede seguir pra
 
 test('copia del progreso: descarga real, confirmación antes de reemplazar y rechazo de archivos ajenos', async () => {
   await abrir(NUEVE);
-  const dir = await mkdtemp(join(tmpdir(), 'pem-copia-')), nombre = `practica-ingles-progreso-${hoy()}.json`;
+  const dir = await mkdtemp(join(tmpdir(), 'pem-copia-')), nombre = `english-maps-trainer-progreso-${hoy()}.json`;
   await page.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: dir });
   await tocar('#exportar');
   let copia = '';
@@ -277,10 +293,10 @@ test('lo que escribe la persona se muestra como texto, nunca como HTML', async (
 });
 
 test('sin desborde en preguntas y respuestas a 320, 390, 768 y 1280 px', async () => {
-  for (const w of [320, 390, 768, 1280]) for (const clase of w === 320 ? [C, GOT, SIMPLE] : [C]) {
+  for (const w of [320, 390, 768, 1280]) for (const clase of w === 320 ? [C, GOT, SIMPLE, DO] : [C]) {
     await page.size(w, 844); await abrir(NUEVE, `/${clase.id}/`);
     await page.evaluate(`document.querySelectorAll('details').forEach((d) => { d.open = true; })`);
-    const medir = () => page.evaluate(`[document.documentElement.scrollWidth - innerWidth, ...[...document.querySelectorAll('main *')].filter((e) => e.getClientRects().length && !e.closest('.oculto,svg') && e.getBoundingClientRect().right > innerWidth + 1).map((e) => e.className || e.tagName)]`);
+    const medir = () => page.evaluate(`[document.documentElement.scrollWidth - ${w}, ...[...document.querySelectorAll('main *')].filter((e) => e.getClientRects().length && !e.closest('.oculto,svg') && e.getBoundingClientRect().right > ${w} + 1).map((e) => e.className || e.tagName)]`);
     assert.deepEqual(await medir(), [0], `todo abierto a ${w}`);
     await page.evaluate(`document.querySelectorAll('details').forEach((d, i) => { d.open = !i; }); scrollTo(0, 0)`);
     await foto(`pagina-${clase.id}-${w}`);

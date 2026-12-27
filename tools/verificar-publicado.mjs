@@ -5,7 +5,7 @@ import { blobSha } from './lib.mjs';
 import { launch, sleep } from './chrome.mjs';
 
 const base = (process.argv[2] || 'https://english-maps.prometheusialab.com').replace(/\/$/, '');
-const app = (process.argv[3] || 'https://practica.prometheusialab.com').replace(/\/$/, '');
+const app = (process.argv[3] || 'https://english-maps-trainer.prometheusialab.com').replace(/\/$/, '');
 const { assets } = JSON.parse(await readFile(new URL('../catalogo-procedencia.json', import.meta.url), 'utf8'));
 const ok = (m) => console.log('✔', m);
 
@@ -33,7 +33,7 @@ for (const sitio of [base, app]) {
   assert.equal((await fetch(sitio + '/no-existe/')).status, 404);
   assert.match(await (await fetch(sitio + '/creditos/')).text(), /English-all-levels[\s\S]*Óscar R\. Garrucho/);
 }
-assert.match(await (await fetch(base + '/practica/A1-02/')).text(), /id="mudanza" href="https:\/\/practica\.prometheusialab\.com\/"/);
+assert.match(await (await fetch(base + '/practica/A1-02/')).text(), /id="mudanza" href="https:\/\/english-maps-trainer\.prometheusialab\.com\/"/);
 ok('los dos sitios: cabeceras de seguridad, 404 y créditos; la dirección vieja lleva a la nueva');
 
 const chrome = await launch();
@@ -49,7 +49,7 @@ try {
   await page.until(`/Guardada/.test(document.querySelector('#estado-guardado').textContent)`, 20000);
   assert.deepEqual(page.errors, []);
   ok('filtro, guardado y consola sin errores');
-  for (const [id, mal, bien, rama = 'formas'] of [['A1-02', 'am', 'is'], ['A1-03', 'have got', 'has got'], ['A1-04', 'am need', 'need', 'uso']]) {
+  for (const [id, mal, bien, rama = 'formas'] of [['A1-02', 'am', 'is'], ['A1-03', 'have got', 'has got'], ['A1-04', 'am need', 'need', 'uso'], ['A1-05', 'Do', 'Does', 'ayuda']]) {
   await page.goto(`${app}/${id}/`);
   await page.until(`document.querySelector('[data-lista]')`);
   assert.equal(await page.evaluate(`document.querySelectorAll('.rama').length`), 6);
@@ -60,7 +60,7 @@ try {
   }
   assert.deepEqual(page.errors, []);
   await page.until(`navigator.serviceWorker.controller`);
-  ok('app de práctica: las tres clases corrigen, explican y guardan');
+  ok('English Maps Trainer: las cuatro clases corrigen, explican y guardan');
   const off = { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 };
   await page.send('Network.emulateNetworkConditions', off);
   assert.ok(await chrome.workersOffline(), 'no hay service worker');
@@ -68,8 +68,8 @@ try {
   await sleep(300);
   assert.equal(await page.evaluate(`fetch(document.querySelector('#descargar').href).then((r) => r.arrayBuffer()).then((b) => b.byteLength)`), assets.find((a) => a.id === 'A1-02').source_pdf.bytes);
   await page.goto(app + '/');
-  await page.until(`document.querySelectorAll('.tema').length === 3 && [...document.querySelectorAll('.estado')].every((e) => e.textContent === '1 de 6 ramas vistas')`);
-  for (const id of ['A1-02', 'A1-03', 'A1-04']) {
+  await page.until(`document.querySelectorAll('.tema').length === 4 && [...document.querySelectorAll('.estado')].every((e) => e.textContent === '1 de 6 ramas vistas')`);
+  for (const id of ['A1-02', 'A1-03', 'A1-04', 'A1-05']) {
     await page.goto(`${app}/${id}/`);
     await page.until(`document.querySelector('[data-lista]') && /1 de 6/.test(document.querySelector('#avance-texto').textContent)`);
   }

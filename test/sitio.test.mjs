@@ -65,7 +65,7 @@ test('sin scripts en línea, estilos en línea ni recursos de terceros', async (
   for (const p of await todas()) {
     const html = await readFile(p, 'utf8');
     assert.doesNotMatch(html, /<script(?![^>]*src="\/(?:app|clase|temas|mudanza)\.[0-9a-f]{8}\.js")|style="|\son\w+="|<iframe/, p);
-    assert.doesNotMatch(html, /<(?:script|img|link)[^>]*(?:src|href)="(?:https?:)?\/\//, p);
+    assert.doesNotMatch(html, /<(?:script|img|link(?! rel="canonical"))[^>]*(?:src|href)="(?:https?:)?\/\//, p);
   }
   const code = (await Promise.all([[out, site], [outP, app]].flatMap(([d, s]) => [...s.nombres.values(), '/sw.js'].map((f) => readFile(join(d, f), 'utf8'))))).join('\n').replaceAll('http://www.w3.org/2000/svg', '');
   assert.doesNotMatch(code, /https?:\/\//);
@@ -80,13 +80,13 @@ test('cada archivo de código lleva su versión en el nombre y la práctica entr
 test('los mapas y la app son dos sitios: ninguno enlaza al otro, salvo la página de mudanza', async () => {
   for (const p of await pages()) {
     const html = await readFile(p, 'utf8');
-    if (/[\\/]practica[\\/]/.test(p)) assert.match(html, /id="mudanza" href="https:\/\/practica\.prometheusialab\.com\/"/, p);
-    else assert.doesNotMatch(html, /\/practica|practica\.prometheusialab|mudanza/, p);
+    if (/[\\/]practica[\\/]/.test(p)) assert.match(html, /id="mudanza" href="https:\/\/english-maps-trainer\.prometheusialab\.com\/"/, p);
+    else assert.doesNotMatch(html, /\/practica|trainer|mudanza/i, p);
   }
-  for (const p of await pages(outP)) assert.doesNotMatch(await readFile(p, 'utf8'), /english-maps|href="\/(?:fichas|pdf|practica|\?)/, p);
+  for (const p of await pages(outP)) assert.doesNotMatch(await readFile(p, 'utf8'), /english-maps\.|href="\/(?:fichas|pdf|practica|\?)/, p);
   assert.ok(!(await readdir(outP)).some((f) => /^(pdf|previews|fichas)$/.test(f)));
   const m = JSON.parse(await readFile(join(outP, 'manifest.webmanifest'), 'utf8'));
-  assert.deepEqual([m.name, m.start_url, m.scope], ['Práctica de inglés · PrometheusIALab', '/', '/']);
+  assert.deepEqual([m.name, m.start_url, m.scope], ['English Maps Trainer', '/', '/']);
 });
 
 test('una dirección inexistente responde 404 y no se sale de dist', async () => {

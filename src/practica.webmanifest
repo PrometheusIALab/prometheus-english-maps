@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Práctica de inglés · PrometheusIALab",
-  "short_name": "Práctica",
+  "name": "English Maps Trainer",
+  "short_name": "Maps Trainer",
   "description": "Clases de gramática inglesa con teoría en español y ejercicios con corrección.",
   "lang": "es-AR",
   "start_url": "/",

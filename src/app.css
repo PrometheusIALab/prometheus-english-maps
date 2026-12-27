@@ -199,6 +199,7 @@ td { padding: .5rem .5rem .5rem 0; border-top: 1px solid var(--linea); vertical-
 td small, .pron { display: block; color: var(--cian); font-size: .85rem; font-weight: 500; }
 td:last-child { color: var(--suave); font-weight: 400; }
 @media (min-width: 23.5rem) { td[lang] { white-space: nowrap; } }
+@media (max-width: 23.49rem) { .rama-cuerpo { padding-inline: .75rem; } table { font-size: .95rem; } th, td { padding-right: .35rem; } }
 .frases { display: grid; gap: .9rem; }
 .frase { line-height: 1.4; }
 .frase .en { font-size: 1.08rem; font-weight: 700; }

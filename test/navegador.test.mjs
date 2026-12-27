@@ -76,13 +76,14 @@ test('se recorre con teclado y el foco se ve', async () => {
 test('sin desborde, con botones cómodos y texto legible en 320, 360, 390, 768 y 1280 px', async () => {
   for (const [w, h] of [[320, 640], [360, 780], [390, 844], [768, 1024], [1280, 900]]) {
     await page.size(w, h);
-    for (const [name, u] of [['inicio', '/'], ['ficha', '/fichas/B1-04/'], ['ficha-larga', '/fichas/C1-05/'], ['creditos', '/creditos/'], ['temas', app.url + '/'], ['practica', app.url + '/A1-02/'], ['practica-got', app.url + '/A1-03/'], ['practica-simple', app.url + '/A1-04/'], ['practica-creditos', app.url + '/creditos/'], ['practica-sin-conexion', app.url + '/sin-conexion/']]) {
+    for (const [name, u] of [['inicio', '/'], ['ficha', '/fichas/B1-04/'], ['ficha-larga', '/fichas/C1-05/'], ['creditos', '/creditos/'], ['temas', app.url + '/'], ['practica', app.url + '/A1-02/'], ['practica-got', app.url + '/A1-03/'], ['practica-simple', app.url + '/A1-04/'], ['practica-do', app.url + '/A1-05/'], ['practica-creditos', app.url + '/creditos/'], ['practica-sin-conexion', app.url + '/sin-conexion/']]) {
       await page.goto(new URL(u, server.url).href);
+      await page.evaluate(`document.querySelectorAll('.rama details').forEach((d) => { d.open = true; })`); // cerradas esconden un desborde
       await page.until(`document.fonts.status === 'loaded'`);
       const r = await page.evaluate(`(() => {
         const vis = (e) => e.getClientRects().length;
-        return { over: document.documentElement.scrollWidth - innerWidth,
-          out: [...document.querySelectorAll('main *')].filter((e) => vis(e) && !e.closest('.oculto') && e.getBoundingClientRect().right > innerWidth + 1).map((e) => e.className || e.tagName).slice(0, 5),
+        return { over: document.documentElement.scrollWidth - ${w},
+          out: [...document.querySelectorAll('main *')].filter((e) => vis(e) && !e.closest('.oculto') && e.getBoundingClientRect().right > ${w} + 1).map((e) => e.className || e.tagName).slice(0, 5),
           small: [...document.querySelectorAll('button, input, select, summary, .boton, nav a, .volver')].filter((e) => vis(e) && !e.matches('.oculto, [type=radio]') && e.getBoundingClientRect().height < 44).map((e) => e.textContent.trim()) };
       })()`);
       assert.ok(r.over <= 0, `${u} a ${w}px desborda ${r.over}px`);
@@ -94,7 +95,7 @@ test('sin desborde, con botones cómodos y texto legible en 320, 360, 390, 768 y
 
 test('contraste de texto WCAG AA en la biblioteca y la ficha', async () => {
   await page.size(390, 844);
-  for (const u of ['/', '/fichas/B2-04/', '/creditos/', app.url + '/', app.url + '/A1-02/', app.url + '/A1-04/']) {
+  for (const u of ['/', '/fichas/B2-04/', '/creditos/', app.url + '/', app.url + '/A1-02/', app.url + '/A1-04/', app.url + '/A1-05/']) {
     await page.goto(new URL(u, server.url).href);
     const bad = await page.evaluate(`(() => {
       const rgb = (c) => (c.match(/[\\d.]+/g) || []).map(Number);

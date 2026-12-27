@@ -35,7 +35,9 @@ export async function launch() {
     else subs.forEach((f) => f(m));
   };
   const send = (method, params = {}, sessionId) => new Promise((ok, no) => {
-    wait.set(++n, { ok, no }); ws.send(JSON.stringify({ id: n, method, params, sessionId }));
+    const id = ++n, reloj = setTimeout(() => { wait.delete(id); no(new Error(`Chrome no respondió en 30 s: ${method}`)); }, 30000);
+    const fin = (f) => (x) => { clearTimeout(reloj); f(x); };
+    wait.set(id, { ok: fin(ok), no: fin(no) }); ws.send(JSON.stringify({ id, method, params, sessionId }));
   });
   return {
     async page() {
