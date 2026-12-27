@@ -140,6 +140,7 @@ ${clases.map((c) => `<li><a class="tema A1" href="/${c.id}/" data-practica="${c.
 </ol>`,
 });
 
+const sonido = (c, en) => (/\p{L}/u.test(en) ? `<small lang="es">${esc(pronunciar(c, en).texto)}</small>` : ''); // «100 %» no lleva
 const ingles = (c, en, es) => `<div class="frase"><p class="en" lang="en">${esc(en)}</p><p class="pron"><span class="oculto">Se pronuncia: </span>${esc(pronunciar(c, en).texto)}</p><p class="es">${esc(es)}</p></div>`;
 
 const rama = (c, r, i) => `<li class="rama" data-punto="${r.punto}">
@@ -147,7 +148,7 @@ const rama = (c, r, i) => `<li class="rama" data-punto="${r.punto}">
 <summary><span class="rama-titulo"><b>${esc(r.titulo)}</b><small>${esc(r.resumen)}</small></span><span class="rama-vista" hidden>${icon('hecho')}<span>Vista</span></span>${icon('abajo')}</summary>
 <div class="rama-cuerpo">
 ${r.texto.map((t) => `<p>${rich(t)}</p>`).join('\n')}
-${r.tabla ? `<table><thead><tr>${(r.cabezas || ['Completa', 'Corta', 'Quién']).map((t) => `<th scope="col">${esc(t)}</th>`).join('')}</tr></thead><tbody>${r.tabla.map(([a, b, q]) => `<tr><td lang="en">${esc(a)}<small lang="es">${esc(pronunciar(c, a).texto)}</small></td><td lang="en">${esc(b)}<small lang="es">${esc(pronunciar(c, b).texto)}</small></td><td>${esc(q)}</td></tr>`).join('')}</tbody></table>` : ''}
+${r.tabla ? `<table><thead><tr>${(r.cabezas || ['Completa', 'Corta', 'Quién']).map((t) => `<th scope="col">${esc(t)}</th>`).join('')}</tr></thead><tbody>${r.tabla.map(([a, b, q]) => `<tr><td lang="en">${esc(a)}${sonido(c, a)}</td><td lang="en">${esc(b)}${sonido(c, b)}</td><td>${esc(q)}</td></tr>`).join('')}</tbody></table>` : ''}
 <div class="frases">${r.frases.map(([en, es]) => ingles(c, en, es)).join('')}</div>
 ${r.error ? `<p class="trampa"><span>No se dice <s lang="en">${esc(r.error[0])}</s></span><span>Se dice <b lang="en">${esc(r.error[1])}</b></span></p>` : ''}
 <div class="guiada" data-guiada="${r.punto}"></div>

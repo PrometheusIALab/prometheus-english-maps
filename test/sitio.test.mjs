@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm, stat, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { build, buildPractica } from '../build.mjs';
 import { serve } from '../serve.mjs';
 import { rich, esc } from '../src/paginas.mjs';
@@ -56,9 +57,12 @@ test('Créditos cumple lo que exige CC BY 4.0 (autor, obra, licencia y aviso de 
   for (const f of ['MONTSERRAT-OFL.txt', 'JETBRAINS-MONO-OFL.txt']) assert.ok((await stat(join(out, 'assets', f))).size > 200);
 });
 
-test('la caché inicial no incluye PDF ni vistas previas y pesa menos de 400 KB', () => {
+test('la caché inicial no incluye PDF ni vistas previas y pesa menos de 400 KB', async () => {
   assert.ok(!site.shell.some((u) => /pdf|previews|fichas/.test(u)), site.shell.join());
-  for (const s of [site, app]) assert.ok(s.shellBytes < 400 * 1024, String(s.shellBytes));
+  assert.ok(site.shellBytes < 400 * 1024, String(site.shellBytes));
+  // La app suma clases: lo que importa es lo que viaja, ya comprimido.
+  const viaja = (await Promise.all(app.shell.map(async (u) => gzipSync(await readFile(join(outP, u.endsWith('/') ? u + 'index.html' : u))).length))).reduce((a, b) => a + b);
+  assert.ok(viaja < 400 * 1024, String(viaja));
 });
 
 test('sin scripts en línea, estilos en línea ni recursos de terceros', async () => {

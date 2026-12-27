@@ -1,7 +1,7 @@
 // Recorrido de la práctica en Chrome real sin pantalla.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build, buildPractica } from '../build.mjs';
@@ -10,10 +10,9 @@ import { launch } from '../tools/chrome.mjs';
 import { PRACTICA } from '../src/paginas.mjs';
 import C from '../src/clases/A1-02.js';
 import GOT from '../src/clases/A1-03.js';
-import SIMPLE from '../src/clases/A1-04.js';
-import DO from '../src/clases/A1-05.js';
 import { hoy, sumar } from '../src/motor.js';
 
+const CLASES = await Promise.all((await readdir(new URL('../src/clases/', import.meta.url))).sort().map(async (f) => (await import(`../src/clases/${f}`)).default));
 let out, server, chrome, page;
 const shots = process.env.CAPTURAS, URL_CLASE = '/A1-02/';
 const J = JSON.stringify, guardado = () => page.evaluate(`JSON.parse(localStorage.getItem('pem:practica:v1'))`);
@@ -52,7 +51,7 @@ test('la portada de la app lista los temas y muestra el avance de cada uno', asy
   await page.until(`/1 rama para repasar hoy/.test(document.querySelector('.tema').textContent)`);
   await foto('temas-390');
   assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('.tema')].map((a) => [a.pathname, a.querySelector('.estado').textContent])`),
-    [['/A1-02/', '1 rama para repasar hoy'], ['/A1-03/', 'Sin empezar'], ['/A1-04/', 'Sin empezar'], ['/A1-05/', 'Sin empezar']]);
+    CLASES.map((c, i) => [`/${c.id}/`, i ? 'Sin empezar' : '1 rama para repasar hoy']));
   assert.equal(await page.evaluate(`document.querySelector('.logo').pathname`), '/');
   await tocar('.tema', 'Have got');
   await page.until(`location.pathname === '/A1-03/' && document.querySelector('[data-lista]')`);
@@ -172,7 +171,7 @@ test('se completa una pregunta solo con teclado', async () => {
   assert.ok(await page.evaluate(`document.querySelector('.pregunta-tanda').contains(document.activeElement)`));
 });
 
-for (const X of [GOT, SIMPLE, DO]) test(`${X.corto}: seis ramas con su guiada, tanda completa y progreso separado de to be`, async () => {
+for (const X of CLASES.slice(1)) test(`${X.corto}: seis ramas con su guiada, tanda completa y progreso separado de to be`, async () => {
   await abrir(NUEVE, `/${X.id}/`);
   assert.match(await texto('#avance-texto'), /Todavía no empezaste/);
   for (const r of X.ramas) {
@@ -191,7 +190,7 @@ for (const X of [GOT, SIMPLE, DO]) test(`${X.corto}: seis ramas con su guiada, t
   const g = await guardado();
   assert.deepEqual(g.clases['A1-02'], JSON.parse(NUEVE).clases['A1-02']);
   assert.equal(Object.keys(g.clases[X.id].puntos).length, 6);
-  assert.equal(await page.evaluate(`document.querySelectorAll('.siguiente').length`), X === DO ? 0 : 1);
+  assert.equal(await page.evaluate(`document.querySelectorAll('.siguiente').length`), X === CLASES.at(-1) ? 0 : 1);
   await page.goto(server.url + URL_CLASE);
   assert.equal(await page.evaluate(`document.querySelector('.siguiente').pathname`), '/A1-03/');
 });
@@ -293,7 +292,7 @@ test('lo que escribe la persona se muestra como texto, nunca como HTML', async (
 });
 
 test('sin desborde en preguntas y respuestas a 320, 390, 768 y 1280 px', async () => {
-  for (const w of [320, 390, 768, 1280]) for (const clase of w === 320 ? [C, GOT, SIMPLE, DO] : [C]) {
+  for (const w of [320, 390, 768, 1280]) for (const clase of w === 320 ? CLASES : [C]) {
     await page.size(w, 844); await abrir(NUEVE, `/${clase.id}/`);
     await page.evaluate(`document.querySelectorAll('details').forEach((d) => { d.open = true; })`);
     const medir = () => page.evaluate(`[document.documentElement.scrollWidth - ${w}, ...[...document.querySelectorAll('main *')].filter((e) => e.getClientRects().length && !e.closest('.oculto,svg') && e.getBoundingClientRect().right > ${w} + 1).map((e) => e.className || e.tagName)]`);

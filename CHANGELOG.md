@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.7.0 · 27/12/2026 · Clase de *always / never*
+
+- Clase de adverbios de frecuencia en `/A1-06/`: seis ramas y 36 ejercicios.
+- Las pruebas y la verificación en línea toman las clases de `src/clases/`, sin listas a mano.
+
 ## 0.6.0 · 27/12/2026 · English Maps Trainer y clase de *do / does*
 
 - La app de práctica pasa a llamarse **English Maps Trainer**, en https://english-maps-trainer.prometheusialab.com.

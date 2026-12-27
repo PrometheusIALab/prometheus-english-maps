@@ -8,14 +8,14 @@ import { build, buildPractica } from '../build.mjs';
 import { serve } from '../serve.mjs';
 import { launch } from '../tools/chrome.mjs';
 
-let out, site, server, outP, app, chrome, page;
+let out, site, server, outP, app, clases, chrome, page;
 const shots = process.env.CAPTURAS;
 before(async () => {
   out = await mkdtemp(join(tmpdir(), 'pem-nav-'));
   site = await build({ out });
   server = await serve({ dir: out });
   outP = await mkdtemp(join(tmpdir(), 'pem-navp-'));
-  await buildPractica({ out: outP });
+  ({ clases } = await buildPractica({ out: outP }));
   app = await serve({ dir: outP });
   chrome = await launch();
   page = await chrome.page();
@@ -76,7 +76,7 @@ test('se recorre con teclado y el foco se ve', async () => {
 test('sin desborde, con botones cómodos y texto legible en 320, 360, 390, 768 y 1280 px', async () => {
   for (const [w, h] of [[320, 640], [360, 780], [390, 844], [768, 1024], [1280, 900]]) {
     await page.size(w, h);
-    for (const [name, u] of [['inicio', '/'], ['ficha', '/fichas/B1-04/'], ['ficha-larga', '/fichas/C1-05/'], ['creditos', '/creditos/'], ['temas', app.url + '/'], ['practica', app.url + '/A1-02/'], ['practica-got', app.url + '/A1-03/'], ['practica-simple', app.url + '/A1-04/'], ['practica-do', app.url + '/A1-05/'], ['practica-creditos', app.url + '/creditos/'], ['practica-sin-conexion', app.url + '/sin-conexion/']]) {
+    for (const [name, u] of [['inicio', '/'], ['ficha', '/fichas/B1-04/'], ['ficha-larga', '/fichas/C1-05/'], ['creditos', '/creditos/'], ['temas', app.url + '/'], ...clases.map((c) => [`practica-${c.id}`, `${app.url}/${c.id}/`]), ['practica-creditos', app.url + '/creditos/'], ['practica-sin-conexion', app.url + '/sin-conexion/']]) {
       await page.goto(new URL(u, server.url).href);
       await page.evaluate(`document.querySelectorAll('.rama details').forEach((d) => { d.open = true; })`); // cerradas esconden un desborde
       await page.until(`document.fonts.status === 'loaded'`);
@@ -95,7 +95,7 @@ test('sin desborde, con botones cómodos y texto legible en 320, 360, 390, 768 y
 
 test('contraste de texto WCAG AA en la biblioteca y la ficha', async () => {
   await page.size(390, 844);
-  for (const u of ['/', '/fichas/B2-04/', '/creditos/', app.url + '/', app.url + '/A1-02/', app.url + '/A1-04/', app.url + '/A1-05/']) {
+  for (const u of ['/', '/fichas/B2-04/', '/creditos/', app.url + '/', ...clases.map((c) => `${app.url}/${c.id}/`)]) {
     await page.goto(new URL(u, server.url).href);
     const bad = await page.evaluate(`(() => {
       const rgb = (c) => (c.match(/[\\d.]+/g) || []).map(Number);

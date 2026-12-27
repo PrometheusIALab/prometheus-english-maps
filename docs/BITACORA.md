@@ -1,5 +1,21 @@
 # Bitácora
 
+## 27/12/2026 · Clase de *always / never* (v0.7.0) · Claude Code
+
+**Clase:** `src/clases/A1-06.js`, sobre el mapa A1-06. Ramas: `escala`, `antes`, `be`, `nunca`, `veces`, `cuanto`. En «A veces trabajo de noche» se aceptan las tres posiciones de *sometimes*.
+
+**Para sumar la próxima clase (A1-07, plurales):** alcanza con crear `src/clases/A1-07.js`. Las pruebas de la app, las de navegador y `npm run verificar` leen la carpeta. Falta actualizar a mano la lista del README.
+
+**Otros cambios**
+- `src/paginas.mjs`: una celda sin letras, como «100 %», no lleva renglón de pronunciación.
+- `test/sitio.test.mjs`: el límite de 400 KB de la caché inicial de la app se mide ahora **comprimido**, que es lo que se descarga. Sin comprimir va por 393 KB. El de los mapas sigue igual.
+
+**Conexión con GitHub:** el envío de la v0.6.0 publicó la app solo («Workers Builds: prometheus-practica-ingles», correcto). Los dos sitios se arman uno después del otro.
+
+**Comprobado antes de publicar:** las tres suites completas; los 36 ejercicios respondidos bien y mal; pantallas a 390 px.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
 ## 27/12/2026 · English Maps Trainer y *do / does* (v0.6.0) · Claude Code
 
 **Pedido de Edu:** «Práctica» no identifica a la app entre las demás de capacitación ni la distingue de Technical English. Eligió **English Maps Trainer**, con el mismo esquema que Python Academy y Python Trainer.

@@ -1,12 +1,13 @@
 // Comprueba los dos sitios publicados. Uso: node tools/verificar-publicado.mjs [mapas] [práctica]
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { blobSha } from './lib.mjs';
 import { launch, sleep } from './chrome.mjs';
 
 const base = (process.argv[2] || 'https://english-maps.prometheusialab.com').replace(/\/$/, '');
 const app = (process.argv[3] || 'https://english-maps-trainer.prometheusialab.com').replace(/\/$/, '');
 const { assets } = JSON.parse(await readFile(new URL('../catalogo-procedencia.json', import.meta.url), 'utf8'));
+const clases = await Promise.all((await readdir(new URL('../src/clases/', import.meta.url))).sort().map(async (f) => (await import(`../src/clases/${f}`)).default));
 const ok = (m) => console.log('✔', m);
 
 const queue = [...assets];
@@ -49,7 +50,8 @@ try {
   await page.until(`/Guardada/.test(document.querySelector('#estado-guardado').textContent)`, 20000);
   assert.deepEqual(page.errors, []);
   ok('filtro, guardado y consola sin errores');
-  for (const [id, mal, bien, rama = 'formas'] of [['A1-02', 'am', 'is'], ['A1-03', 'have got', 'has got'], ['A1-04', 'am need', 'need', 'uso'], ['A1-05', 'Do', 'Does', 'ayuda']]) {
+  for (const { id, ramas: [{ punto: rama, guiada: { ok: bien, ops } }] } of clases) {
+  const mal = Object.keys(ops).find((o) => o !== bien);
   await page.goto(`${app}/${id}/`);
   await page.until(`document.querySelector('[data-lista]')`);
   assert.equal(await page.evaluate(`document.querySelectorAll('.rama').length`), 6);
@@ -60,7 +62,7 @@ try {
   }
   assert.deepEqual(page.errors, []);
   await page.until(`navigator.serviceWorker.controller`);
-  ok('English Maps Trainer: las cuatro clases corrigen, explican y guardan');
+  ok('English Maps Trainer: todas las clases corrigen, explican y guardan');
   const off = { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 };
   await page.send('Network.emulateNetworkConditions', off);
   assert.ok(await chrome.workersOffline(), 'no hay service worker');
@@ -68,8 +70,8 @@ try {
   await sleep(300);
   assert.equal(await page.evaluate(`fetch(document.querySelector('#descargar').href).then((r) => r.arrayBuffer()).then((b) => b.byteLength)`), assets.find((a) => a.id === 'A1-02').source_pdf.bytes);
   await page.goto(app + '/');
-  await page.until(`document.querySelectorAll('.tema').length === 4 && [...document.querySelectorAll('.estado')].every((e) => e.textContent === '1 de 6 ramas vistas')`);
-  for (const id of ['A1-02', 'A1-03', 'A1-04', 'A1-05']) {
+  await page.until(`document.querySelectorAll('.tema').length === ${clases.length} && [...document.querySelectorAll('.estado')].every((e) => e.textContent === '1 de 6 ramas vistas')`);
+  for (const { id } of clases) {
     await page.goto(`${app}/${id}/`);
     await page.until(`document.querySelector('[data-lista]') && /1 de 6/.test(document.querySelector('#avance-texto').textContent)`);
   }
