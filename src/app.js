@@ -162,6 +162,7 @@ async function sheetPage() {
   });
 
   if (!canSave) return;
+  await navigator.serviceWorker.ready; // si el navegador no lo instala, no se ofrece guardar: la copia no abriría sin internet
   save.addEventListener('click', async () => {
     save.disabled = true;
     try {

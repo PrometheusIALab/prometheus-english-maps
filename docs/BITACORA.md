@@ -11,6 +11,8 @@
 
 **Verificación en el sitio publicado:** los 66 PDF coinciden con el SHA original; las 66 fichas muestran créditos; cabeceras, 404 y licencias; filtro, guardado, apertura sin conexión y aviso en Chrome con ancho de celular emulado; consola sin errores.
 
+**Corrección v0.1.2:** el navegador integrado de la app de Claude no instala el service worker en sitios externos y la ficha ofrecía guardar igual. Ahora `src/app.js` espera a `serviceWorker.ready` antes de mostrar el botón. En Chrome funciona. Hay prueba.
+
 **No se probó:** celular físico, Safari, Firefox ni impresión en papel.
 
 **Pendientes, en orden** (reemplaza la lista de la entrada anterior)

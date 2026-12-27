@@ -2,7 +2,7 @@
 
 Biblioteca gratuita de 66 mapas de gramática inglesa en PDF, del A1 al C2. Se puede buscar, filtrar por nivel, ver, imprimir, descargar y guardar cada lámina para usarla sin conexión.
 
-**Sitio:** https://english-maps.prometheusialab.com · v0.1.1, fase 1 publicada el 27/12/2026 con la aprobación de Edu.
+**Sitio:** https://english-maps.prometheusialab.com · v0.1.2, fase 1 publicada el 27/12/2026 con la aprobación de Edu.
 
 ## De quién es cada cosa
 

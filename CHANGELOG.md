@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.1.2 · 27/12/2026
+
+- «Guardar sin conexión» aparece solo si el navegador pudo instalar el modo sin conexión.
+
 ## 0.1.1 · 27/12/2026 · publicada
 
 - Sitio en línea: https://english-maps.prometheusialab.com

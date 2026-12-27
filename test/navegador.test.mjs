@@ -128,6 +128,18 @@ test('guardar falla con aviso claro si no hay espacio o el archivo llega alterad
   assert.equal(await page.evaluate(`caches.open('pem-laminas-v1').then((c) => c.keys()).then((k) => k.length)`), 0);
 });
 
+test('si el navegador no instala el service worker, no se ofrece guardar y el resto funciona', async () => {
+  const { identifier } = await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `
+    navigator.serviceWorker.register = () => Promise.reject(new Error('bloqueado'));
+    Object.defineProperty(navigator.serviceWorker, 'ready', { value: new Promise(() => {}) });` });
+  await page.goto(server.url + '/fichas/A1-03/');
+  await page.until(`!document.querySelector('#hecha').hidden`);
+  await new Promise((r) => setTimeout(r, 400));
+  assert.equal(await page.evaluate(`document.querySelector('#guardar').hidden`), true);
+  assert.equal(await page.evaluate(`document.querySelector('#descargar').getClientRects().length`), 1);
+  await page.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+});
+
 test('el progreso no pisa lo que marcó otra pestaña y no se borra si está dañado', async () => {
   await page.goto(server.url + '/fichas/A1-02/');
   await page.until(`!document.querySelector('#hecha').hidden`);
