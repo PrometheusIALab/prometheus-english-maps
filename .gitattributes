@@ -1,0 +1,10 @@
+* text=auto eol=lf
+pdf/** -text
+content/** -text
+upstream/** -text
+catalogo-procedencia.json -text
+validacion.txt -text
+*.pdf binary
+*.webp binary
+*.png binary
+*.woff2 binary

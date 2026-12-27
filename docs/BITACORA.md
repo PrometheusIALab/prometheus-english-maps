@@ -1,0 +1,35 @@
+# Bitácora
+
+## 27/12/2026 · Fase 1: biblioteca (v0.1.0) · Claude Code
+
+**Pedido de Edu:** ejecutar la fase 1 de [ENCARGO-FASE-1.md](ENCARGO-FASE-1.md) con el paquete semilla v0.1, respetar licencias y dejar el prototipo probado en `main`, sin ramas sueltas.
+
+**Qué se hizo**
+- Se incorporó la semilla sin modificar y se bajaron los 66 PDF de la revisión fijada (`tools/fetch-pdfs.mjs`). Los 66 coinciden en SHA y tamaño: 151.117.596 bytes, 1.244 páginas.
+- `tools/audit-pdfs.mjs` revisa la estructura: sin JavaScript, acciones, adjuntos, formularios, cifrado ni enlaces.
+- `build.mjs` genera páginas estáticas con `src/paginas.mjs`. `src/app.js` agrega búsqueda, filtros, progreso y guardado. `src/sw.js` maneja el uso sin conexión.
+
+**Decisiones**
+- Páginas reales por ficha (`/fichas/A1-02/`): funcionan sin JavaScript y se pueden compartir.
+- Los PDF están en el repositorio (145 MB) para servirlos desde el dominio propio, sin R2 ni depender de GitHub.
+- La caché inicial pesa unos 200 KB y no incluye PDF ni vistas previas. Las láminas guardadas van en otra caché (`pem-laminas-v1`), que las actualizaciones no tocan. No renombrarla sin migrar.
+- Progreso en `localStorage`, clave `pem:progreso:v1`. Si está dañado, se avisa y no se sobrescribe.
+- Los colores de nivel son los funcionales del Brand Book, en el mismo orden que usa el autor. Logo, íconos, fondo y tipografías vienen del portal y de Technical English.
+- Los libros enlazan a la edición v1.0 fija en GitHub e indican «65 mapas en total». No se copian.
+- Las pruebas de navegador manejan Chrome directo, sin instalar paquetes.
+
+**Verificación**
+- `npm test`: 20 de 20, con seis sabotajes en una copia aislada (byte cambiado, PDF faltante, JSON tocado, ID repetido, ficha menos, URL a `main`). En todos el build falla y conserva la versión anterior.
+- `npm run test:browser`: 10 de 10 en Chrome: búsqueda, filtros, teclado, contraste, 320/360/390/768/1280 px, falta de espacio, archivo incompleto, progreso y corte real del servidor.
+- Revisión visual de una lámina por nivel. Detector de Impeccable: solo objeta Montserrat, que es obligatoria por el Brand Book. Pasada crítica con Unslop.
+
+**No se probó:** un celular físico (los anchos son emulación), Safari ni Firefox, impresión en papel, ni el sitio en Cloudflare.
+
+**Pendientes, en orden**
+1. Edu prueba el prototipo y aprueba o pide cambios.
+2. Con su aprobación, publicar: en Cloudflare, Workers, conectar este repositorio, rama `main`, comando de despliegue `npx wrangler deploy`. `wrangler.json` ya corre `npm run build` y define `english-maps.prometheusialab.com`.
+3. Verificar en el dominio las descargas, las cabeceras y el uso sin conexión en un celular real.
+4. Recién entonces, agregar la tarjeta en el portal Academy y el enlace desde Technical English. Esos repositorios no se tocaron.
+5. La fase 2 (tres fichas interactivas) no empieza sin aprobación de la biblioteca y presupuesto.
+
+Desarrollado por PrometheusIALab · © 2026 PrometheusIALab

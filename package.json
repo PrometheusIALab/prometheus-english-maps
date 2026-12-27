@@ -1,0 +1,14 @@
+{
+  "name": "prometheus-english-maps",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/catalogo.test.mjs test/sitio.test.mjs test/negativo.test.mjs",
+    "test:browser": "node --test test/navegador.test.mjs",
+    "build": "npm test && node build.mjs",
+    "start": "node serve.mjs",
+    "pdfs": "node tools/fetch-pdfs.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

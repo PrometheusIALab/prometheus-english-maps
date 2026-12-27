@@ -1,0 +1,1269 @@
+{
+  "schema_version": 1,
+  "source": {
+    "project": "English all levels · Mario's English Maps",
+    "author": "Óscar R. Garrucho (oskarko)",
+    "repository": "https://github.com/oskarko/English-all-levels",
+    "commit": "bff582072116232a6a245bbabea17be943aac6ef",
+    "content_license": "CC-BY-4.0",
+    "code_license": "MIT",
+    "content_license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "exported": "2026-12-27",
+  "assets": [
+    {
+      "id": "A1-01",
+      "level": "A1",
+      "title": "EL ALFABETO",
+      "file_title": "El alfabeto",
+      "subtitle": "The alphabet · las letras en inglés",
+      "icon": "🔤",
+      "source_json": {
+        "path": "content/A1/A1-01-alphabet.json",
+        "sha": "daba994796fe8ac2b30c002aacf0f12121e78292",
+        "bytes": 42955
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-01-alphabet.pdf",
+        "sha": "f4927998a7f3e4f30710403fcef07e50e99d4369",
+        "bytes": 2515202,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-01-alphabet.pdf"
+      }
+    },
+    {
+      "id": "A1-02",
+      "level": "A1",
+      "title": "EL VERBO TO BE",
+      "file_title": "El verbo to be",
+      "subtitle": "Am, is, are · ser y estar",
+      "icon": "😊",
+      "source_json": {
+        "path": "content/A1/A1-02-to-be.json",
+        "sha": "287b7687170accdddb1cb2cf0fd2948638553056",
+        "bytes": 38653
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-02-to-be.pdf",
+        "sha": "05c21cae64c2c1ea536d907f82ead1d909764fe5",
+        "bytes": 2023857,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-02-to-be.pdf"
+      }
+    },
+    {
+      "id": "A1-03",
+      "level": "A1",
+      "title": "HAVE GOT y HAS GOT",
+      "file_title": "Have got y has got",
+      "subtitle": "Have got and has got · tener",
+      "icon": "🎒",
+      "source_json": {
+        "path": "content/A1/A1-03-have-got.json",
+        "sha": "1a02f2cbc9b58a0cdb894aa55e6d8951c79ef585",
+        "bytes": 28231
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-03-have-got.pdf",
+        "sha": "cfc6d82fcac60b77ba0807a17da0b68db8435986",
+        "bytes": 1938625,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-03-have-got.pdf"
+      }
+    },
+    {
+      "id": "A1-04",
+      "level": "A1",
+      "title": "PRESENT SIMPLE",
+      "file_title": "Present simple",
+      "subtitle": "Present simple · rutinas y la -s",
+      "icon": "⏰",
+      "source_json": {
+        "path": "content/A1/A1-04-present-simple.json",
+        "sha": "358ca748d61b6a4ba4579f17a2fd46ddab8278d0",
+        "bytes": 39718
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-04-present-simple.pdf",
+        "sha": "1d749bd6e4694b62d9ebb3d5c940ac5284581e0f",
+        "bytes": 2198106,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-04-present-simple.pdf"
+      }
+    },
+    {
+      "id": "A1-05",
+      "level": "A1",
+      "title": "DO y DOES",
+      "file_title": "Do y does",
+      "subtitle": "Do and does · negativas y preguntas",
+      "icon": "❓",
+      "source_json": {
+        "path": "content/A1/A1-05-do-does.json",
+        "sha": "4003da851e85f61a2b219cb5884e19de9ac5a476",
+        "bytes": 38430
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-05-do-does.pdf",
+        "sha": "63b9ccf42739171f6dae62e287e090793433702c",
+        "bytes": 1989584,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-05-do-does.pdf"
+      }
+    },
+    {
+      "id": "A1-06",
+      "level": "A1",
+      "title": "ALWAYS, NEVER…",
+      "file_title": "Adverbios de frecuencia",
+      "subtitle": "Adverbs of frequency · ¿con qué frecuencia?",
+      "icon": "🔁",
+      "source_json": {
+        "path": "content/A1/A1-06-frequency-adverbs.json",
+        "sha": "725e0aebf0e7f2983a01cb0e0a4ff4f57f1fd8d3",
+        "bytes": 42210
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-06-frequency-adverbs.pdf",
+        "sha": "3f4cc777506f2e498cfdfc205b13b2ce389bf885",
+        "bytes": 2232083,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-06-frequency-adverbs.pdf"
+      }
+    },
+    {
+      "id": "A1-07",
+      "level": "A1",
+      "title": "LOS PLURALES",
+      "file_title": "Los plurales",
+      "subtitle": "Plurals · uno, dos, muchos",
+      "icon": "🐑",
+      "source_json": {
+        "path": "content/A1/A1-07-plurals.json",
+        "sha": "0b959b92ed35b95663cc7e0d00346835f24b568b",
+        "bytes": 33216
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-07-plurals.pdf",
+        "sha": "dcb3bdccc27fc3468f7488cc435ef0ba4d24c3fc",
+        "bytes": 2271693,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-07-plurals.pdf"
+      }
+    },
+    {
+      "id": "A1-08",
+      "level": "A1",
+      "title": "A, AN y THE",
+      "file_title": "A, an y the",
+      "subtitle": "Articles · un, una, el, la, los, las",
+      "icon": "🍎",
+      "source_json": {
+        "path": "content/A1/A1-08-articles.json",
+        "sha": "db9b5c012a8e3005b46a2ed4054be0db0c2bb8d4",
+        "bytes": 31177
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-08-articles.pdf",
+        "sha": "d6884aa6352ad81bd435d6a77640597810b9eccd",
+        "bytes": 2120623,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-08-articles.pdf"
+      }
+    },
+    {
+      "id": "A1-09",
+      "level": "A1",
+      "title": "THIS, THAT, THESE, THOSE",
+      "file_title": "This, that, these, those",
+      "subtitle": "Demonstratives · este, ese, estos, esos",
+      "icon": "👉",
+      "source_json": {
+        "path": "content/A1/A1-09-this-that.json",
+        "sha": "92727b1e05de3958706996a221065f8f42eff618",
+        "bytes": 30297
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-09-this-that.pdf",
+        "sha": "aa81dad5ac0b5711c0a169e2f13a48d94a4617ea",
+        "bytes": 2099471,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-09-this-that.pdf"
+      }
+    },
+    {
+      "id": "A1-10",
+      "level": "A1",
+      "title": "MY, YOUR… y 'S",
+      "file_title": "My, your… y 's",
+      "subtitle": "Possessives · mi, tu, su… y el 's",
+      "icon": "🏷️",
+      "source_json": {
+        "path": "content/A1/A1-10-possessives.json",
+        "sha": "8fab2b03093183cc1371c30373addcba43cb26e5",
+        "bytes": 31966
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-10-possessives.pdf",
+        "sha": "70558e700503ee852edf39637b16a1511b0558bf",
+        "bytes": 2196987,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-10-possessives.pdf"
+      }
+    },
+    {
+      "id": "A1-11",
+      "level": "A1",
+      "title": "THERE IS y THERE ARE",
+      "file_title": "There is y there are",
+      "subtitle": "There is / there are · hay",
+      "icon": "🏡",
+      "source_json": {
+        "path": "content/A1/A1-11-there-is-are.json",
+        "sha": "209ec82c6eed03e22fa35ba2080ec6e2f701daf5",
+        "bytes": 31667
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-11-there-is-are.pdf",
+        "sha": "e041cdf527a71b0472aaabcf9725d56fbcc9927e",
+        "bytes": 2109306,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-11-there-is-are.pdf"
+      }
+    },
+    {
+      "id": "A1-12",
+      "level": "A1",
+      "title": "CAN y CAN'T",
+      "file_title": "Can y can't",
+      "subtitle": "Can and can't · saber hacer, poder",
+      "icon": "💪",
+      "source_json": {
+        "path": "content/A1/A1-12-can.json",
+        "sha": "c6d0c2ef593cea8f82392c15a9596c5a378f42b2",
+        "bytes": 29029
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-12-can.pdf",
+        "sha": "a6a194c2d598fa5d3ca6050e266c69e0701faddb",
+        "bytes": 2088269,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-12-can.pdf"
+      }
+    },
+    {
+      "id": "A1-13",
+      "level": "A1",
+      "title": "PREPOSICIONES DE LUGAR",
+      "file_title": "Preposiciones de lugar",
+      "subtitle": "Prepositions of place · ¿dónde está?",
+      "icon": "📦",
+      "source_json": {
+        "path": "content/A1/A1-13-prepositions-place.json",
+        "sha": "b39eca1b675e9fe99cddae1fef80c2edb3eb824d",
+        "bytes": 31735
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-13-prepositions-place.pdf",
+        "sha": "07732d677c880dcb1ddc16838b2a7bda9e369921",
+        "bytes": 2150585,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-13-prepositions-place.pdf"
+      }
+    },
+    {
+      "id": "A1-14",
+      "level": "A1",
+      "title": "PRESENT CONTINUOUS",
+      "file_title": "Present continuous",
+      "subtitle": "Present continuous · lo que pasa ahora",
+      "icon": "🎬",
+      "source_json": {
+        "path": "content/A1/A1-14-present-continuous.json",
+        "sha": "ac86bf17e1695907e2fbf5dd2a4e0b1dff0a2a09",
+        "bytes": 30592
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-14-present-continuous.pdf",
+        "sha": "581c14a93fdc95934ed8c2b1aa582ec83adad040",
+        "bytes": 2186443,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-14-present-continuous.pdf"
+      }
+    },
+    {
+      "id": "A1-15",
+      "level": "A1",
+      "title": "WHAT, WHERE, WHO…",
+      "file_title": "What, where, who",
+      "subtitle": "Question words · palabras para preguntar",
+      "icon": "🕵️",
+      "source_json": {
+        "path": "content/A1/A1-15-question-words.json",
+        "sha": "31e97617ba5a86340ed31cdd5716d02d2ab3d6df",
+        "bytes": 30581
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-15-question-words.pdf",
+        "sha": "a566a10f90b7a568969209aa388fe19341d39f52",
+        "bytes": 2131247,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-15-question-words.pdf"
+      }
+    },
+    {
+      "id": "A1-16",
+      "level": "A1",
+      "title": "LOS ADJETIVOS",
+      "file_title": "Los adjetivos",
+      "subtitle": "Adjectives · cómo son las cosas",
+      "icon": "🎨",
+      "source_json": {
+        "path": "content/A1/A1-16-adjectives.json",
+        "sha": "54b0cb6e77a1b3c4e37914e4c25e9de98c5e2624",
+        "bytes": 27836
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-16-adjectives.pdf",
+        "sha": "af1ac857e46af23beb3c74b6fad642d45ef31d6e",
+        "bytes": 2069068,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-16-adjectives.pdf"
+      }
+    },
+    {
+      "id": "A1-17",
+      "level": "A1",
+      "title": "NÚMEROS y LA HORA",
+      "file_title": "Números y la hora",
+      "subtitle": "Numbers, dates and time · números, fechas y la hora",
+      "icon": "⏰",
+      "source_json": {
+        "path": "content/A1/A1-17-numbers-time.json",
+        "sha": "068c19acd44e77526bdf9de9b8cb516a5ddb145a",
+        "bytes": 30372
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-17-numbers-time.pdf",
+        "sha": "e4ec8f806e9c4e85c4226b7b4578cc96f41cb6a8",
+        "bytes": 2221137,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-17-numbers-time.pdf"
+      }
+    },
+    {
+      "id": "A1-18",
+      "level": "A1",
+      "title": "DESCRIBIR A UNA PERSONA",
+      "file_title": "Describir a una persona",
+      "subtitle": "Describing people · cómo es una persona",
+      "icon": "🧒",
+      "source_json": {
+        "path": "content/A1/A1-18-describing-people.json",
+        "sha": "fb19035ca0a089bf564544c1f4056bb8d673b239",
+        "bytes": 37810
+      },
+      "source_pdf": {
+        "path": "pdf/A1/A1-18-describing-people.pdf",
+        "sha": "471769a33a5d48a459437ed2c3f7a955f9c4198f",
+        "bytes": 2522179,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A1/A1-18-describing-people.pdf"
+      }
+    },
+    {
+      "id": "A2-01",
+      "level": "A2",
+      "title": "WAS y WERE",
+      "file_title": "Was y were",
+      "subtitle": "Was and were · el pasado de to be",
+      "icon": "⏳",
+      "source_json": {
+        "path": "content/A2/A2-01-was-were.json",
+        "sha": "c615c03d6045ab1aaa6e13f459fa190e15c8c3ca",
+        "bytes": 33183
+      },
+      "source_pdf": {
+        "path": "pdf/A2/A2-01-was-were.pdf",
+        "sha": "ecea6b5a80f33ab23d09e479aed2c0ff18659956",
+        "bytes": 2210970,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A2/A2-01-was-were.pdf"
+      }
+    },
+    {
+      "id": "A2-02",
+      "level": "A2",
+      "title": "PASADO REGULAR (-ED)",
+      "file_title": "Pasado regular (-ed)",
+      "subtitle": "Regular past simple · verbos con -ed",
+      "icon": "⏪",
+      "source_json": {
+        "path": "content/A2/A2-02-past-regular.json",
+        "sha": "54f95fcef4c8bdf810bf91d426a3561d2cfc3018",
+        "bytes": 44881
+      },
+      "source_pdf": {
+        "path": "pdf/A2/A2-02-past-regular.pdf",
+        "sha": "8dd03a29e3ef0d39ace090596ab853e2b0ac8075",
+        "bytes": 2326228,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A2/A2-02-past-regular.pdf"
+      }
+    },
+    {
+      "id": "A2-03",
+      "level": "A2",
+      "title": "VERBOS IRREGULARES",
+      "file_title": "Verbos irregulares",
+      "subtitle": "Irregular verbs · el pasado sin -ed",
+      "icon": "⚡",
+      "source_json": {
+        "path": "content/A2/A2-03-past-irregular.json",
+        "sha": "e8f71f81928bf0385938aa244ad898cc339bc4e9",
+        "bytes": 44087
+      },
+      "source_pdf": {
+        "path": "pdf/A2/A2-03-past-irregular.pdf",
+        "sha": "fac37f1dd2a284f5e1004f9282084882394fe97c",
+        "bytes": 2239867,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A2/A2-03-past-irregular.pdf"
+      }
+    },
+    {
+      "id": "A2-04",
+      "level": "A2",
+      "title": "DID y DIDN'T",
+      "file_title": "Did y didn't",
+      "subtitle": "Did and didn't · negativas y preguntas en pasado",
+      "icon": "🕵️",
+      "source_json": {
+        "path": "content/A2/A2-04-did-didnt.json",
+        "sha": "584d91d24ebb88aacb0d2867994d53028a002e83",
+        "bytes": 40156
+      },
+      "source_pdf": {
+        "path": "pdf/A2/A2-04-did-didnt.pdf",
+        "sha": "8bf786d9e4e38d0a962d0ff195fb0d67c61dd313",
+        "bytes": 2158325,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A2/A2-04-did-didnt.pdf"
+      }
+    },
+    {
+      "id": "A2-05",
+      "level": "A2",
+      "title": "COMPARATIVOS",
+      "file_title": "Comparativos",
+      "subtitle": "Comparatives · comparar dos cosas",
+      "icon": "⚖️",
+      "source_json": {
+        "path": "content/A2/A2-05-comparatives.json",
+        "sha": "613f0b371e12fdb0aab289d4e286a16aa34ea06a",
+        "bytes": 43420
+      },
+      "source_pdf": {
+        "path": "pdf/A2/A2-05-comparatives.pdf",
+        "sha": "e4eaaa96e0689a18edd67cf36c9fec44aeb9a6b6",
+        "bytes": 2347045,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A2/A2-05-comparatives.pdf"
+      }
+    },
+    {
+      "id": "A2-06",
+      "level": "A2",
+      "title": "SUPERLATIVOS",
+      "file_title": "Superlativos",
+      "subtitle": "Superlatives · el más…, el mejor, el peor",
+      "icon": "🏆",
+      "source_json": {
+        "path": "content/A2/A2-06-superlatives.json",
+        "sha": "3027c1ff4d47ef0054ab9ab755b91597445113e1",
+        "bytes": 36018
+      },
+      "source_pdf": {
+        "path": "pdf/A2/A2-06-superlatives.pdf",
+        "sha": "230dce8eb833b97628b124fd6520ae24cc6be1d2",
+        "bytes": 2427311,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A2/A2-06-superlatives.pdf"
+      }
+    },
+    {
+      "id": "A2-07",
+      "level": "A2",
+      "title": "IN, ON y AT (TIEMPO)",
+      "file_title": "In, on y at (tiempo)",
+      "subtitle": "Prepositions of time · ¿cuándo pasa?",
+      "icon": "📅",
+      "source_json": {
+        "path": "content/A2/A2-07-prepositions-time.json",
+        "sha": "ccc736997fc26895ef39580824d0ad977f5e8b18",
+        "bytes": 34016
+      },
+      "source_pdf": {
+        "path": "pdf/A2/A2-07-prepositions-time.pdf",
+        "sha": "bc2fd83d01838a06fa82ba4b170766ed6fe2bffc",
+        "bytes": 2386429,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A2/A2-07-prepositions-time.pdf"
+      }
+    },
+    {
+      "id": "A2-08",
+      "level": "A2",
+      "title": "SOME, ANY, MUCH, MANY",
+      "file_title": "Some, any, much, many",
+      "subtitle": "Countable and uncountable · cantidades",
+      "icon": "🛒",
+      "source_json": {
+        "path": "content/A2/A2-08-some-any-much-many.json",
+        "sha": "c07c3beebab59f4605e8874b7da90c2f4182779b",
+        "bytes": 34671
+      },
+      "source_pdf": {
+        "path": "pdf/A2/A2-08-some-any-much-many.pdf",
+        "sha": "75f2f13a78e63e682794e16cc6758b9bf79f852c",
+        "bytes": 2317321,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A2/A2-08-some-any-much-many.pdf"
+      }
+    },
+    {
+      "id": "A2-09",
+      "level": "A2",
+      "title": "EL FUTURO CON GOING TO",
+      "file_title": "Going to",
+      "subtitle": "Be going to · planes y predicciones",
+      "icon": "🔮",
+      "source_json": {
+        "path": "content/A2/A2-09-going-to.json",
+        "sha": "1480e9a3d21f1de4ada9369877d60aa4cbbe5983",
+        "bytes": 35033
+      },
+      "source_pdf": {
+        "path": "pdf/A2/A2-09-going-to.pdf",
+        "sha": "91f1191954a5317dfedebc970d944d780cabe5b2",
+        "bytes": 2311820,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A2/A2-09-going-to.pdf"
+      }
+    },
+    {
+      "id": "A2-10",
+      "level": "A2",
+      "title": "SIMPLE vs CONTINUOUS",
+      "file_title": "Simple vs continuous",
+      "subtitle": "Present simple and present continuous · siempre o ahora",
+      "icon": "🔄",
+      "source_json": {
+        "path": "content/A2/A2-10-present-simple-vs-continuous.json",
+        "sha": "53a573d19841a2f7b1f2576a191274785b841cb7",
+        "bytes": 33808
+      },
+      "source_pdf": {
+        "path": "pdf/A2/A2-10-present-simple-vs-continuous.pdf",
+        "sha": "9ca37cb249c1641ff426af5a18688fe5478709a1",
+        "bytes": 2274163,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A2/A2-10-present-simple-vs-continuous.pdf"
+      }
+    },
+    {
+      "id": "A2-11",
+      "level": "A2",
+      "title": "MUST y HAVE TO",
+      "file_title": "Must y have to",
+      "subtitle": "Must and have to · obligación y prohibición",
+      "icon": "🚦",
+      "source_json": {
+        "path": "content/A2/A2-11-must-have-to.json",
+        "sha": "2594e43adeb7e2bef8751ef61cbc28da6071742f",
+        "bytes": 44571
+      },
+      "source_pdf": {
+        "path": "pdf/A2/A2-11-must-have-to.pdf",
+        "sha": "83ad378f3243763c61157208243ec290f03c38ee",
+        "bytes": 2298291,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A2/A2-11-must-have-to.pdf"
+      }
+    },
+    {
+      "id": "A2-12",
+      "level": "A2",
+      "title": "ADVERBIOS DE MODO",
+      "file_title": "Adverbios de modo",
+      "subtitle": "Adverbs of manner · cómo hacemos las cosas",
+      "icon": "🏃",
+      "source_json": {
+        "path": "content/A2/A2-12-adverbs-manner.json",
+        "sha": "99b88f38ebea19168239135296de37be6d3371f6",
+        "bytes": 40724
+      },
+      "source_pdf": {
+        "path": "pdf/A2/A2-12-adverbs-manner.pdf",
+        "sha": "3e7b05c0f767ea079d85caaa71be3f98a87a9c2b",
+        "bytes": 2321630,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A2/A2-12-adverbs-manner.pdf"
+      }
+    },
+    {
+      "id": "A2-13",
+      "level": "A2",
+      "title": "ME, HIM… y MINE",
+      "file_title": "Me, him y mine",
+      "subtitle": "Object and possessive pronouns · pronombres",
+      "icon": "🎁",
+      "source_json": {
+        "path": "content/A2/A2-13-object-possessive-pronouns.json",
+        "sha": "0cb451f5abb3daf507a53a312b659ffd874f477d",
+        "bytes": 40776
+      },
+      "source_pdf": {
+        "path": "pdf/A2/A2-13-object-possessive-pronouns.pdf",
+        "sha": "02942529ca558338be8a3ceb888b524008fe1730",
+        "bytes": 2179139,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A2/A2-13-object-possessive-pronouns.pdf"
+      }
+    },
+    {
+      "id": "A2-14",
+      "level": "A2",
+      "title": "PRECIOS y DINERO",
+      "file_title": "Precios y dinero",
+      "subtitle": "Shopping and money · de compras",
+      "icon": "🛍️",
+      "source_json": {
+        "path": "content/A2/A2-14-shopping-money.json",
+        "sha": "1bde9b311a62b163ca744e79aa3567b6b3c6d196",
+        "bytes": 41725
+      },
+      "source_pdf": {
+        "path": "pdf/A2/A2-14-shopping-money.pdf",
+        "sha": "014180be8d348a8a690b56e85307aefdbbba3582",
+        "bytes": 2283530,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/A2/A2-14-shopping-money.pdf"
+      }
+    },
+    {
+      "id": "B1-01",
+      "level": "B1",
+      "title": "PRESENT PERFECT",
+      "file_title": "Present perfect (experiencias)",
+      "subtitle": "Present perfect · experiencias de la vida",
+      "icon": "🌍",
+      "source_json": {
+        "path": "content/B1/B1-01-present-perfect-experiences.json",
+        "sha": "0994fdf7326026fdb47c2de82ef78ec19f7f6e64",
+        "bytes": 48019
+      },
+      "source_pdf": {
+        "path": "pdf/B1/B1-01-present-perfect-experiences.pdf",
+        "sha": "c4d0e0dba34b8f24fd361538576d6e966c700d62",
+        "bytes": 2282052,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B1/B1-01-present-perfect-experiences.pdf"
+      }
+    },
+    {
+      "id": "B1-02",
+      "level": "B1",
+      "title": "ALREADY, YET y JUST",
+      "file_title": "Already, yet y just",
+      "subtitle": "Already, yet, just and still · ya, todavía, acabar de",
+      "icon": "⏳",
+      "source_json": {
+        "path": "content/B1/B1-02-already-yet-just.json",
+        "sha": "d75e16e42df384a620b2b06e7b6da6eff10b28fd",
+        "bytes": 44903
+      },
+      "source_pdf": {
+        "path": "pdf/B1/B1-02-already-yet-just.pdf",
+        "sha": "1b187d0777bf2b16af819ccc849155322a6c33f0",
+        "bytes": 2176807,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B1/B1-02-already-yet-just.pdf"
+      }
+    },
+    {
+      "id": "B1-03",
+      "level": "B1",
+      "title": "FOR y SINCE",
+      "file_title": "For y since",
+      "subtitle": "For and since · How long…? · desde / desde hace",
+      "icon": "⏱️",
+      "source_json": {
+        "path": "content/B1/B1-03-for-since.json",
+        "sha": "d88f4048567cfb6eab7cb7f63a0f87006b3b148a",
+        "bytes": 44486
+      },
+      "source_pdf": {
+        "path": "pdf/B1/B1-03-for-since.pdf",
+        "sha": "7af65709ef8b6d647b7696053b57e07bc16813c0",
+        "bytes": 2241225,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B1/B1-03-for-since.pdf"
+      }
+    },
+    {
+      "id": "B1-04",
+      "level": "B1",
+      "title": "PERFECT o PAST",
+      "file_title": "Present perfect o past simple",
+      "subtitle": "Present perfect vs past simple · ¿he ido o fui?",
+      "icon": "⚖️",
+      "source_json": {
+        "path": "content/B1/B1-04-perfect-vs-past.json",
+        "sha": "bdfbb9aedb0614493450ab963e9220637ffb5658",
+        "bytes": 44364
+      },
+      "source_pdf": {
+        "path": "pdf/B1/B1-04-perfect-vs-past.pdf",
+        "sha": "a01901c11fc32eb6f7e15300256d74e5611daaaa",
+        "bytes": 2065207,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B1/B1-04-perfect-vs-past.pdf"
+      }
+    },
+    {
+      "id": "B1-05",
+      "level": "B1",
+      "title": "PAST CONTINUOUS",
+      "file_title": "Past continuous",
+      "subtitle": "Past continuous · estaba haciendo",
+      "icon": "🎬",
+      "source_json": {
+        "path": "content/B1/B1-05-past-continuous.json",
+        "sha": "1158a1be5c8179a716de2379beeab5cfb604cd33",
+        "bytes": 45490
+      },
+      "source_pdf": {
+        "path": "pdf/B1/B1-05-past-continuous.pdf",
+        "sha": "e9fe86bec6a757ccce8f9c534e33b1df53daa3aa",
+        "bytes": 2122322,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B1/B1-05-past-continuous.pdf"
+      }
+    },
+    {
+      "id": "B1-06",
+      "level": "B1",
+      "title": "WILL o GOING TO",
+      "file_title": "Will o going to",
+      "subtitle": "Will, going to and present continuous · el futuro",
+      "icon": "🔮",
+      "source_json": {
+        "path": "content/B1/B1-06-future-forms.json",
+        "sha": "2689d0e6930ea1feec8ced287df02696bfb5ad83",
+        "bytes": 45598
+      },
+      "source_pdf": {
+        "path": "pdf/B1/B1-06-future-forms.pdf",
+        "sha": "a450038e20c6ceedc0ccba6fec46024388921659",
+        "bytes": 2146938,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B1/B1-06-future-forms.pdf"
+      }
+    },
+    {
+      "id": "B1-07",
+      "level": "B1",
+      "title": "FIRST CONDITIONAL",
+      "file_title": "First conditional",
+      "subtitle": "First conditional · si pasa esto, pasará aquello",
+      "icon": "☔",
+      "source_json": {
+        "path": "content/B1/B1-07-first-conditional.json",
+        "sha": "7b065d2473edea01bd6d4715fa3ce3d1979ca7d2",
+        "bytes": 38697
+      },
+      "source_pdf": {
+        "path": "pdf/B1/B1-07-first-conditional.pdf",
+        "sha": "18bd71236e02987053079a7e7935d96bf3ade99d",
+        "bytes": 2288692,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B1/B1-07-first-conditional.pdf"
+      }
+    },
+    {
+      "id": "B1-08",
+      "level": "B1",
+      "title": "SECOND CONDITIONAL",
+      "file_title": "Second conditional",
+      "subtitle": "Second conditional · situaciones imaginarias",
+      "icon": "💭",
+      "source_json": {
+        "path": "content/B1/B1-08-second-conditional.json",
+        "sha": "5cbaecf427f1427b27533ae00f034c315c486630",
+        "bytes": 38845
+      },
+      "source_pdf": {
+        "path": "pdf/B1/B1-08-second-conditional.pdf",
+        "sha": "26ca83493759427af03fd9b2a16fcc0770f1038e",
+        "bytes": 2188355,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B1/B1-08-second-conditional.pdf"
+      }
+    },
+    {
+      "id": "B1-09",
+      "level": "B1",
+      "title": "RELATIVE CLAUSES",
+      "file_title": "Relative clauses",
+      "subtitle": "Relative clauses · who, which, that, where, whose",
+      "icon": "🔗",
+      "source_json": {
+        "path": "content/B1/B1-09-relative-clauses.json",
+        "sha": "53bbae38c8b52762be835a70aef2fb264153421b",
+        "bytes": 36009
+      },
+      "source_pdf": {
+        "path": "pdf/B1/B1-09-relative-clauses.pdf",
+        "sha": "8efc2a0b4e052e3ee3ab5e5f41915bc317b02525",
+        "bytes": 2009923,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B1/B1-09-relative-clauses.pdf"
+      }
+    },
+    {
+      "id": "B1-10",
+      "level": "B1",
+      "title": "USED TO",
+      "file_title": "Used to",
+      "subtitle": "Used to · antes solía…, antes hacía…",
+      "icon": "📼",
+      "source_json": {
+        "path": "content/B1/B1-10-used-to.json",
+        "sha": "a425803d9853e92379822447faddb5e4f35fb2dd",
+        "bytes": 35609
+      },
+      "source_pdf": {
+        "path": "pdf/B1/B1-10-used-to.pdf",
+        "sha": "ee7c01bd5fa9d5dbbde4cd6c617497611cf8569f",
+        "bytes": 2082897,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B1/B1-10-used-to.pdf"
+      }
+    },
+    {
+      "id": "B1-11",
+      "level": "B1",
+      "title": "GERUNDIO o INFINITIVO",
+      "file_title": "Gerundio o infinitivo",
+      "subtitle": "Verb + -ing or verb + to · ¿doing o to do?",
+      "icon": "🎯",
+      "source_json": {
+        "path": "content/B1/B1-11-gerund-infinitive.json",
+        "sha": "2f4f1e9550025760a0fc95fcee1f0904639e1732",
+        "bytes": 32781
+      },
+      "source_pdf": {
+        "path": "pdf/B1/B1-11-gerund-infinitive.pdf",
+        "sha": "8fbd4e23222519cab6f902b998c28c9b142bf2c1",
+        "bytes": 2178368,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B1/B1-11-gerund-infinitive.pdf"
+      }
+    },
+    {
+      "id": "B1-12",
+      "level": "B1",
+      "title": "VOZ PASIVA (BÁSICA)",
+      "file_title": "Voz pasiva (básica)",
+      "subtitle": "The passive · present and past simple",
+      "icon": "🏗️",
+      "source_json": {
+        "path": "content/B1/B1-12-passive-basic.json",
+        "sha": "0affcd8110613afd5539603272079d74d6ff3c41",
+        "bytes": 36080
+      },
+      "source_pdf": {
+        "path": "pdf/B1/B1-12-passive-basic.pdf",
+        "sha": "f42da84c7b656b43b765e78681deba845a7ba09d",
+        "bytes": 2154649,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B1/B1-12-passive-basic.pdf"
+      }
+    },
+    {
+      "id": "B2-01",
+      "level": "B2",
+      "title": "THIRD CONDITIONAL",
+      "file_title": "Third conditional",
+      "subtitle": "Third conditional · el pasado que no fue",
+      "icon": "⏪",
+      "source_json": {
+        "path": "content/B2/B2-01-third-conditional.json",
+        "sha": "ee9ba5bf482093c64b6c62ccc2dc055c1286cda0",
+        "bytes": 50725
+      },
+      "source_pdf": {
+        "path": "pdf/B2/B2-01-third-conditional.pdf",
+        "sha": "1b182936055fd4ab0940f76d9c0a42d0766f9a83",
+        "bytes": 2339272,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B2/B2-01-third-conditional.pdf"
+      }
+    },
+    {
+      "id": "B2-02",
+      "level": "B2",
+      "title": "ESTILO INDIRECTO",
+      "file_title": "Estilo indirecto",
+      "subtitle": "Reported statements · contar lo que alguien dijo",
+      "icon": "🗣️",
+      "source_json": {
+        "path": "content/B2/B2-02-reported-statements.json",
+        "sha": "3740dab5a56683d0d56abdf6c977480af8a9d6c9",
+        "bytes": 52101
+      },
+      "source_pdf": {
+        "path": "pdf/B2/B2-02-reported-statements.pdf",
+        "sha": "42716694eb1ca56499d2ae5138958666007809a6",
+        "bytes": 2333755,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B2/B2-02-reported-statements.pdf"
+      }
+    },
+    {
+      "id": "B2-03",
+      "level": "B2",
+      "title": "PREGUNTAS y ÓRDENES",
+      "file_title": "Preguntas y órdenes indirectas",
+      "subtitle": "Reported questions & commands · estilo indirecto",
+      "icon": "📣",
+      "source_json": {
+        "path": "content/B2/B2-03-reported-questions.json",
+        "sha": "f66d448a439b83b3e95e438a10ee90ffd23d0b4f",
+        "bytes": 52817
+      },
+      "source_pdf": {
+        "path": "pdf/B2/B2-03-reported-questions.pdf",
+        "sha": "aaead1353bab4f2213bb16d0eae1fa07216587de",
+        "bytes": 2515426,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B2/B2-03-reported-questions.pdf"
+      }
+    },
+    {
+      "id": "B2-04",
+      "level": "B2",
+      "title": "VOZ PASIVA AVANZADA",
+      "file_title": "Voz pasiva avanzada",
+      "subtitle": "Advanced passive · todos los tiempos",
+      "icon": "🏗️",
+      "source_json": {
+        "path": "content/B2/B2-04-passive-advanced.json",
+        "sha": "3cfbd94d02accc55112d1ae73b1301908916538f",
+        "bytes": 50174
+      },
+      "source_pdf": {
+        "path": "pdf/B2/B2-04-passive-advanced.pdf",
+        "sha": "aeb6eb346fd3b24af99b033b6ec0fb6076953d38",
+        "bytes": 2331361,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B2/B2-04-passive-advanced.pdf"
+      }
+    },
+    {
+      "id": "B2-05",
+      "level": "B2",
+      "title": "PAST PERFECT",
+      "file_title": "Past perfect",
+      "subtitle": "Simple & continuous · el pasado del pasado",
+      "icon": "🕰️",
+      "source_json": {
+        "path": "content/B2/B2-05-past-perfect.json",
+        "sha": "91bbb998530dd45c786390a4b7b20cf9e7aefddb",
+        "bytes": 41635
+      },
+      "source_pdf": {
+        "path": "pdf/B2/B2-05-past-perfect.pdf",
+        "sha": "e93ac94b2f7983b59880361813816e9082a32931",
+        "bytes": 2283157,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B2/B2-05-past-perfect.pdf"
+      }
+    },
+    {
+      "id": "B2-06",
+      "level": "B2",
+      "title": "PRESENT PERFECT CONTINUOUS",
+      "file_title": "Present perfect continuous",
+      "subtitle": "Present perfect continuous · llevo + tiempo + -ando",
+      "icon": "⏳",
+      "source_json": {
+        "path": "content/B2/B2-06-present-perfect-continuous.json",
+        "sha": "af030067b1b7db72589e9d83742e02549f69af57",
+        "bytes": 43223
+      },
+      "source_pdf": {
+        "path": "pdf/B2/B2-06-present-perfect-continuous.pdf",
+        "sha": "4391ecd3351bdcbd80e31674a654f8559c3c33ad",
+        "bytes": 2398294,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B2/B2-06-present-perfect-continuous.pdf"
+      }
+    },
+    {
+      "id": "B2-07",
+      "level": "B2",
+      "title": "MODALES DE DEDUCCIÓN",
+      "file_title": "Modales de deducción",
+      "subtitle": "Modals of deduction · must, might, can't",
+      "icon": "🕵️",
+      "source_json": {
+        "path": "content/B2/B2-07-modals-deduction.json",
+        "sha": "6890b31f087f05b686e778bff85b2f1e61fff1ac",
+        "bytes": 40104
+      },
+      "source_pdf": {
+        "path": "pdf/B2/B2-07-modals-deduction.pdf",
+        "sha": "b5bda570ccc8db55b3446e4b87776630e358860f",
+        "bytes": 2253546,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B2/B2-07-modals-deduction.pdf"
+      }
+    },
+    {
+      "id": "B2-08",
+      "level": "B2",
+      "title": "WISH e IF ONLY",
+      "file_title": "Wish e if only",
+      "subtitle": "Wish and if only · deseos y lamentos",
+      "icon": "🌠",
+      "source_json": {
+        "path": "content/B2/B2-08-wish-if-only.json",
+        "sha": "33ec757bdd8a0bef608e4be926bc9fcabe234986",
+        "bytes": 38179
+      },
+      "source_pdf": {
+        "path": "pdf/B2/B2-08-wish-if-only.pdf",
+        "sha": "2d8a1683399dd3c59842aaeeb4b0b059ad33fff9",
+        "bytes": 2218530,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B2/B2-08-wish-if-only.pdf"
+      }
+    },
+    {
+      "id": "B2-09",
+      "level": "B2",
+      "title": "PHRASAL VERBS",
+      "file_title": "Phrasal verbs",
+      "subtitle": "Phrasal verbs · verbos con partícula",
+      "icon": "🧩",
+      "source_json": {
+        "path": "content/B2/B2-09-phrasal-verbs.json",
+        "sha": "ac5c2116f1d06fcfc6469ddc4360c1fd58fbadf8",
+        "bytes": 42392
+      },
+      "source_pdf": {
+        "path": "pdf/B2/B2-09-phrasal-verbs.pdf",
+        "sha": "2cb23ca69fd010691f10772f3ebc9b23c4dbbd71",
+        "bytes": 2402971,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B2/B2-09-phrasal-verbs.pdf"
+      }
+    },
+    {
+      "id": "B2-10",
+      "level": "B2",
+      "title": "CONECTORES",
+      "file_title": "Conectores",
+      "subtitle": "Linkers · although, despite, however…",
+      "icon": "🔗",
+      "source_json": {
+        "path": "content/B2/B2-10-linkers.json",
+        "sha": "890286df38698f863d02822f72e3b9d7abe31f91",
+        "bytes": 44096
+      },
+      "source_pdf": {
+        "path": "pdf/B2/B2-10-linkers.pdf",
+        "sha": "c5b82288bbb68b39a997292a06ae96b34d059e4d",
+        "bytes": 2388835,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/B2/B2-10-linkers.pdf"
+      }
+    },
+    {
+      "id": "C1-01",
+      "level": "C1",
+      "title": "INVERSIÓN AVANZADA",
+      "file_title": "Inversión avanzada",
+      "subtitle": "Advanced inversion · énfasis y registro formal",
+      "icon": "🔄",
+      "source_json": {
+        "path": "content/C1/C1-01-inversion.json",
+        "sha": "2db1536de203738a6467da38e94cdf5d99daa17c",
+        "bytes": 60232
+      },
+      "source_pdf": {
+        "path": "pdf/C1/C1-01-inversion.pdf",
+        "sha": "ad2ea6c40a95f81d7c5ac7a705b1bc076a2e4afc",
+        "bytes": 2519431,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/C1/C1-01-inversion.pdf"
+      }
+    },
+    {
+      "id": "C1-02",
+      "level": "C1",
+      "title": "CLEFT SENTENCES",
+      "file_title": "Cleft sentences",
+      "subtitle": "Cleft sentences · frases escindidas para dar énfasis",
+      "icon": "✂️",
+      "source_json": {
+        "path": "content/C1/C1-02-cleft-sentences.json",
+        "sha": "823b6a3cb1e6c8491c4b8df935bb56c77f50f314",
+        "bytes": 52243
+      },
+      "source_pdf": {
+        "path": "pdf/C1/C1-02-cleft-sentences.pdf",
+        "sha": "2311cd10238d7ea39028248fde036c5da004470f",
+        "bytes": 2425191,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/C1/C1-02-cleft-sentences.pdf"
+      }
+    },
+    {
+      "id": "C1-03",
+      "level": "C1",
+      "title": "CONDICIONALES AVANZADAS",
+      "file_title": "Condicionales avanzadas",
+      "subtitle": "Advanced conditionals · mixtas y alternativas a if",
+      "icon": "🔀",
+      "source_json": {
+        "path": "content/C1/C1-03-advanced-conditionals.json",
+        "sha": "081f596422b4b3ce53bd9c6e0ac4f133ed71ed1c",
+        "bytes": 48096
+      },
+      "source_pdf": {
+        "path": "pdf/C1/C1-03-advanced-conditionals.pdf",
+        "sha": "bebebb12333d2a6e0c929a12f4eb9d2d0a700015",
+        "bytes": 2480784,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/C1/C1-03-advanced-conditionals.pdf"
+      }
+    },
+    {
+      "id": "C1-04",
+      "level": "C1",
+      "title": "PARTICIPLE CLAUSES",
+      "file_title": "Participle clauses",
+      "subtitle": "Participle clauses · oraciones de participio",
+      "icon": "🔗",
+      "source_json": {
+        "path": "content/C1/C1-04-participle-clauses.json",
+        "sha": "b846de860b525dbdbcd83653288bbabd51909aa0",
+        "bytes": 55510
+      },
+      "source_pdf": {
+        "path": "pdf/C1/C1-04-participle-clauses.pdf",
+        "sha": "2af9dd5f68d2a66277f394aaa7583f074786b46f",
+        "bytes": 2406894,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/C1/C1-04-participle-clauses.pdf"
+      }
+    },
+    {
+      "id": "C1-05",
+      "level": "C1",
+      "title": "FUTURO AVANZADO",
+      "file_title": "Futuro avanzado",
+      "subtitle": "Future continuous, future perfect & more · el futuro con matices",
+      "icon": "⏳",
+      "source_json": {
+        "path": "content/C1/C1-05-future-advanced.json",
+        "sha": "90b4f76d5e59bdce5a7414e1ba9b84ae77355418",
+        "bytes": 51299
+      },
+      "source_pdf": {
+        "path": "pdf/C1/C1-05-future-advanced.pdf",
+        "sha": "efdb3722198b3fe397ee26819e2fc5ef994c7e28",
+        "bytes": 2448340,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/C1/C1-05-future-advanced.pdf"
+      }
+    },
+    {
+      "id": "C1-06",
+      "level": "C1",
+      "title": "MODALES EN PASADO",
+      "file_title": "Modales en pasado",
+      "subtitle": "Past modals · crítica, arrepentimiento y especulación",
+      "icon": "🕰️",
+      "source_json": {
+        "path": "content/C1/C1-06-past-modals.json",
+        "sha": "bf6dbd20b11ac7119ea02376875429a348d03e7a",
+        "bytes": 47679
+      },
+      "source_pdf": {
+        "path": "pdf/C1/C1-06-past-modals.pdf",
+        "sha": "2cea88e189846f3d4a245cb37905bdcb1b9d6d2e",
+        "bytes": 2345595,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/C1/C1-06-past-modals.pdf"
+      }
+    },
+    {
+      "id": "C1-07",
+      "level": "C1",
+      "title": "UNREAL PAST",
+      "file_title": "Unreal past",
+      "subtitle": "Would rather, it's time, as if · el pasado que no es pasado",
+      "icon": "🎭",
+      "source_json": {
+        "path": "content/C1/C1-07-unreal-past.json",
+        "sha": "7af422d13a579e2be2f9b9afe23d0a453f9b22cd",
+        "bytes": 45433
+      },
+      "source_pdf": {
+        "path": "pdf/C1/C1-07-unreal-past.pdf",
+        "sha": "4eb9c535e6b77e6d7c509d94fb2c5c323bbcbea5",
+        "bytes": 2280102,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/C1/C1-07-unreal-past.pdf"
+      }
+    },
+    {
+      "id": "C2-01",
+      "level": "C2",
+      "title": "EL SUBJUNTIVO",
+      "file_title": "El subjuntivo y estructuras formales",
+      "subtitle": "The subjunctive · estructuras formales",
+      "icon": "🎩",
+      "source_json": {
+        "path": "content/C2/C2-01-subjunctive.json",
+        "sha": "b348d0bc60bf8e421bc68bca49a87b8d0c59604d",
+        "bytes": 64943
+      },
+      "source_pdf": {
+        "path": "pdf/C2/C2-01-subjunctive.pdf",
+        "sha": "ba2e6e40f198a07c4bc909144732c2c937160b2f",
+        "bytes": 2733275,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/C2/C2-01-subjunctive.pdf"
+      }
+    },
+    {
+      "id": "C2-02",
+      "level": "C2",
+      "title": "ELIPSIS y SUSTITUCIÓN",
+      "file_title": "Elipsis y sustitución",
+      "subtitle": "Ellipsis and substitution · decir más con menos",
+      "icon": "✂️",
+      "source_json": {
+        "path": "content/C2/C2-02-ellipsis-substitution.json",
+        "sha": "eaf0cc38d6152f1aa52ae670e34807c18d0d67ea",
+        "bytes": 64135
+      },
+      "source_pdf": {
+        "path": "pdf/C2/C2-02-ellipsis-substitution.pdf",
+        "sha": "b53814519d0600a3cda0af45e03df1ccf1d4e339",
+        "bytes": 2670820,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/C2/C2-02-ellipsis-substitution.pdf"
+      }
+    },
+    {
+      "id": "C2-03",
+      "level": "C2",
+      "title": "MATIZAR y ENFATIZAR",
+      "file_title": "Matizar y enfatizar",
+      "subtitle": "Hedging and emphasis · suavizar y reforzar",
+      "icon": "🎚️",
+      "source_json": {
+        "path": "content/C2/C2-03-hedging-emphasis.json",
+        "sha": "59bcef4c62860bdee66891649f3d115c121aaef6",
+        "bytes": 50995
+      },
+      "source_pdf": {
+        "path": "pdf/C2/C2-03-hedging-emphasis.pdf",
+        "sha": "51365abf8c1c708c3ec9c869e6bbb2ea56df4f77",
+        "bytes": 2639514,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/C2/C2-03-hedging-emphasis.pdf"
+      }
+    },
+    {
+      "id": "C2-04",
+      "level": "C2",
+      "title": "IDIOMS y EXPRESIONES",
+      "file_title": "Idioms y expresiones",
+      "subtitle": "Idioms and fixed expressions · modismos",
+      "icon": "🐘",
+      "source_json": {
+        "path": "content/C2/C2-04-idioms.json",
+        "sha": "68b916949ea974748a0d363db429913eac46842c",
+        "bytes": 68733
+      },
+      "source_pdf": {
+        "path": "pdf/C2/C2-04-idioms.pdf",
+        "sha": "dc8a9782ad510ac361d751a8b5f9a069533ababb",
+        "bytes": 2847381,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/C2/C2-04-idioms.pdf"
+      }
+    },
+    {
+      "id": "C2-05",
+      "level": "C2",
+      "title": "NOMINALIZACIÓN",
+      "file_title": "Nominalización y estilo académico",
+      "subtitle": "Nominalisation · estilo académico",
+      "icon": "🎓",
+      "source_json": {
+        "path": "content/C2/C2-05-nominalisation.json",
+        "sha": "a73e049c43b8eeaa5e1086d0953d951fc5b6b720",
+        "bytes": 55597
+      },
+      "source_pdf": {
+        "path": "pdf/C2/C2-05-nominalisation.pdf",
+        "sha": "c7e0bb6e6eba1a14c012f70b85ee4cd764cdde2e",
+        "bytes": 2771153,
+        "url": "https://raw.githubusercontent.com/oskarko/English-all-levels/bff582072116232a6a245bbabea17be943aac6ef/pdf/C2/C2-05-nominalisation.pdf"
+      }
+    }
+  ]
+}

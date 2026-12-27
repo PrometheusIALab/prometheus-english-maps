@@ -1,0 +1,10 @@
+# Cambios
+
+## 0.1.0 · 27/12/2026 · prototipo de la fase 1 (sin publicar)
+
+- Biblioteca de 66 láminas con índice por nivel, búsqueda sin acentos y filtros por guardadas y estudiadas.
+- Una página por lámina: vista previa, descripción en español e inglés, objetivos, descarga, visor o impresión y créditos.
+- Guardado sin conexión opcional por lámina, con tamaño, control de integridad y opción de quitar.
+- Marca de «estudiada» en el navegador, independiente de las láminas guardadas.
+- Página de créditos con los textos completos de las licencias.
+- Build que se detiene si falta o cambia un original, y pruebas de catálogo, sitio, sabotaje y navegador.

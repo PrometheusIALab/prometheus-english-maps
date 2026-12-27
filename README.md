@@ -1,1 +1,43 @@
-# prometheus-english-maps
+# English Maps · PrometheusIALab
+
+Biblioteca gratuita de 66 mapas de gramática inglesa en PDF, del A1 al C2. Se puede buscar, filtrar por nivel, ver, imprimir, descargar y guardar cada lámina para usarla sin conexión.
+
+**Estado:** v0.1.0, prototipo de la fase 1 probado en local. **Todavía no está publicado**: espera la aprobación de Edu.
+
+## De quién es cada cosa
+
+- **Mapas, PDF y textos:** [English all levels · Mario's English Maps](https://github.com/oskarko/English-all-levels), de Óscar R. Garrucho (oskarko), [CC BY 4.0](upstream/LICENSE-CONTENT.txt), revisión `bff582072116232a6a245bbabea17be943aac6ef`. Los PDF y JSON son los originales, sin cambios.
+- **Adaptaciones:** `previews/` es la primera página de cada PDF convertida en imagen; las descripciones de cada ficha son textos originales con otro formato.
+- **Ilustraciones dentro de los PDF:** Twemoji, © Twitter, Inc. y colaboradores, CC BY 4.0.
+- **Tipografías:** SIL OFL 1.1 (avisos en `upstream/fonts/` y `src/assets/*-OFL.txt`).
+- **Validador en `upstream/tools/`:** licencia MIT del autor.
+- **Interfaz y desarrollo:** PrometheusIALab. El autor de los mapas no participa en el sitio ni lo avala.
+
+## Cómo usarlo en la computadora
+
+Hace falta Node 22 o más nuevo. No hay dependencias para instalar.
+
+```
+node build.mjs         # arma dist/ (se detiene si un original no coincide)
+npm start              # abre el servidor en http://localhost:4173
+npm test               # catálogo, sitio y ensayo negativo
+npm run test:browser   # pruebas en Chrome o Edge
+npm run build          # npm test + build: es lo que debe usar la publicación
+```
+
+## Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| `content/`, `pdf/`, `upstream/`, `catalogo-procedencia.json`, `validacion.txt` | Originales. **No editar**: el build compara cada SHA. |
+| `previews/` | Vistas previas WebP. Se regeneran con `tools/render-previews.ps1` y `tools/make-previews.mjs`. |
+| `src/` | Plantillas, estilos, código del navegador, service worker y cabeceras. |
+| `tools/` | Verificación de procedencia, auditoría de PDF y Chrome para pruebas. |
+| `test/` | Pruebas. |
+| `docs/` | [Encargo](docs/ENCARGO-FASE-1.md) y [bitácora](docs/BITACORA.md) para continuar. |
+
+---
+### **PrometheusIALab**
+Desarrollado por **PrometheusIALab** · [prometheusialab.com](https://prometheusialab.com)
+
+© 2026 PrometheusIALab (interfaz; los mapas conservan su autoría y licencia CC BY 4.0)

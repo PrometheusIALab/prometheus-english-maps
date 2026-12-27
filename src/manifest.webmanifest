@@ -1,0 +1,16 @@
+{
+  "name": "English Maps · PrometheusIALab",
+  "short_name": "English Maps",
+  "description": "Biblioteca gratuita de 66 mapas de gramática inglesa, del A1 al C2.",
+  "lang": "es-AR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#030E21",
+  "theme_color": "#030E21",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
