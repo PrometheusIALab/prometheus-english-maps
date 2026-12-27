@@ -7,7 +7,6 @@ export const LEVELS = {
   C1: { name: 'Dominio eficaz', text: 'Énfasis, registro formal y estructuras complejas para el estudio y el trabajo.' },
   C2: { name: 'Maestría', text: 'Precisión y estilo: subjuntivo, elipsis, modismos y escritura académica.' },
 };
-const BOOK_MB = { A1: 31674012, A2: 26215304, B1: 21993064, B2: 19941944, C1: 14401919, C2: 11519555 };
 const REPO = 'https://github.com/oskarko/English-all-levels';
 const CC = 'https://creativecommons.org/licenses/by/4.0/deed.es';
 
@@ -55,14 +54,14 @@ const layout = ({ title, description, body, page, level = '' }) => `<!doctype ht
 <a class="skip" href="#contenido">Ir al contenido</a>
 <header class="top">
 <a class="logo" href="/" aria-label="English Maps, inicio"><img src="/assets/logo-prometheus-560.png" width="280" height="40" alt="PrometheusIALab"></a>
-<nav aria-label="Principal"><a href="https://prometheusialab.com/academy/">Academy</a><a href="https://technical-english.prometheusialab.com/">Technical English</a><a href="/creditos/">Créditos</a></nav>
+<nav aria-label="Principal"><a href="https://prometheusialab.com/academy/">Academy</a><a href="https://technical-english.prometheusialab.com/">Technical English</a></nav>
 </header>
 <main id="contenido" tabindex="-1">
 ${body}
 </main>
 <footer class="foot">
-<p>Mapas: <a href="${REPO}">English all levels · Mario’s English Maps</a>, de Óscar R. Garrucho (oskarko), bajo licencia <a href="${CC}">CC BY 4.0</a>. <a href="/creditos/">Créditos y licencias completos</a>.</p>
-<p class="firma">Interfaz y desarrollo: <a href="https://prometheusialab.com">PrometheusIALab</a> · © 2026 PrometheusIALab, solo sobre la interfaz.</p>
+<p>Mapas: oskarko, CC BY 4.0, con adaptaciones · <a href="/creditos/">Créditos</a></p>
+<p>Interfaz y desarrollo: <a href="https://prometheusialab.com">PrometheusIALab</a> · © 2026</p>
 </footer>
 <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
 </body>
@@ -72,7 +71,7 @@ ${body}
 const sheet = (m) => `<li class="lamina" data-id="${m.id}" data-q="${esc(plain([m.id, m.title, m.heading, m.subtitle].join(' ')))}">
 <a href="/fichas/${m.id}/"><img src="/previews/${m.id}-s.webp" width="480" height="339" loading="lazy" decoding="async" alt=""><span class="datos"><span class="id">${m.id}</span><strong>${esc(m.title)}</strong><span class="sub">${esc(m.subtitle)}</span><span class="marcas"><span class="m-hecha" hidden>${icon('hecho')}Estudiada</span><span class="m-guardada" hidden>${icon('guardar')}Guardada</span></span></span></a></li>`;
 
-export const homePage = (maps, source) => layout({
+export const homePage = (maps) => layout({
   page: 'inicio', title: 'English Maps: 66 mapas de inglés gratis, del A1 al C2',
   description: 'Biblioteca gratuita de 66 mapas de gramática inglesa en PDF, con teoría en español e inglés, ejercicios y soluciones.',
   body: `<div class="intro">
@@ -94,12 +93,11 @@ ${Object.entries(LEVELS).map(([l, v]) => {
 <ul class="laminas">
 ${list.map(sheet).join('\n')}
 </ul>
-<p class="libro">¿Preferís todo junto? <a href="${REPO}/releases/download/v1.0/Nivel-${l}-libro-completo.pdf">Libro ${l} en GitHub (${mb(BOOK_MB[l])})</a>. Es la edición v1.0 del autor, de 65 mapas en total; esta biblioteca tiene ${maps.length}.</p>
 </section>`;
   }).join('\n')}`,
 });
 
-export const mapPage = (m, prev, next, source) => layout({
+export const mapPage = (m, prev, next) => layout({
   page: 'ficha', level: m.level, title: `${m.title} · ${m.id} · English Maps`, description: m.en.replace(/<[^>]+>/g, ''),
   body: `<a class="volver" href="/#${m.level}">${icon('volver')}Nivel ${m.level}</a>
 <article data-ficha="${m.id}" data-pdf="${m.pdf}" data-sha="${m.sha}" data-bytes="${m.bytes}">
@@ -118,33 +116,16 @@ export const mapPage = (m, prev, next, source) => layout({
 <section lang="en"><h2>What it covers</h2><p>${rich(m.en)}</p></section>
 <section class="logros"><h2>Lo que vas a poder hacer</h2><ul>${m.checklist.map((c) => `<li>${rich(c.es)}<span lang="en">${rich(c.en)}</span></li>`).join('')}</ul></section>
 </div>
-<section class="creditos" aria-labelledby="cr"><h2 id="cr">Créditos de esta lámina</h2>
-<p>«${esc(m.title)}» es parte de <a href="${REPO}/tree/${source.commit}">English all levels · Mario’s English Maps</a>, de Óscar R. Garrucho (oskarko), con licencia <a href="${CC}">CC BY 4.0</a>. Podés usarla, imprimirla, compartirla y adaptarla si citás la fuente.</p>
-<p>El PDF es el original, sin cambios. La vista previa es su primera página convertida en imagen, y los textos de esta página se tomaron de la ficha original con otro formato. Ilustraciones: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, © Twitter, Inc. y colaboradores, <a href="${CC}">CC BY 4.0</a>.</p>
-<p>El autor no participa en este sitio ni lo avala.</p></section>
 </article>
 <nav class="pasos" aria-label="Otras fichas">${prev ? `<a rel="prev" href="/fichas/${prev.id}/">${icon('volver')}<span><small>${prev.id}</small>${esc(prev.title)}</span></a>` : '<span></span>'}${next ? `<a rel="next" href="/fichas/${next.id}/"><span><small>${next.id}</small>${esc(next.title)}</span>${icon('seguir')}</a>` : ''}</nav>`,
 });
 
-export const creditsPage = (source) => layout({
-  page: 'texto', title: 'Créditos y licencias · English Maps', description: 'Autoría, licencias y procedencia de los mapas, las ilustraciones y las tipografías.',
+export const creditsPage = () => layout({
+  page: 'texto', title: 'Créditos · English Maps', description: 'Créditos de los mapas y las ilustraciones.',
   body: `<a class="volver" href="/">${icon('volver')}Biblioteca</a>
-<div class="prosa"><h1>Créditos y licencias</h1>
-<h2>Los mapas</h2>
-<p>Los 66 mapas y sus textos son <a href="${REPO}">English all levels · Mario’s English Maps</a>, de Óscar R. Garrucho (oskarko), publicados con licencia <a href="${CC}">Creative Commons Atribución 4.0 Internacional</a> (<a href="/licencias/cc-by-4.0.txt">texto completo</a>).</p>
-<p>Los PDF provienen de la <a href="${REPO}/tree/${source.commit}">revisión <code>${source.commit.slice(0, 12)}</code></a> y se sirven sin cambios: cada archivo se compara con su huella original antes de publicar.</p>
-<h2>Qué adaptamos</h2>
-<ul><li>Las vistas previas son la primera página de cada PDF convertida en imagen.</li><li>Las descripciones y los objetivos de cada ficha se tomaron de los textos originales, con otro formato.</li><li>Los nombres y resúmenes de nivel, la búsqueda y el resto de la interfaz son de PrometheusIALab.</li></ul>
-<h2>Cómo citar la fuente</h2>
-<p>Si compartís o adaptás un mapa, incluí: «English all levels · Mario’s English Maps, de oskarko (github.com/oskarko/English-all-levels), CC BY 4.0», e indicá si hiciste cambios. No agregamos ninguna restricción a esa licencia.</p>
-<h2>Ilustraciones y tipografías de los PDF</h2>
-<p>Las ilustraciones son <a href="https://github.com/jdecked/twemoji">Twemoji</a>, © Twitter, Inc. y colaboradores, con licencia CC BY 4.0 (<a href="/licencias/twemoji.txt">aviso</a>).</p>
-<p>Las tipografías usan la SIL Open Font License 1.1: Shantell Sans (<a href="/licencias/ofl-shantellsans.txt">licencia</a>), Patrick Hand (<a href="/licencias/ofl-patrickhand.txt">licencia</a>), Caveat (<a href="/licencias/ofl-caveat.txt">licencia</a>) y Kalam (<a href="/licencias/ofl-kalam.txt">licencia</a>).</p>
-<h2>Este sitio</h2>
-<p>Interfaz y desarrollo: <a href="https://prometheusialab.com">PrometheusIALab</a>. Usa Montserrat (<a href="/licencias/ofl-montserrat.txt">licencia</a>) y JetBrains Mono (<a href="/licencias/ofl-jetbrainsmono.txt">licencia</a>), ambas con SIL Open Font License 1.1. El código original del autor tiene <a href="/licencias/mit-upstream.txt">licencia MIT</a>.</p>
-<p>Es un proyecto independiente. Ni el autor de los mapas, ni Twitter, ni Cambridge participan en él ni lo avalan. Los niveles A1 a C2 son los del Marco Común Europeo de Referencia.</p>
-<h2>Tus datos</h2>
-<p>No hay registro, anuncios ni seguimiento. Las láminas que guardás y las que marcás como estudiadas quedan solo en este navegador y no se sincronizan entre dispositivos.</p></div>`,
+<div class="prosa"><h1>Créditos</h1>
+<p>Mapas: <a href="${REPO}">English all levels · Mario’s English Maps</a>, de Óscar R. Garrucho (oskarko), <a href="${CC}">CC BY 4.0</a>. Vistas previas y textos de las fichas adaptados.</p>
+<p>Ilustraciones: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, © Twitter, Inc. y colaboradores, <a href="${CC}">CC BY 4.0</a>.</p></div>`,
 });
 
 export const offlinePage = () => layout({

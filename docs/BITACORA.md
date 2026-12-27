@@ -1,5 +1,11 @@
 # Bitácora
 
+## 27/12/2026 · Créditos mínimos (v0.1.3)
+
+**Decisión de Edu** (reemplaza el pedido de «avisos completos en cada ficha» del encargo): el usuario ve solo lo que exige la licencia. No agregar explicaciones, permisos de uso ni aclaraciones de aval.
+
+**Cómo queda:** al pie de cada página, autor, licencia, aviso de adaptación y enlace a `/creditos/`; allí, autor, enlace a la obra, licencia, aviso de cambios y Twemoji. La sección 3(a)(2) de CC BY 4.0 permite cumplir con un enlace a otra página. **No quitar nada de eso.** Las licencias de Montserrat y JetBrains Mono se publican junto a las fuentes en `/assets/`, sin enlace. Se sacaron el bloque de cada ficha, el enlace del menú, `/licencias/` y los enlaces opcionales a los libros v1.0. Los avisos completos siguen en el repositorio (`upstream/`).
+
 ## 27/12/2026 · Conexión de GitHub con Cloudflare
 
 Edu conectó el repositorio desde el panel del Worker (Configuración, Compilaciones): compilación `npm run build`, implementación `npx wrangler deploy`, ruta `/`, vistas previas de otras ramas apagadas. Este commit es la prueba de esa conexión. El punto 3 de los pendientes de abajo queda cubierto.

@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.1.3 · 27/12/2026
+
+- Créditos reducidos a lo que exige CC BY 4.0: una línea al pie y una página breve. Sin bloque en las fichas ni enlaces a los libros del autor.
+- El buscador aparece cuando ya se leyeron las láminas guardadas, para que el filtro «Guardadas» no se muestre vacío por un instante.
+
 ## 0.1.2 · 27/12/2026
 
 - «Guardar sin conexión» aparece solo si el navegador pudo instalar el modo sin conexión.

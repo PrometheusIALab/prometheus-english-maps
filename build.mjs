@@ -6,29 +6,21 @@ import { loadCatalog, MAX_ASSET } from './tools/catalogo.mjs';
 import { homePage, mapPage, creditsPage, offlinePage, notFoundPage } from './src/paginas.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const LICENSES = {
-  'cc-by-4.0.txt': 'upstream/LICENSE-CONTENT.txt', 'mit-upstream.txt': 'upstream/LICENSE', 'twemoji.txt': 'upstream/emoji/LICENSE.md',
-  'ofl-caveat.txt': 'upstream/fonts/OFL-caveat.txt', 'ofl-kalam.txt': 'upstream/fonts/OFL-kalam.txt',
-  'ofl-patrickhand.txt': 'upstream/fonts/OFL-patrickhand.txt', 'ofl-shantellsans.txt': 'upstream/fonts/OFL-shantellsans.txt',
-  'ofl-montserrat.txt': 'src/assets/MONTSERRAT-OFL.txt', 'ofl-jetbrainsmono.txt': 'src/assets/JETBRAINS-MONO-OFL.txt',
-};
-
 export async function build({ root = here, out = join(here, 'dist') } = {}) {
-  const { source, maps } = await loadCatalog(root); // si algo no coincide, no se toca dist/
+  const { maps } = await loadCatalog(root); // si algo no coincide, no se toca dist/
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
   const put = async (path, text) => {
     await mkdir(dirname(join(out, path)), { recursive: true });
     await writeFile(join(out, path), text);
   };
-  await put('index.html', homePage(maps, source));
-  await Promise.all(maps.map((m, i) => put(`fichas/${m.id}/index.html`, mapPage(m, maps[i - 1], maps[i + 1], source))));
-  await put('creditos/index.html', creditsPage(source));
+  await put('index.html', homePage(maps));
+  await Promise.all(maps.map((m, i) => put(`fichas/${m.id}/index.html`, mapPage(m, maps[i - 1], maps[i + 1]))));
+  await put('creditos/index.html', creditsPage());
   await put('sin-conexion/index.html', offlinePage());
   await put('404.html', notFoundPage());
-  await cp(join(root, 'src/assets'), join(out, 'assets'), { recursive: true, filter: (f) => !f.endsWith('.txt') });
+  await cp(join(root, 'src/assets'), join(out, 'assets'), { recursive: true });
   for (const f of ['app.css', 'app.js', 'manifest.webmanifest', '_headers']) await cp(join(root, 'src', f), join(out, f));
-  for (const [name, from] of Object.entries(LICENSES)) await put(`licencias/${name}`, await readFile(join(root, from)));
   for (const m of maps) {
     await mkdir(dirname(join(out, m.pdf)), { recursive: true });
     await cp(join(root, m.pdf), join(out, m.pdf));

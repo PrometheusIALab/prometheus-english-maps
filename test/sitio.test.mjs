@@ -32,8 +32,7 @@ test('la biblioteca lista las 66 fichas y cada ficha trae descripción, descarga
     assert.ok(html.includes(`<h1>${esc(m.title)}</h1>`));
     assert.ok(html.includes(rich(m.es)) && html.includes(rich(m.en)), `${m.id}: descripción ES/EN`);
     assert.ok(html.includes(`href="${m.pdf}" download`) && html.includes(`href="${m.pdf}" target="_blank"`));
-    for (const s of ['Óscar R. Garrucho (oskarko)', 'https://github.com/oskarko/English-all-levels', 'creativecommons.org/licenses/by/4.0',
-      'Twemoji', 'sin cambios', 'primera página convertida en imagen', 'ni lo avala', 'Interfaz y desarrollo:']) assert.ok(html.includes(s), `${m.id}: falta «${s}»`);
+    assert.match(html, /Mapas: oskarko, CC BY 4\.0, con adaptaciones · <a href="\/creditos\/">/, m.id);
   }
 });
 
@@ -47,13 +46,10 @@ test('los 66 PDF servidos llegan idénticos, con su tipo MIME y sin CSP que romp
   }
 });
 
-test('las licencias completas se publican y los avisos de las fuentes también', async () => {
-  const credits = await readFile(join(out, 'creditos/index.html'), 'utf8');
-  for (const f of await readdir(join(out, 'licencias'))) {
-    assert.ok(credits.includes(`/licencias/${f}`), f);
-    assert.ok((await stat(join(out, 'licencias', f))).size > 200);
-  }
-  assert.match(await readFile(join(out, 'licencias/cc-by-4.0.txt'), 'utf8'), /Attribution 4\.0 International/);
+test('Créditos cumple lo que exige CC BY 4.0 (autor, obra, licencia y aviso de cambios) y las fuentes llevan su licencia', async () => {
+  const html = await readFile(join(out, 'creditos/index.html'), 'utf8');
+  for (const s of ['Óscar R. Garrucho (oskarko)', 'https://github.com/oskarko/English-all-levels', 'creativecommons.org/licenses/by/4.0', 'adaptados', 'jdecked/twemoji', '© Twitter, Inc.']) assert.ok(html.includes(s), s);
+  for (const f of ['MONTSERRAT-OFL.txt', 'JETBRAINS-MONO-OFL.txt']) assert.ok((await stat(join(out, 'assets', f))).size > 200);
 });
 
 test('la caché inicial no incluye PDF ni vistas previas y pesa menos de 400 KB', () => {

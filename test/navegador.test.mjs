@@ -58,7 +58,7 @@ test('se recorre con teclado y el foco se ve', async () => {
   await page.goto(server.url + '/');
   await page.until(`!document.querySelector('.buscador').hidden`);
   const seen = [];
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 13; i++) {
     await page.key('Tab');
     seen.push(await page.evaluate(`(() => { const a = document.activeElement, s = getComputedStyle(a); return [a.className || a.id || a.pathname, s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2, a.getAttribute('href')]; })()`));
   }
@@ -158,6 +158,7 @@ test('ningún error de consola ni de CSP con conexión', () => assert.deepEqual(
 test('sin conexión: la guardada abre y se descarga, la otra avisa, y quitarla conserva el progreso', async () => {
   const m = site.maps.find((x) => x.id === 'A1-02');
   await page.goto(server.url + '/fichas/A1-02/');
+  await page.evaluate(`localStorage.setItem('pem:progreso:v1', '{"A1-02":"2026-12-27"}')`);
   await page.until(`!document.querySelector('#guardar').hidden`);
   await click('#guardar');
   await page.until(`/Guardada/.test(document.querySelector('#estado-guardado').textContent)`);

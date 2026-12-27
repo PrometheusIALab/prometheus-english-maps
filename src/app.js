@@ -45,7 +45,6 @@ async function library() {
   const form = $('.buscador'), q = $('#q'), state = $('#estado'), count = $('#cuenta'), clear = $('#limpiar');
   const items = [...document.querySelectorAll('.lamina')];
   const tabs = [...document.querySelectorAll('.indice a')];
-  form.hidden = false;
   let level = '', saved = new Set(), done = {};
   const fromHash = () => { const h = location.hash.slice(1); return tabs.some((t) => t.hash === '#' + h) ? h : ''; };
 
@@ -91,6 +90,7 @@ async function library() {
   if (new URLSearchParams(location.search).get('ver') === 'guardada') state.value = 'guardada';
   level = fromHash();
   await refresh();
+  form.hidden = false; // recién con las guardadas leídas: antes, el filtro diría que no hay ninguna
 }
 
 /* ---------- Ficha ---------- */

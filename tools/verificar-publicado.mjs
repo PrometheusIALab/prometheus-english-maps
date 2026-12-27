@@ -19,7 +19,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
     const p = await fetch(`${base}/fichas/${a.id}/`);
     assert.equal(p.status, 200, a.id);
     const html = await p.text();
-    assert.match(html, /Óscar R\. Garrucho[\s\S]*CC BY 4\.0/, a.id);
+    assert.match(html, /Mapas: oskarko, CC BY 4\.0[\s\S]*\/creditos\//, a.id);
     assert.doesNotMatch(html, /cloudflareinsights/, `${a.id}: script de estadísticas insertado`);
   }
 }));
@@ -28,8 +28,8 @@ ok('66 fichas con créditos y 66 PDF idénticos al original');
 const home = await fetch(base + '/');
 for (const h of ['content-security-policy', 'x-content-type-options', 'referrer-policy', 'x-frame-options', 'permissions-policy']) assert.ok(home.headers.get(h), h);
 assert.equal((await fetch(base + '/no-existe/')).status, 404);
-assert.equal((await fetch(base + '/licencias/cc-by-4.0.txt')).status, 200);
-ok('cabeceras de seguridad, 404 y licencias');
+assert.match(await (await fetch(base + '/creditos/')).text(), /Óscar R\. Garrucho[\s\S]*English-all-levels|English-all-levels[\s\S]*Óscar R\. Garrucho/);
+ok('cabeceras de seguridad, 404 y créditos');
 
 const chrome = await launch();
 try {
