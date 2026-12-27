@@ -1,5 +1,22 @@
 # Bitácora
 
+## 27/12/2026 · Clase de preposiciones de lugar (v0.14.0) · Claude Code
+
+**Clase:** `src/clases/A1-13.js`, sobre el mapa A1-13. Ramas: `caja`, `lado`, `frente`, `altura`, `donde`, `en`.
+
+**Decisiones**
+- La rama `en` no está en el mapa como tema propio: junta *in, on, at*, porque en español las tres son «en».
+- Las consignas aclaran lo que el español no distingue: «cruzando la calle» (*opposite*), «sin tocarla» (*above*).
+- *Beside, by, over, close to* se marcan «casi»: son correctas, pero la clase practica otras. *In school* y *on the street*, válidas en inglés de Estados Unidos, no aparecen como errores.
+
+**Peso:** la caché inicial de la app es de 680 KB sin comprimir, unos 279 KB comprimidos (límite: 400 KB comprimidos).
+
+**Comprobado antes de publicar:** las tres suites completas (40, 11 y 27); los 36 ejercicios respondidos bien y mal a 320 px; pantallas a 390 px.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
+**Sigue:** A1-14, *present continuous*.
+
 ## 27/12/2026 · Clase de *can* (v0.13.0) · Claude Code
 
 **Clase:** `src/clases/A1-12.js`, sobre el mapa A1-12. Ramas: `si`, `no`, `pregunta`, `respuesta`, `permiso`, `favor`.

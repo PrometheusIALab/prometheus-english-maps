@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.14.0 · 27/12/2026 · Clase de preposiciones de lugar
+
+- Clase de *in, on, under, next to* y las demás en `/A1-13/`: seis ramas y 36 ejercicios, con las tres formas de decir «en».
+
 ## 0.13.0 · 27/12/2026 · Clase de *can*
 
 - Clase de *can* en `/A1-12/`: seis ramas y 36 ejercicios, con pedir permiso y pedir un favor.
