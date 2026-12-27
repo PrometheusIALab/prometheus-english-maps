@@ -22,6 +22,8 @@
 
 **Verificación:** `npm test` (32), `npm run test:browser` (24): corrección y variantes, repaso, dos pestañas, falta de espacio, datos dañados, copia de ida y vuelta, teclado, contraste, sin conexión y anchos de 320 a 1280 px. Revisión de diseño sobre capturas de cada estado.
 
+**En el sitio publicado:** archivos idénticos a los compilados y `npm run verificar` completo, con la clase incluida (corrige, guarda y abre sin conexión).
+
 **No se probó:** Safari, Firefox ni lector de pantalla. En esta versión falta la prueba de Edu en su celular.
 
 **Para sumar una clase:** crear `src/clases/<ID>.js` con la misma forma; el build genera la página, la entrada y la caché. Hay textos fijos por revisar en ese momento: la portada muestra una tarjeta por clase y convendrá agruparlas.
