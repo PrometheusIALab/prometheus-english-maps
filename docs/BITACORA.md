@@ -1,5 +1,9 @@
 # Bitácora
 
+## 27/12/2026 · Conexión de GitHub con Cloudflare
+
+Edu conectó el repositorio desde el panel del Worker (Configuración, Compilaciones): compilación `npm run build`, implementación `npx wrangler deploy`, ruta `/`, vistas previas de otras ramas apagadas. Este commit es la prueba de esa conexión. El punto 3 de los pendientes de abajo queda cubierto.
+
 ## 27/12/2026 · Publicación (v0.1.1) · Claude Code
 
 **Pedido de Edu:** publicar la biblioteca en Cloudflare, en `english-maps.prometheusialab.com`.

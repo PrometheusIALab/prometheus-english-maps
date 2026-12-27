@@ -30,12 +30,13 @@ En el modo `celular` no aparece «Guardar sin conexión»: el navegador solo lo 
 
 ## Publicar un cambio
 
-El push a `main` **no publica solo**: GitHub y Cloudflare todavía no están conectados para este proyecto. Después del push:
+Edu conectó este repositorio con Cloudflare (Workers Builds): cada push a `main` corre `npm run build` y, si pasa, `npx wrangler deploy`. Después, comprobar siempre el sitio:
 
 ```
-npx wrangler deploy    # corre las pruebas, arma dist/ y publica; se frena si algo falla
 npm run verificar      # comprueba el sitio en línea
 ```
+
+Cloudflare no usa el `build.command` de `wrangler.json`, por eso el comando está cargado en su panel. Ese ajuste sirve para publicar a mano con `npx wrangler deploy`.
 
 ## Estructura
 
