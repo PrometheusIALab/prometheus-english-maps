@@ -4,16 +4,17 @@ import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { build } from '../build.mjs';
+import { build, buildPractica } from '../build.mjs';
 import { serve } from '../serve.mjs';
 import { launch } from '../tools/chrome.mjs';
+import { PRACTICA } from '../src/paginas.mjs';
 import C from '../src/clases/A1-02.js';
 import GOT from '../src/clases/A1-03.js';
 import SIMPLE from '../src/clases/A1-04.js';
 import { hoy, sumar } from '../src/motor.js';
 
 let out, server, chrome, page;
-const shots = process.env.CAPTURAS, URL_CLASE = '/practica/A1-02/';
+const shots = process.env.CAPTURAS, URL_CLASE = '/A1-02/';
 const J = JSON.stringify, guardado = () => page.evaluate(`JSON.parse(localStorage.getItem('pem:practica:v1'))`);
 const texto = (s) => page.evaluate(`document.querySelector(${J(s)})?.textContent ?? ''`);
 const tocar = (s, t) => page.evaluate(`(() => { const b = [...document.querySelectorAll(${J(s)})].find((x) => x.textContent.includes(${J(t || '')})); if (!b) throw new Error('falta ' + ${J(s + ' ' + (t || ''))}); b.click(); })()`);
@@ -39,23 +40,54 @@ const NUEVE = J({ v: 1, clases: { 'A1-02': { ramas: { formas: '2026-12-01', tene
 
 before(async () => {
   out = await mkdtemp(join(tmpdir(), 'pem-pra-'));
-  await build({ out }); server = await serve({ dir: out }); chrome = await launch(); page = await chrome.page();
+  await buildPractica({ out }); server = await serve({ dir: out }); chrome = await launch(); page = await chrome.page();
   await page.size(390, 844);
 });
 after(async () => { await chrome?.close(); await server?.close().catch(() => {}); await rm(out, { recursive: true, force: true }); });
 
 test('la portada de la app lista los temas y muestra el avance de cada uno', async () => {
   await abrir(NUEVE, URL_CLASE);
-  await page.goto(server.url + '/practica/');
+  await page.goto(server.url + '/');
   await page.until(`/1 rama para repasar hoy/.test(document.querySelector('.tema').textContent)`);
   await foto('temas-390');
   assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('.tema')].map((a) => [a.pathname, a.querySelector('.estado').textContent])`),
-    [['/practica/A1-02/', '1 rama para repasar hoy'], ['/practica/A1-03/', 'Sin empezar'], ['/practica/A1-04/', 'Sin empezar']]);
-  assert.equal(await page.evaluate(`document.querySelector('.logo').pathname`), '/practica/');
+    [['/A1-02/', '1 rama para repasar hoy'], ['/A1-03/', 'Sin empezar'], ['/A1-04/', 'Sin empezar']]);
+  assert.equal(await page.evaluate(`document.querySelector('.logo').pathname`), '/');
   await tocar('.tema', 'Have got');
-  await page.until(`location.pathname === '/practica/A1-03/' && document.querySelector('[data-lista]')`);
+  await page.until(`location.pathname === '/A1-03/' && document.querySelector('[data-lista]')`);
   await tocar('.volver');
-  await page.until(`location.pathname === '/practica/' && document.querySelector('.tema')`);
+  await page.until(`location.pathname === '/' && document.querySelector('.tema')`);
+});
+
+test('la dirección vieja pasa el progreso a la nueva, sin pisar lo que ya haya ni aceptar algo roto', async () => {
+  // Dos servidores son dos orígenes, con almacenamientos separados como en la web real. Solo se cambia el destino por el local.
+  const dir = await mkdtemp(join(tmpdir(), 'pem-mud-'));
+  await build({ out: dir });
+  const pagina = join(dir, 'practica/A1-02/index.html');
+  await writeFile(pagina, (await readFile(pagina, 'utf8')).replace(PRACTICA, server.url + '/'));
+  const vieja = await serve({ dir });
+  const mudar = async (viejo, nuevo) => {
+    await page.goto(server.url + '/creditos/');
+    await page.evaluate(`localStorage.clear(); ${nuevo ? `localStorage.setItem('pem:practica:v1', ${J(nuevo)})` : ''}`);
+    await page.goto(vieja.url + '/creditos/');
+    await page.evaluate(`localStorage.clear(); ${viejo ? `localStorage.setItem('pem:practica:v1', ${J(viejo)})` : ''}`);
+    await page.send('Page.navigate', { url: vieja.url + '/practica/A1-02/' });
+    await page.until(`location.href === ${J(server.url + '/')} && document.readyState === 'complete' && document.querySelector('.tema')`);
+  };
+  try {
+    await mudar(NUEVE);
+    assert.deepEqual(await guardado(), JSON.parse(NUEVE));
+    assert.match(await texto('.tema'), /1 rama para repasar hoy/);
+    const propio = { v: 1, clases: { 'A1-02': { ramas: { formas: '2026-12-20' }, puntos: {}, textos: {} } } };
+    const viejo = JSON.parse(NUEVE); viejo.clases['A1-03'] = { ramas: { formas: '2026-12-02' }, puntos: {}, textos: { w1: 'Ñandú & 100% <b>' } };
+    await mudar(J(viejo), J(propio));
+    assert.deepEqual((await guardado()).clases, { 'A1-02': propio.clases['A1-02'], 'A1-03': viejo.clases['A1-03'] });
+    await mudar('{roto', J(propio));
+    assert.deepEqual(await guardado(), propio);
+    assert.match(await texto('#aviso'), /No se pudo traer/);
+    await mudar();
+    assert.equal(await page.evaluate(`localStorage.getItem('pem:practica:v1')`), null);
+  } finally { await vieja.close(); await rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); }
 });
 
 test('la práctica no pregunta nada antes de enseñar; la guiada explica cada opción y habilita su rama', async () => {
@@ -125,7 +157,7 @@ test('se completa una pregunta solo con teclado', async () => {
 });
 
 for (const X of [GOT, SIMPLE]) test(`${X.corto}: seis ramas con su guiada, tanda completa y progreso separado de to be`, async () => {
-  await abrir(NUEVE, `/practica/${X.id}/`);
+  await abrir(NUEVE, `/${X.id}/`);
   assert.match(await texto('#avance-texto'), /Todavía no empezaste/);
   for (const r of X.ramas) {
     for (const [op, porque] of Object.entries(r.guiada.ops).sort(([a]) => (a === r.guiada.ok ? 1 : -1))) {
@@ -145,12 +177,12 @@ for (const X of [GOT, SIMPLE]) test(`${X.corto}: seis ramas con su guiada, tanda
   assert.equal(Object.keys(g.clases[X.id].puntos).length, 6);
   assert.equal(await page.evaluate(`document.querySelectorAll('.siguiente').length`), X === SIMPLE ? 0 : 1);
   await page.goto(server.url + URL_CLASE);
-  assert.equal(await page.evaluate(`document.querySelector('.siguiente').pathname`), '/practica/A1-03/');
+  assert.equal(await page.evaluate(`document.querySelector('.siguiente').pathname`), '/A1-03/');
 });
 
 test('la otra forma correcta avisa y no cuenta como error', async () => {
   const p = { bien: 0, mal: 0, nivel: 0, dia: '2026-12-01', vence: '2099-01-01', vistos: ['n1', 'n2', 'n3', 'n4', 'n5'] };
-  await abrir(J({ v: 1, clases: { 'A1-03': { ramas: { negativa: '2026-12-01' }, puntos: { negativa: p }, textos: {} } } }), '/practica/A1-03/');
+  await abrir(J({ v: 1, clases: { 'A1-03': { ramas: { negativa: '2026-12-01' }, puntos: { negativa: p }, textos: {} } } }), '/A1-03/');
   await tocar('#tanda .boton', 'Practicar 3');
   await page.evaluate(`document.querySelector('#respuesta').value = "She doesn't have a car."`);
   await tocar('.pregunta-tanda [type=submit]');
@@ -167,7 +199,7 @@ test('repaso vencido: se anuncia en la clase y en la portada, con una variante d
   assert.notEqual((await responder(true)).id, 'f1');
   assert.ok((await guardado()).clases['A1-02'].puntos.formas.vence > hoy());
   await page.evaluate(`localStorage.setItem('pem:practica:v1', ${J(NUEVE)})`);
-  await page.goto(server.url + '/practica/');
+  await page.goto(server.url + '/');
   await page.until(`/1 rama para repasar hoy/.test(document.querySelector('.tema').textContent)`);
 });
 
@@ -204,7 +236,7 @@ test('sin espacio o con progreso dañado avisa, no lo pisa y se puede seguir pra
 
 test('copia del progreso: descarga real, confirmación antes de reemplazar y rechazo de archivos ajenos', async () => {
   await abrir(NUEVE);
-  const dir = await mkdtemp(join(tmpdir(), 'pem-copia-')), nombre = `english-maps-progreso-${hoy()}.json`;
+  const dir = await mkdtemp(join(tmpdir(), 'pem-copia-')), nombre = `practica-ingles-progreso-${hoy()}.json`;
   await page.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: dir });
   await tocar('#exportar');
   let copia = '';
@@ -246,7 +278,7 @@ test('lo que escribe la persona se muestra como texto, nunca como HTML', async (
 
 test('sin desborde en preguntas y respuestas a 320, 390, 768 y 1280 px', async () => {
   for (const w of [320, 390, 768, 1280]) for (const clase of w === 320 ? [C, GOT, SIMPLE] : [C]) {
-    await page.size(w, 844); await abrir(NUEVE, `/practica/${clase.id}/`);
+    await page.size(w, 844); await abrir(NUEVE, `/${clase.id}/`);
     await page.evaluate(`document.querySelectorAll('details').forEach((d) => { d.open = true; })`);
     const medir = () => page.evaluate(`[document.documentElement.scrollWidth - innerWidth, ...[...document.querySelectorAll('main *')].filter((e) => e.getClientRects().length && !e.closest('.oculto,svg') && e.getBoundingClientRect().right > innerWidth + 1).map((e) => e.className || e.tagName)]`);
     assert.deepEqual(await medir(), [0], `todo abierto a ${w}`);

@@ -87,6 +87,16 @@ test('respaldo: ida y vuelta exacta, y rechazo de archivos ajenos o alterados', 
     con((x) => { p(x).vistos = ['<img>']; }), con((x) => { x.practica.clases['A1-02'].textos.w1 = 5; }), con((x) => { x.practica.clases.__otra = {}; }), ' '.repeat(1000001)]) assert.throws(() => M.leerRespaldo(malo), undefined, malo.slice(0, 60));
 });
 
+test('una copia sin fichas estudiadas no las menciona', () => {
+  assert.equal(M.resumir({ practica: M.vacio(), estudiadas: {} }), '0 ramas vistas, 0 respuestas, 0 textos');
+});
+
+test('recibir no toca un progreso dañado', () => {
+  const b = caja({ [M.CLAVE]: '{roto' });
+  assert.throws(() => M.recibir(b, JSON.stringify(M.vacio())), /dañado/);
+  assert.equal(b.datos[M.CLAVE], '{roto');
+});
+
 test('si la segunda escritura falla al restaurar, vuelve el progreso anterior', () => {
   const a = caja();
   M.cambiar(a, 'A1-02', (c) => { c.ramas.formas = '2026-12-01'; });

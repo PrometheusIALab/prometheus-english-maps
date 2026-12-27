@@ -4,21 +4,24 @@ import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, rm, writeFile, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { build } from '../build.mjs';
+import { build, buildPractica } from '../build.mjs';
 import { serve } from '../serve.mjs';
 import { launch } from '../tools/chrome.mjs';
 
-let out, site, server, chrome, page;
+let out, site, server, outP, app, chrome, page;
 const shots = process.env.CAPTURAS;
 before(async () => {
   out = await mkdtemp(join(tmpdir(), 'pem-nav-'));
   site = await build({ out });
   server = await serve({ dir: out });
+  outP = await mkdtemp(join(tmpdir(), 'pem-navp-'));
+  await buildPractica({ out: outP });
+  app = await serve({ dir: outP });
   chrome = await launch();
   page = await chrome.page();
   if (shots) await mkdir(shots, { recursive: true });
 });
-after(async () => { await chrome?.close(); await server?.close().catch(() => {}); await rm(out, { recursive: true, force: true }); });
+after(async () => { await chrome?.close(); await server?.close().catch(() => {}); await app?.close(); for (const d of [out, outP]) await rm(d, { recursive: true, force: true }); });
 
 const visible = `document.querySelectorAll('.lamina:not([hidden])').length`;
 const type = (v) => page.evaluate(`(() => { const q = document.querySelector('#q'); q.value = ${JSON.stringify(v)}; q.dispatchEvent(new Event('input', { bubbles: true })); return ${visible}; })()`);
@@ -73,8 +76,8 @@ test('se recorre con teclado y el foco se ve', async () => {
 test('sin desborde, con botones cómodos y texto legible en 320, 360, 390, 768 y 1280 px', async () => {
   for (const [w, h] of [[320, 640], [360, 780], [390, 844], [768, 1024], [1280, 900]]) {
     await page.size(w, h);
-    for (const [name, u] of [['inicio', '/'], ['ficha', '/fichas/B1-04/'], ['ficha-larga', '/fichas/C1-05/'], ['creditos', '/creditos/'], ['temas', '/practica/'], ['practica', '/practica/A1-02/'], ['practica-got', '/practica/A1-03/'], ['practica-simple', '/practica/A1-04/']]) {
-      await page.goto(server.url + u);
+    for (const [name, u] of [['inicio', '/'], ['ficha', '/fichas/B1-04/'], ['ficha-larga', '/fichas/C1-05/'], ['creditos', '/creditos/'], ['temas', app.url + '/'], ['practica', app.url + '/A1-02/'], ['practica-got', app.url + '/A1-03/'], ['practica-simple', app.url + '/A1-04/'], ['practica-creditos', app.url + '/creditos/'], ['practica-sin-conexion', app.url + '/sin-conexion/']]) {
+      await page.goto(new URL(u, server.url).href);
       await page.until(`document.fonts.status === 'loaded'`);
       const r = await page.evaluate(`(() => {
         const vis = (e) => e.getClientRects().length;
@@ -91,8 +94,8 @@ test('sin desborde, con botones cómodos y texto legible en 320, 360, 390, 768 y
 
 test('contraste de texto WCAG AA en la biblioteca y la ficha', async () => {
   await page.size(390, 844);
-  for (const u of ['/', '/fichas/B2-04/', '/creditos/', '/practica/', '/practica/A1-02/', '/practica/A1-04/']) {
-    await page.goto(server.url + u);
+  for (const u of ['/', '/fichas/B2-04/', '/creditos/', app.url + '/', app.url + '/A1-02/', app.url + '/A1-04/']) {
+    await page.goto(new URL(u, server.url).href);
     const bad = await page.evaluate(`(() => {
       const rgb = (c) => (c.match(/[\\d.]+/g) || []).map(Number);
       const lum = (c) => { const [r, g, b] = c.map((v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };

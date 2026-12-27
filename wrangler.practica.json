@@ -1,0 +1,9 @@
+{
+  "name": "prometheus-practica-ingles",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "practica.prometheusialab.com", "custom_domain": true }],
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "dist-practica", "not_found_handling": "404-page" }
+}

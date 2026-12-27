@@ -1,4 +1,4 @@
-// Servidor local que respeta _headers y 404.html, como Cloudflare. Uso: node serve.mjs [puerto]
+// Servidor local que respeta _headers y 404.html, como Cloudflare. Uso: node serve.mjs [--practica] [puerto]
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { networkInterfaces } from 'node:os';
@@ -37,7 +37,8 @@ export async function serve({ dir = join(dirname(fileURLToPath(import.meta.url))
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const red = process.argv.includes('--red'); // visible para otros equipos de la misma red wifi
-  const s = await serve({ port: Number(process.argv.find((x) => /^\d+$/.test(x))) || Number(process.env.PORT) || 4173, host: red ? '0.0.0.0' : '127.0.0.1' });
-  console.log(`English Maps en ${s.url}`);
+  const practica = process.argv.includes('--practica');
+  const s = await serve({ ...(practica && { dir: join(dirname(fileURLToPath(import.meta.url)), 'dist-practica') }), port: Number(process.argv.find((x) => /^\d+$/.test(x))) || Number(process.env.PORT) || 4173, host: red ? '0.0.0.0' : '127.0.0.1' });
+  console.log(`${practica ? 'Práctica' : 'English Maps'} en ${s.url}`);
   if (red) for (const i of Object.values(networkInterfaces()).flat()) if (i.family === 'IPv4' && !i.internal) console.log(`Desde el celular, en la misma red wifi: http://${i.address}:${new URL(s.url).port}`);
 }

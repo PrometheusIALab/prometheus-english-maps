@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.5.0 · 27/12/2026 · dirección propia para la app de práctica
+
+- La app se publica en https://practica.prometheusialab.com, en su propio Worker, con cabeceras, manifiesto, créditos y modo sin conexión separados.
+- La dirección anterior (`english-maps.prometheusialab.com/practica/`) lleva a la nueva y pasa el progreso guardado en ese navegador.
+- La copia del progreso se descarga como `practica-ingles-progreso-<fecha>.json`. Las copias anteriores siguen sirviendo.
+
 ## 0.4.0 · 27/12/2026 · app de práctica separada y clase de *present simple*
 
 - La app de práctica tiene portada propia en `/practica/`, con el avance de cada tema, y se instala aparte de los mapas.

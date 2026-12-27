@@ -1,6 +1,6 @@
 {
   "name": "prometheus-english-maps",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,6 +8,7 @@
     "test:browser": "node --test test/navegador.test.mjs test/practica.test.mjs",
     "build": "npm test && node build.mjs",
     "start": "node serve.mjs",
+    "start:practica": "node serve.mjs --practica 4174",
     "celular": "node build.mjs && node serve.mjs --red",
     "verificar": "node tools/verificar-publicado.mjs",
     "pdfs": "node tools/fetch-pdfs.mjs"

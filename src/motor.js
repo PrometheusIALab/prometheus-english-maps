@@ -116,6 +116,13 @@ export function armarTanda(ejercicios, puntos, clase, porPunto, azar = Math.rand
   return Array.from({ length: porPunto }, (_, i) => grupos.map((g) => g[i])).flat().filter(Boolean);
 }
 
+/** Suma el progreso que llega de la dirección vieja. Si una clase ya tiene avance acá, gana el de acá. */
+export function recibir(almacen, texto) {
+  const viejo = validar(JSON.parse(texto)), p = leer(almacen);
+  if (!p) throw new Error('dañado');
+  almacen.setItem(CLAVE, JSON.stringify({ ...p, clases: { ...viejo.clases, ...p.clases } }));
+}
+
 /* ---------- Respaldo ---------- */
 const validarEstudiadas = (e) => {
   if (!objeto(e) || !Object.entries(e).every(([k, f]) => ID.test(k) && FECHA.test(f))) throw new Error('formato: estudiadas');
@@ -146,6 +153,7 @@ export function restaurar(almacen, r) {
 export const resumir = (r) => {
   const clases = Object.values(r.practica.clases), p = clases.flatMap((c) => Object.values(c.puntos));
   const s = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+  const fichas = Object.keys(r.estudiadas).length; // solo las traen las copias hechas antes de separar los sitios
   return [s(clases.reduce((n, c) => n + Object.keys(c.ramas).length, 0), 'rama vista', 'ramas vistas'), s(p.reduce((n, x) => n + x.bien + x.mal, 0), 'respuesta', 'respuestas'),
-    s(clases.reduce((n, c) => n + Object.values(c.textos).filter(Boolean).length, 0), 'texto', 'textos'), s(Object.keys(r.estudiadas).length, 'ficha estudiada', 'fichas estudiadas')].join(', ');
+    s(clases.reduce((n, c) => n + Object.values(c.textos).filter(Boolean).length, 0), 'texto', 'textos'), ...(fichas ? [s(fichas, 'ficha estudiada', 'fichas estudiadas')] : [])].join(', ');
 };

@@ -2,12 +2,14 @@
 
 Biblioteca gratuita de 66 mapas de gramática inglesa en PDF, del A1 al C2. Se puede buscar, filtrar por nivel, ver, imprimir, descargar y guardar cada lámina para usarla sin conexión.
 
-Este repositorio publica dos productos separados:
+Este repositorio publica dos sitios independientes, cada uno en su Worker de Cloudflare:
 
-- **Mapas:** https://english-maps.prometheusialab.com · biblioteca de láminas en PDF.
-- **App de práctica:** https://english-maps.prometheusialab.com/practica/ · clases con ejercicios y corrección (*to be*, *have got*, *present simple*).
+| Sitio | Dirección | Carpeta que se publica | Configuración |
+|---|---|---|---|
+| Mapas: biblioteca de láminas en PDF | https://english-maps.prometheusialab.com | `dist/` | `wrangler.json` |
+| App de práctica: clases con ejercicios (*to be*, *have got*, *present simple*) | https://practica.prometheusialab.com | `dist-practica/` | `wrangler.practica.json` |
 
-Cada uno tiene su portada y ninguno enlaza al otro; se juntan en la ficha de Academy. Versión v0.4.0.
+`npm run build` genera los dos. No se enlazan entre sí; se juntan en la ficha de Academy. Versión v0.5.0.
 
 ## De quién es cada cosa
 
@@ -36,10 +38,10 @@ En el modo `celular` no aparece «Guardar sin conexión»: el navegador solo lo 
 
 ## Publicar un cambio
 
-Edu conectó este repositorio con Cloudflare (Workers Builds): cada push a `main` corre `npm run build` y, si pasa, `npx wrangler deploy`. Después, comprobar siempre el sitio:
+El Worker de los mapas (`prometheus-english-maps`) está conectado a este repositorio con Workers Builds: cada push a `main` corre `npm run build` y, si pasa, `npx wrangler deploy`. El de la app (`prometheus-practica-ingles`) usa el mismo repositorio con `npx wrangler deploy --config wrangler.practica.json`; el estado de su conexión está en `docs/BITACORA.md`. Después, comprobar siempre el sitio:
 
 ```
-npm run verificar      # comprueba el sitio en línea
+npm run verificar      # comprueba los dos sitios en línea
 ```
 
 Cloudflare no usa el `build.command` de `wrangler.json`, por eso el comando está cargado en su panel. Ese ajuste sirve para publicar a mano con `npx wrangler deploy`.

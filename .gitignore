@@ -1,4 +1,5 @@
 dist/
+dist-practica/
 node_modules/
 .wrangler/
 .dev.vars

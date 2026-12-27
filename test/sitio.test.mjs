@@ -3,22 +3,24 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm, stat, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { build } from '../build.mjs';
+import { build, buildPractica } from '../build.mjs';
 import { serve } from '../serve.mjs';
 import { rich, esc } from '../src/paginas.mjs';
 import { blobSha } from '../tools/lib.mjs';
 
-let out, site, server;
-before(async () => { out = await mkdtemp(join(tmpdir(), 'pem-sitio-')); site = await build({ out }); server = await serve({ dir: out }); });
-after(async () => { await server.close(); await rm(out, { recursive: true, force: true }); });
+let out, site, server, outP, app, serverP;
+before(async () => { out = await mkdtemp(join(tmpdir(), 'pem-sitio-')); site = await build({ out }); server = await serve({ dir: out });
+  outP = await mkdtemp(join(tmpdir(), 'pem-sitiop-')); app = await buildPractica({ out: outP }); serverP = await serve({ dir: outP }); });
+after(async () => { await server.close(); await serverP.close(); for (const d of [out, outP]) await rm(d, { recursive: true, force: true }); });
 
-const pages = async () => (await readdir(out, { recursive: true })).filter((f) => f.endsWith('.html'));
+const pages = async (dir = out) => (await readdir(dir, { recursive: true })).filter((f) => f.endsWith('.html')).map((f) => join(dir, f));
+const todas = async () => [...await pages(), ...await pages(outP)];
 
 test('cada enlace y recurso interno existe', async () => {
-  for (const p of await pages()) {
-    const html = await readFile(join(out, p), 'utf8');
+  for (const p of await todas()) {
+    const html = await readFile(p, 'utf8'), out0 = p.startsWith(outP) ? outP : out;
     for (const [, u] of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
-      const file = join(out, u.endsWith('/') ? u + 'index.html' : u);
+      const file = join(out0, u.endsWith('/') ? u + 'index.html' : u);
       assert.ok(await stat(file).catch(() => null), `${p} apunta a ${u}, que no existe`);
     }
   }
@@ -49,38 +51,42 @@ test('los 66 PDF servidos llegan idénticos, con su tipo MIME y sin CSP que romp
 test('Créditos cumple lo que exige CC BY 4.0 (autor, obra, licencia y aviso de cambios) y las fuentes llevan su licencia', async () => {
   const html = await readFile(join(out, 'creditos/index.html'), 'utf8');
   for (const s of ['Óscar R. Garrucho (oskarko)', 'https://github.com/oskarko/English-all-levels', 'creativecommons.org/licenses/by/4.0', 'adaptados', 'jdecked/twemoji', '© Twitter, Inc.']) assert.ok(html.includes(s), s);
+  assert.match(await readFile(join(outP, 'creditos/index.html'), 'utf8'), /adaptación[\s\S]*oskarko\/English-all-levels[\s\S]*Óscar R\. Garrucho[\s\S]*licenses\/by\/4\.0/);
+  for (const p of await pages(outP)) assert.match(await readFile(p, 'utf8'), /Mapas: oskarko, CC BY 4\.0, con adaptaciones · <a href="\/creditos\/">/, p);
   for (const f of ['MONTSERRAT-OFL.txt', 'JETBRAINS-MONO-OFL.txt']) assert.ok((await stat(join(out, 'assets', f))).size > 200);
 });
 
 test('la caché inicial no incluye PDF ni vistas previas y pesa menos de 400 KB', () => {
   assert.ok(!site.shell.some((u) => /pdf|previews|fichas/.test(u)), site.shell.join());
-  assert.ok(site.shellBytes < 400 * 1024, String(site.shellBytes));
+  for (const s of [site, app]) assert.ok(s.shellBytes < 400 * 1024, String(s.shellBytes));
 });
 
 test('sin scripts en línea, estilos en línea ni recursos de terceros', async () => {
-  for (const p of await pages()) {
-    const html = await readFile(join(out, p), 'utf8');
-    assert.doesNotMatch(html, /<script(?![^>]*src="\/(?:app|clase|temas)\.[0-9a-f]{8}\.js")|style="|\son\w+="|<iframe/, p);
+  for (const p of await todas()) {
+    const html = await readFile(p, 'utf8');
+    assert.doesNotMatch(html, /<script(?![^>]*src="\/(?:app|clase|temas|mudanza)\.[0-9a-f]{8}\.js")|style="|\son\w+="|<iframe/, p);
     assert.doesNotMatch(html, /<(?:script|img|link)[^>]*(?:src|href)="(?:https?:)?\/\//, p);
   }
-  const code = (await Promise.all([...site.nombres.values(), '/sw.js'].map((f) => readFile(join(out, f), 'utf8')))).join('\n').replaceAll('http://www.w3.org/2000/svg', '');
+  const code = (await Promise.all([[out, site], [outP, app]].flatMap(([d, s]) => [...s.nombres.values(), '/sw.js'].map((f) => readFile(join(d, f), 'utf8'))))).join('\n').replaceAll('http://www.w3.org/2000/svg', '');
   assert.doesNotMatch(code, /https?:\/\//);
 });
 
 test('cada archivo de código lleva su versión en el nombre y la práctica entra completa en la caché inicial', async () => {
-  for (const [, n] of site.nombres) { assert.match(n, /\.[0-9a-f]{8}\.(js|css)$/); assert.ok(site.shell.includes(n), n); }
-  for (const p of await pages()) assert.doesNotMatch(await readFile(join(out, p), 'utf8'), /"\/(?:app|clase|temas|motor|clase-[\w-]+)\.(?:js|css)"/, p);
-  for (const c of site.clases) assert.ok(site.shell.includes(`/practica/${c.id}/`));
+  for (const s of [site, app]) for (const [, n] of s.nombres) { assert.match(n, /\.[0-9a-f]{8}\.(js|css)$/); assert.ok(s.shell.includes(n), n); }
+  for (const p of await todas()) assert.doesNotMatch(await readFile(p, 'utf8'), /"\/(?:app|clase|temas|mudanza|motor|clase-[\w-]+)\.(?:js|css)"/, p);
+  for (const c of app.clases) assert.ok(app.shell.includes(`/${c.id}/`));
 });
 
-test('los mapas y la app de práctica van separados: ninguno enlaza al otro', async () => {
+test('los mapas y la app son dos sitios: ninguno enlaza al otro, salvo la página de mudanza', async () => {
   for (const p of await pages()) {
-    const html = await readFile(join(out, p), 'utf8'), practica = p.replace(/\\/g, '/').startsWith('practica/');
-    if (practica) assert.doesNotMatch(html, /href="\/(?:"|#|\?|fichas|pdf|manifest)/, p);
-    else assert.doesNotMatch(html, /\/practica|\/(?:clase|temas)\./, p);
+    const html = await readFile(p, 'utf8');
+    if (/[\\/]practica[\\/]/.test(p)) assert.match(html, /id="mudanza" href="https:\/\/practica\.prometheusialab\.com\/"/, p);
+    else assert.doesNotMatch(html, /\/practica|practica\.prometheusialab|mudanza/, p);
   }
-  const m = JSON.parse(await readFile(join(out, 'practica.webmanifest'), 'utf8'));
-  assert.deepEqual([m.start_url, m.scope], ['/practica/', '/practica/']);
+  for (const p of await pages(outP)) assert.doesNotMatch(await readFile(p, 'utf8'), /english-maps|href="\/(?:fichas|pdf|practica|\?)/, p);
+  assert.ok(!(await readdir(outP)).some((f) => /^(pdf|previews|fichas)$/.test(f)));
+  const m = JSON.parse(await readFile(join(outP, 'manifest.webmanifest'), 'utf8'));
+  assert.deepEqual([m.name, m.start_url, m.scope], ['Práctica de inglés · PrometheusIALab', '/', '/']);
 });
 
 test('una dirección inexistente responde 404 y no se sale de dist', async () => {
@@ -94,6 +100,7 @@ test('una etiqueta no prevista en el contenido corta el build', () => {
 });
 
 test('las páginas llevan no-transform para que Cloudflare no inserte su script de estadísticas', async () => {
-  for (const u of ['/', '/fichas/A1-02/', '/practica/', '/practica/A1-02/', '/practica/A1-03/', '/practica/A1-04/', '/creditos/', '/sin-conexion/']) assert.match((await fetch(server.url + u)).headers.get('cache-control'), /no-transform/, u);
+  for (const u of [...['/', '/fichas/A1-02/', '/practica/', '/practica/A1-02/', '/creditos/', '/sin-conexion/'].map((u) => server.url + u), ...['/', '/creditos/', '/sin-conexion/', ...app.clases.map((c) => `/${c.id}/`)].map((u) => serverP.url + u)]) assert.match((await fetch(u)).headers.get('cache-control'), /no-transform/, u);
+  assert.ok((await fetch(serverP.url + '/')).headers.get('content-security-policy'));
   assert.doesNotMatch((await fetch(server.url + site.maps[0].pdf)).headers.get('cache-control'), /no-transform/);
 });

@@ -1,5 +1,24 @@
 # Bitácora
 
+## 27/12/2026 · Dirección propia para la app (v0.5.0) · Claude Code
+
+**Decisión de Edu:** la app de práctica tiene su propia dirección, `practica.prometheusialab.com`, para manejar aparte la publicidad y las estadísticas.
+
+**Cómo queda**
+- Un repositorio, dos sitios. `build.mjs` tiene `build` (mapas, `dist/`) y `buildPractica` (app, `dist-practica/`), que comparten `escribir`. Cada uno tiene su service worker, `_headers` y manifiesto.
+- Worker nuevo: `prometheus-practica-ingles`, con `wrangler.practica.json`. En la app las clases están en `/A1-02/`, sin `/practica/`.
+- Para probar en la notebook: `npm start` (mapas) y `npm run start:practica` (app, puerto 4174).
+
+**Mudanza del progreso:** `src/mudanza.js` en `/practica/` del sitio de mapas manda el progreso después del `#` (no llega a ningún servidor). `recibir` en `src/motor.js` lo valida y lo suma; si una clase ya tiene avance en la app nueva, gana ese. En la dirección vieja no se borra nada. Mantener esa página mientras pueda haber alguien con progreso viejo.
+
+**Publicidad:** sigue apagada. Para activarla solo en la app hay que tocar `src/_headers-practica`: la CSP bloquea scripts ajenos y `no-transform` evita que Cloudflare inserte su script de estadísticas.
+
+**Efecto a tener en cuenta:** la copia del progreso está solo en la app. Las marcas «Estudiada» de las láminas no tienen descarga propia.
+
+**Pendiente:** conectar `prometheus-practica-ingles` con GitHub en el panel de Cloudflare (lo hace Edu). Hasta entonces, la app se publica a mano: `npm run build && npx wrangler deploy --config wrangler.practica.json`.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
 ## 27/12/2026 · App separada de los mapas y *present simple* (v0.4.0) · Claude Code
 
 **Pedido de Edu:** la app dinámica va por fuera de los mapas, con su ingreso al lado en la ficha de Academy, para manejar aparte cosas como la publicidad. Y seguir con *present simple*. Reemplaza la decisión anterior de poner entradas en la portada y en las fichas.

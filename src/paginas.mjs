@@ -46,7 +46,7 @@ const layout = ({ title, description, body, page, level = '', script = '', pract
 <meta name="author" content="PrometheusIALab">
 <meta property="og:site_name" content="PrometheusIALab">
 <meta property="og:title" content="${esc(title)}">
-<link rel="manifest" href="/${practica ? 'practica' : 'manifest'}.webmanifest">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/assets/prometheus-isotipo-128.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="stylesheet" href="/app.css">
@@ -55,7 +55,7 @@ const layout = ({ title, description, body, page, level = '', script = '', pract
 <body data-page="${page}"${level ? ` class="${level}"` : ''}>
 <a class="skip" href="#contenido">Ir al contenido</a>
 <header class="top">
-<a class="logo" href="${practica ? '/practica/' : '/'}" aria-label="${practica ? 'Práctica de inglés' : 'English Maps'}, inicio"><img src="/assets/logo-prometheus-560.png" width="280" height="40" alt="PrometheusIALab"></a>
+<a class="logo" href="/" aria-label="${practica ? 'Práctica de inglés' : 'English Maps'}, inicio"><img src="/assets/logo-prometheus-560.png" width="280" height="40" alt="PrometheusIALab"></a>
 <nav aria-label="Principal"><a href="https://prometheusialab.com/academy/">Academy</a><a href="https://technical-english.prometheusialab.com/">Technical English</a></nav>
 </header>
 <main id="contenido" tabindex="-1">
@@ -124,7 +124,9 @@ export const mapPage = (m, prev, next) => layout({
 });
 
 /* ---------- App de práctica ----------
-   Va separada de los mapas: portada, cabecera, instalación y código propios. Ninguna de las dos enlaza a la otra. */
+   Es otro sitio, con dirección propia (dist-practica/). Los mapas no la enlazan ni ella a los mapas. */
+export const PRACTICA = 'https://practica.prometheusialab.com/';
+
 export const temasPage = (clases) => layout({
   page: 'temas', practica: true, script: '/temas.js', title: 'Práctica de inglés · PrometheusIALab',
   description: 'Clases de gramática inglesa con teoría en español, ejemplos con pronunciación y ejercicios con corrección.',
@@ -134,7 +136,7 @@ export const temasPage = (clases) => layout({
 </div>
 <h2 class="temas-nivel"><b class="codigo A1">A1</b> Para empezar</h2>
 <ol class="temas">
-${clases.map((c) => `<li><a class="tema A1" href="/practica/${c.id}/" data-practica="${c.id}" data-ramas="${c.ramas.length}"><strong>${esc(c.titulo)}</strong><span class="detalle">${esc(c.bajada)}</span><span class="estado">Sin empezar</span>${icon('seguir')}</a></li>`).join('\n')}
+${clases.map((c) => `<li><a class="tema A1" href="/${c.id}/" data-practica="${c.id}" data-ramas="${c.ramas.length}"><strong>${esc(c.titulo)}</strong><span class="detalle">${esc(c.bajada)}</span><span class="estado">Sin empezar</span>${icon('seguir')}</a></li>`).join('\n')}
 </ol>`,
 });
 
@@ -156,7 +158,7 @@ ${r.error ? `<p class="trampa"><span>No se dice <s lang="en">${esc(r.error[0])}<
 export const clasePage = (c, sig) => layout({
   page: 'clase', practica: true, level: c.id.slice(0, 2), title: `${c.titulo} · Práctica de inglés`, script: '/clase.js',
   description: `Aprendé y practicá ${c.titulo.toLowerCase()} con teoría en español, ejemplos y ejercicios con corrección.`,
-  body: `<a class="volver" href="/practica/">${icon('volver')}Todos los temas</a>
+  body: `<a class="volver" href="/">${icon('volver')}Todos los temas</a>
 <div class="clase" data-clase="${c.id}" data-datos="/clase-${c.id}.js">
 <div class="titulo"><h1>${esc(c.titulo)}</h1><p>${esc(c.bajada)}</p></div>
 <div class="clase-cuerpo">
@@ -175,7 +177,7 @@ ${c.ramas.map((r, i) => rama(c, r, i)).join('\n')}
 <section aria-labelledby="t-escribir"><h2 id="t-escribir">Escribí lo tuyo</h2><p class="guia">Acá no hay una única respuesta correcta, así que no la corregimos. Escribí, compará con el modelo y revisá la lista.</p>
 ${c.escribir.map((e) => `<div class="propio"><label for="${e.id}">${esc(e.es)}</label><textarea id="${e.id}" rows="3" maxlength="600" lang="en" autocapitalize="sentences" spellcheck="false"></textarea><p class="nota" data-guardado="${e.id}" role="status"></p>
 <details class="modelo"><summary>Ver un modelo y qué revisar${icon('abajo')}</summary><div>${ingles(c, e.modelo, e.trad)}<p class="nota">Es un ejemplo. El tuyo puede ser distinto y estar bien.</p><ul>${e.mirar.map((m) => `<li>${esc(m)}</li>`).join('')}</ul></div></details></div>`).join('\n')}</section>
-${sig ? `<a class="boton siguiente" href="/practica/${sig.id}/">Siguiente clase: «${esc(sig.corto)}»${icon('seguir')}</a>` : ''}
+${sig ? `<a class="boton siguiente" href="/${sig.id}/">Siguiente clase: «${esc(sig.corto)}»${icon('seguir')}</a>` : ''}
 </div>
 <aside class="avance" aria-labelledby="t-avance"><h2 id="t-avance">Tu avance</h2>
 <p id="avance-texto">Todavía no empezaste.</p>
@@ -188,6 +190,12 @@ ${sig ? `<a class="boton siguiente" href="/practica/${sig.id}/">Siguiente clase:
 <div id="confirmar" role="group" aria-label="Confirmar reemplazo" tabindex="-1" hidden></div>
 </div></details></aside>
 </div>`,
+});
+
+/* La dirección que tuvo la app hasta la v0.4.0: pasa el progreso y sigue a la nueva. */
+export const mudanzaPage = () => layout({
+  page: 'texto', script: '/mudanza.js', title: 'La práctica cambió de dirección · PrometheusIALab', description: 'La app de práctica tiene dirección propia.',
+  body: `<div class="prosa"><h1>La práctica cambió de dirección</h1><p>Ahora está en practica.prometheusialab.com. Entrá con este botón para llevarte el progreso de este navegador.</p><p><a class="boton principal" id="mudanza" href="${PRACTICA}">Ir a la práctica</a></p></div>`,
 });
 
 export const creditsPage = () => layout({
@@ -206,4 +214,21 @@ export const offlinePage = () => layout({
 export const notFoundPage = () => layout({
   page: 'texto', title: 'Página no encontrada · English Maps', description: 'Esta dirección no existe.',
   body: `<div class="prosa"><h1>Esta página no existe</h1><p>Puede que el enlace esté incompleto. Todas las láminas están en la biblioteca.</p><p><a class="boton principal" href="/">Ir a la biblioteca</a></p></div>`,
+});
+
+export const practicaCreditsPage = () => layout({
+  page: 'texto', practica: true, title: 'Créditos · Práctica de inglés', description: 'Créditos de los mapas en que se basan las clases.',
+  body: `<a class="volver" href="/">${icon('volver')}Todos los temas</a>
+<div class="prosa"><h1>Créditos</h1>
+<p>Las clases son una adaptación de los mapas <a href="${REPO}">English all levels · Mario’s English Maps</a>, de Óscar R. Garrucho (oskarko), <a href="${CC}">CC BY 4.0</a>.</p></div>`,
+});
+
+export const practicaOfflinePage = () => layout({
+  page: 'texto', practica: true, title: 'Sin conexión · Práctica de inglés', description: 'No hay conexión y esta página no está guardada.',
+  body: `<div class="prosa"><h1>No hay conexión</h1><p>Esta página no está guardada en tu dispositivo. Los temas que ya están en la portada funcionan sin internet.</p><p><a class="boton principal" href="/">Ver los temas</a></p></div>`,
+});
+
+export const practicaNotFoundPage = () => layout({
+  page: 'texto', practica: true, title: 'Página no encontrada · Práctica de inglés', description: 'Esta dirección no existe.',
+  body: `<div class="prosa"><h1>Esta página no existe</h1><p>Puede que el enlace esté incompleto. Todos los temas están en la portada.</p><p><a class="boton principal" href="/">Ver los temas</a></p></div>`,
 });
