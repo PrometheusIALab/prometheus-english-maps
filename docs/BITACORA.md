@@ -1,5 +1,22 @@
 # Bitácora
 
+## 27/12/2026 · Clase de *there is / there are* (v0.12.0) · Claude Code
+
+**Clase:** `src/clases/A1-11.js`, sobre el mapa A1-11. Ramas: `uno`, `varios`, `no`, `pregunta`, `cuantos`, `despues`.
+
+**Decisiones**
+- La rama `despues` separa «hay» de «es», «está» y «tenemos», que es donde más se confunde quien habla español.
+- *Do you have any questions?* se marca «casi»: es correcto, pero no dice «hay».
+- Se acepta *there's no…* y también el lugar al principio (*In the garden there is a car*).
+
+**Peso:** la caché inicial de la app es de 598 KB sin comprimir, unos 258 KB comprimidos (límite: 400 KB comprimidos). Cada clase suma unos 11 KB comprimidos: entran unas diez clases más antes de tener que revisar qué se guarda de entrada.
+
+**Comprobado antes de publicar:** las tres suites completas (40, 11 y 25); los 36 ejercicios respondidos bien y mal a 320 px; pantallas a 390 px.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
+**Sigue:** A1-12, *can*.
+
 ## 27/12/2026 · Clase de posesivos (v0.11.0) · Claude Code
 
 **Clase:** `src/clases/A1-10.js`, sobre el mapa A1-10. Ramas: `mios`, `sus`, `ellos`, `nombre`, `varios`, `quien`.

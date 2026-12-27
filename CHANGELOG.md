@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.12.0 · 27/12/2026 · Clase de *there is / there are*
+
+- Clase de *there is, there are* en `/A1-11/`: seis ramas y 36 ejercicios, con *some*, *any* y *how many*.
+
 ## 0.11.0 · 27/12/2026 · Clase de posesivos
 
 - Clase de *my, your, his, her* y *’s* en `/A1-10/`: seis ramas y 36 ejercicios.
