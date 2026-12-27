@@ -22,6 +22,13 @@ const find = async (request) => {
   }
 };
 
+// Una lámina guardada con una versión anterior pide archivos que ya no existen: sin red, se le da el equivalente actual.
+const actual = async (pathname) => {
+  const tipo = (p) => p.match(/^\/([\w-]+?)(?:\.[0-9a-f]{8})?\.(js|css)$/)?.slice(1).join('.');
+  const buscado = tipo(pathname), cache = await caches.open(APP);
+  if (buscado) for (const k of await cache.keys()) if (tipo(new URL(k.url).pathname) === buscado) return cache.match(k);
+};
+
 self.addEventListener('fetch', (e) => {
   const { request } = e;
   const url = new URL(request.url);
@@ -33,8 +40,11 @@ self.addEventListener('fetch', (e) => {
       const hit = await find(request);
       if (hit) return hit;
     }
-    try { return await fetch(request); } catch (error) {
-      const hit = page && !pdf && await find(request);
+    try {
+      const res = await fetch(request);
+      return (res.status === 404 && await actual(url.pathname)) || res;
+    } catch (error) {
+      const hit = page && !pdf ? await find(request) : await actual(url.pathname);
       if (hit) return hit;
       if (page) {
         const notice = await find('/sin-conexion/');

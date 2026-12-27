@@ -36,4 +36,7 @@ test('un JSON original modificado', () => sabotage(JSN, (b) => Buffer.concat([b,
 test('un ID repetido', () => sabotage(CAT, editCatalog((c) => { c.assets[1] = c.assets[0]; }), /ID repetidos/));
 test('una ficha menos', () => sabotage(CAT, editCatalog((c) => c.assets.pop()), /65 fichas/));
 test('una URL que apunta a main', () => sabotage(CAT, editCatalog((c) => { c.assets[3].source_pdf.url = c.assets[3].source_pdf.url.replace(/bff\w+/, 'main'); }), /no fijada/));
+test('un ejercicio cuya respuesta no está entre las opciones', () => sabotage('src/clases/A1-02.js', (b) => String(b).replace("ok: ['Are'], frase", "ok: ['Were'], frase"), /p6 tiene mal las opciones/));
+test('una palabra sin pronunciación', () => sabotage('src/clases/A1-02.js', (b) => String(b).replace(' tired:táierd', ''), /sin pronunciación: tired/));
+
 test('la copia sin sabotaje sí compila', () => { const r = run(); assert.equal(r.status, 0, r.stderr); });

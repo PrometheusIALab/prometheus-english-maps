@@ -1,3 +1,5 @@
+import { pronunciar } from './motor.js';
+
 // Plantillas HTML. Los textos de cada ficha salen de content/ sin reescribirse; aquí solo se les da formato.
 export const LEVELS = {
   A1: { name: 'Acceso', text: 'Para empezar de cero: to be, have got, el presente, los plurales, la hora y las primeras preguntas.' },
@@ -29,11 +31,12 @@ const PATHS = {
   hecho: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   abajo: '<path d="m6 9.5 6 6 6-6"/>',
   volver: '<path d="M19 12H5m6-6-6 6 6 6"/>',
+  practicar: '<path d="M12 20V9M12 9 6 5M12 9l6-4M12 14l-5 2M12 14l5 2"/><circle cx="12" cy="20" r="1.5"/>',
   seguir: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
 };
 const icon = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${PATHS[n]}</svg>`;
 
-const layout = ({ title, description, body, page, level = '' }) => `<!doctype html>
+const layout = ({ title, description, body, page, level = '', script = '' }) => `<!doctype html>
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
@@ -48,7 +51,7 @@ const layout = ({ title, description, body, page, level = '' }) => `<!doctype ht
 <link rel="icon" href="/assets/prometheus-isotipo-128.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="stylesheet" href="/app.css">
-<script type="module" src="/app.js"></script>
+<script type="module" src="/app.js"></script>${script && `\n<script type="module" src="${script}"></script>`}
 </head>
 <body data-page="${page}"${level ? ` class="${level}"` : ''}>
 <a class="skip" href="#contenido">Ir al contenido</a>
@@ -71,13 +74,15 @@ ${body}
 const sheet = (m) => `<li class="lamina" data-id="${m.id}" data-q="${esc(plain([m.id, m.title, m.heading, m.subtitle].join(' ')))}">
 <a href="/fichas/${m.id}/"><img src="/previews/${m.id}-s.webp" width="480" height="339" loading="lazy" decoding="async" alt=""><span class="datos"><span class="id">${m.id}</span><strong>${esc(m.title)}</strong><span class="sub">${esc(m.subtitle)}</span><span class="marcas"><span class="m-hecha" hidden>${icon('hecho')}Estudiada</span><span class="m-guardada" hidden>${icon('guardar')}Guardada</span></span></span></a></li>`;
 
-export const homePage = (maps) => layout({
+
+export const homePage = (maps, clases = []) => layout({
   page: 'inicio', title: 'English Maps: 66 mapas de inglés gratis, del A1 al C2',
   description: 'Biblioteca gratuita de 66 mapas de gramática inglesa en PDF, con teoría en español e inglés, ejercicios y soluciones.',
   body: `<div class="intro">
 <h1>Mapas de inglés para estudiar e imprimir</h1>
 <p>${maps.length} láminas en PDF, del A1 al C2, con teoría en español e inglés, ejercicios y soluciones. Gratis y sin registro.</p>
 </div>
+${clases.map((c) => `<a class="entrada A1" href="/practica/${c.id}/" data-practica="${c.id}" data-ramas="${c.ramas.length}">${icon('practicar')}<span><strong>Practicar «${esc(c.corto)}»</strong><span class="detalle">Teoría en ramas, ejemplos y ejercicios con corrección</span></span>${icon('seguir')}</a>`).join('\n')}
 <form class="buscador" role="search" hidden>
 <label class="campo"><span class="oculto">Buscar un tema</span>${icon('buscar')}<input id="q" type="search" placeholder="Buscar un tema" autocomplete="off" enterkeyhint="search"></label>
 <label class="selector"><span class="oculto">Mostrar</span><select id="estado"><option value="">Todas las fichas</option><option value="guardada">Guardadas sin conexión</option><option value="hecha">Estudiadas</option><option value="pendiente">Sin estudiar</option></select>${icon('abajo')}</label>
@@ -97,7 +102,7 @@ ${list.map(sheet).join('\n')}
   }).join('\n')}`,
 });
 
-export const mapPage = (m, prev, next) => layout({
+export const mapPage = (m, prev, next, clase) => layout({
   page: 'ficha', level: m.level, title: `${m.title} · ${m.id} · English Maps`, description: m.en.replace(/<[^>]+>/g, ''),
   body: `<a class="volver" href="/#${m.level}">${icon('volver')}Nivel ${m.level}</a>
 <article data-ficha="${m.id}" data-pdf="${m.pdf}" data-sha="${m.sha}" data-bytes="${m.bytes}">
@@ -105,7 +110,7 @@ export const mapPage = (m, prev, next) => layout({
 <a class="vista" href="${m.pdf}" target="_blank" rel="noopener"><img src="/previews/${m.id}.webp" width="1120" height="791" alt="Primera página de la lámina ${m.id}, ${esc(m.title)}. Se abre el PDF completo."></a>
 <div class="acciones">
 <p class="ficha-datos"><b class="codigo">${m.id}</b> ${m.pages}\u00a0páginas · ${m.exercises}\u00a0ejercicios · ${mb(m.bytes)}</p>
-<a class="boton principal" id="descargar" href="${m.pdf}" download>${icon('bajar')}Descargar PDF</a>
+${clase ? `<a class="boton practicar" href="/practica/${m.id}/">${icon('practicar')}Practicar este tema</a>\n` : ''}<a class="boton principal" id="descargar" href="${m.pdf}" download>${icon('bajar')}Descargar PDF</a>
 <a class="boton" href="${m.pdf}" target="_blank" rel="noopener">${icon('abrir')}Abrir para ver o imprimir</a>
 <button class="boton" id="guardar" type="button" hidden>${icon('guardar')}<span>Guardar sin conexión</span></button>
 <button class="boton" id="hecha" type="button" aria-pressed="false" hidden>${icon('hecho')}<span>Marcar como estudiada</span></button>
@@ -118,6 +123,58 @@ export const mapPage = (m, prev, next) => layout({
 </div>
 </article>
 <nav class="pasos" aria-label="Otras fichas">${prev ? `<a rel="prev" href="/fichas/${prev.id}/">${icon('volver')}<span><small>${prev.id}</small>${esc(prev.title)}</span></a>` : '<span></span>'}${next ? `<a rel="next" href="/fichas/${next.id}/"><span><small>${next.id}</small>${esc(next.title)}</span>${icon('seguir')}</a>` : ''}</nav>`,
+});
+
+/* ---------- Clase interactiva ---------- */
+const ingles = (c, en, es) => `<div class="frase"><p class="en" lang="en">${esc(en)}</p><p class="pron"><span class="oculto">Se pronuncia: </span>${esc(pronunciar(c, en).texto)}</p><p class="es">${esc(es)}</p></div>`;
+
+const rama = (c, r, i) => `<li class="rama" data-punto="${r.punto}">
+<details${i ? '' : ' open'}>
+<summary><span class="rama-titulo"><b>${esc(r.titulo)}</b><small>${esc(r.resumen)}</small></span><span class="rama-vista" hidden>${icon('hecho')}<span>Vista</span></span>${icon('abajo')}</summary>
+<div class="rama-cuerpo">
+${r.texto.map((t) => `<p>${rich(t)}</p>`).join('\n')}
+${r.tabla ? `<table><thead><tr><th scope="col">Completa</th><th scope="col">Corta</th><th scope="col">Quién</th></tr></thead><tbody>${r.tabla.map(([a, b, q]) => `<tr><td lang="en">${esc(a)}<small lang="es">${esc(pronunciar(c, a).texto)}</small></td><td lang="en">${esc(b)}<small lang="es">${esc(pronunciar(c, b).texto)}</small></td><td>${esc(q)}</td></tr>`).join('')}</tbody></table>` : ''}
+<div class="frases">${r.frases.map(([en, es]) => ingles(c, en, es)).join('')}</div>
+${r.error ? `<p class="trampa"><span>No se dice <s lang="en">${esc(r.error[0])}</s></span><span>Se dice <b lang="en">${esc(r.error[1])}</b></span></p>` : ''}
+<div class="guiada" data-guiada="${r.punto}"></div>
+</div>
+</details>
+</li>`;
+
+export const clasePage = (c) => layout({
+  page: 'clase', level: c.id.slice(0, 2), title: `${c.titulo} · Práctica · English Maps`, script: '/clase.js',
+  description: `Aprendé y practicá ${c.titulo.toLowerCase()} con teoría en español, ejemplos y ejercicios con corrección.`,
+  body: `<a class="volver" href="/fichas/${c.id}/">${icon('volver')}Lámina ${c.id}</a>
+<div class="clase" data-clase="${c.id}" data-datos="/clase-${c.id}.js">
+<div class="titulo"><h1>${esc(c.titulo)}</h1><p>${esc(c.bajada)}</p></div>
+<div class="clase-cuerpo">
+<section aria-labelledby="t-aprender"><h2 id="t-aprender">Aprendé cada rama</h2>
+<p class="guia">Abrí las ramas en orden. Al final de cada una hay una pregunta para comprobar que se entendió.</p>
+<div class="centro"><b lang="en">${esc(c.centro.en)}</b><span>${esc(c.centro.es)}</span></div>
+<p class="centro-texto">${rich(c.centro.texto)}</p>
+<ol class="ramas">
+${c.ramas.map((r, i) => rama(c, r, i)).join('\n')}
+</ol></section>
+<section aria-labelledby="t-junto"><h2 id="t-junto">${esc(c.dialogo.titulo)}</h2><p class="guia">${esc(c.dialogo.texto)} Debajo de cada frase está la rama que usa.</p>
+<ol class="dialogo">${c.dialogo.lineas.map(([quien, en, es, p]) => `<li><b class="quien">${esc(quien)}</b>${ingles(c, en, es)}<span class="usa">${esc(c.ramas.find((r) => r.punto === p).titulo)}</span></li>`).join('')}</ol></section>
+<section aria-labelledby="t-practicar" id="practicar"><h2 id="t-practicar" tabindex="-1">Practicá</h2>
+<noscript><p>Para practicar hace falta activar JavaScript en el navegador.</p></noscript>
+<div id="tanda"></div></section>
+<section aria-labelledby="t-escribir"><h2 id="t-escribir">Escribí lo tuyo</h2><p class="guia">Acá no hay una única respuesta correcta, así que no la corregimos. Escribí, compará con el modelo y revisá la lista.</p>
+${c.escribir.map((e) => `<div class="propio"><label for="${e.id}">${esc(e.es)}</label><textarea id="${e.id}" rows="3" maxlength="600" lang="en" autocapitalize="sentences" spellcheck="false"></textarea><p class="nota" data-guardado="${e.id}" role="status"></p>
+<details class="modelo"><summary>Ver un modelo y qué revisar${icon('abajo')}</summary><div>${ingles(c, e.modelo, e.trad)}<p class="nota">Es un ejemplo. El tuyo puede ser distinto y estar bien.</p><ul>${e.mirar.map((m) => `<li>${esc(m)}</li>`).join('')}</ul></div></details></div>`).join('\n')}</section>
+</div>
+<aside class="avance" aria-labelledby="t-avance"><h2 id="t-avance">Tu avance</h2>
+<p id="avance-texto">Todavía no empezaste.</p>
+<p id="repaso-texto" class="nota"></p>
+<a class="boton principal" id="ir-practicar" href="#practicar">Ir a practicar</a>
+<details class="respaldo"><summary>Copia de tu progreso${icon('abajo')}</summary><div>
+<p class="nota">El progreso queda solo en este navegador. Descargá una copia para pasarlo a otro equipo o por si se borra.</p>
+<button class="boton" id="exportar" type="button">Descargar copia</button>
+<label class="boton" for="importar">Cargar una copia</label><input class="oculto" id="importar" type="file" accept="application/json,.json">
+<div id="confirmar" role="group" aria-label="Confirmar reemplazo" tabindex="-1" hidden></div>
+</div></details></aside>
+</div>`,
 });
 
 export const creditsPage = () => layout({

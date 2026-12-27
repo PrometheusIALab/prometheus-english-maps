@@ -1,0 +1,232 @@
+// Recorrido de la práctica en Chrome real sin pantalla.
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { build } from '../build.mjs';
+import { serve } from '../serve.mjs';
+import { launch } from '../tools/chrome.mjs';
+import C from '../src/clases/A1-02.js';
+import { hoy, sumar } from '../src/motor.js';
+
+let out, server, chrome, page;
+const shots = process.env.CAPTURAS, URL_CLASE = '/practica/A1-02/';
+const J = JSON.stringify, guardado = () => page.evaluate(`JSON.parse(localStorage.getItem('pem:practica:v1'))`);
+const texto = (s) => page.evaluate(`document.querySelector(${J(s)})?.textContent ?? ''`);
+const tocar = (s, t) => page.evaluate(`(() => { const b = [...document.querySelectorAll(${J(s)})].find((x) => x.textContent.includes(${J(t || '')})); if (!b) throw new Error('falta ' + ${J(s + ' ' + (t || ''))}); b.click(); })()`);
+const abrir = async (datos) => {
+  await page.goto(server.url + '/creditos/');
+  await page.evaluate(`localStorage.clear(); ${datos === undefined ? '' : `localStorage.setItem('pem:practica:v1', ${J(datos)})`}`);
+  await page.goto(server.url + URL_CLASE);
+  await page.until(`document.querySelector('[data-lista]')`);
+};
+const foto = async (n) => { if (shots) { await mkdir(shots, { recursive: true }); await writeFile(join(shots, `clase-${n}.png`), await page.shot()); } };
+/** Responde la pregunta en pantalla; devuelve el ejercicio. */
+const responder = async (bien) => {
+  const es = await texto('.pregunta-tanda .pregunta span'), e = C.ejercicios.find((x) => x.es === es);
+  assert.ok(e, es);
+  if (e.tipo === 'elegir') await page.evaluate(`[...document.querySelectorAll('.pregunta-tanda input')].find((i) => (i.value === ${J(e.ok[0])}) === ${bien}).click()`);
+  else if (e.tipo === 'escribir') await page.evaluate(`document.querySelector('#respuesta').value = ${J(bien ? e.ok[0] : 'zzz')}`);
+  else for (const p of bien ? e.ok[0].replace(/[.?]$/, '').split(' ') : e.ok[0].replace(/[.?]$/, '').split(' ').reverse()) await page.evaluate(`[...document.querySelectorAll('.fichas button')].find((b) => b.textContent === ${J(p)}).click()`);
+  await tocar('.pregunta-tanda [type=submit]');
+  assert.match(await texto('.veredicto'), bien ? /^Bien$/ : /No es así/, e.id);
+  return e;
+};
+const NUEVE = J({ v: 1, clases: { 'A1-02': { ramas: { formas: '2026-12-01', tener: '2026-12-01' }, puntos: { formas: { bien: 1, mal: 0, nivel: 1, dia: '2026-12-01', vence: '2026-12-02', vistos: ['f1'] } }, textos: {} } } });
+
+before(async () => {
+  out = await mkdtemp(join(tmpdir(), 'pem-pra-'));
+  await build({ out }); server = await serve({ dir: out }); chrome = await launch(); page = await chrome.page();
+  await page.size(390, 844);
+});
+after(async () => { await chrome?.close(); await server?.close().catch(() => {}); await rm(out, { recursive: true, force: true }); });
+
+test('se llega desde la biblioteca y desde la lámina', async () => {
+  await page.goto(server.url + '/');
+  assert.equal(await page.evaluate(`document.querySelector('.entrada').pathname`), URL_CLASE);
+  await page.goto(server.url + '/fichas/A1-02/');
+  await tocar('.practicar');
+  await page.until(`location.pathname === ${J(URL_CLASE)} && document.querySelector('[data-lista]')`);
+  await page.goto(server.url + '/fichas/A1-03/');
+  assert.equal(await page.evaluate(`document.querySelectorAll('.practicar').length`), 0);
+});
+
+test('la práctica no pregunta nada antes de enseñar; la guiada explica cada opción y habilita su rama', async () => {
+  await abrir();
+  assert.match(await texto('#tanda'), /primera rama/);
+  await foto('inicio-390');
+  await page.evaluate(`document.querySelector('[data-guiada=formas] input[value=am]').click()`);
+  await tocar('[data-guiada=formas] [type=submit]');
+  assert.match(await texto('[data-guiada=formas] .devolucion'), /Todavía no.*únicamente con I.*Probá/s);
+  assert.equal(await page.evaluate(`localStorage.getItem('pem:practica:v1')`), null);
+  await page.evaluate(`document.querySelector('[data-guiada=formas] input[value=is]').click()`);
+  await tocar('[data-guiada=formas] [type=submit]');
+  assert.match(await texto('[data-guiada=formas] .devolucion'), /Bien.*Mái bráder is a ners/s);
+  await page.evaluate(`document.querySelector('[data-guiada=formas]').scrollIntoView()`); await foto('guiada-390');
+  assert.deepEqual((await guardado()).clases['A1-02'].ramas, { formas: hoy() });
+  assert.match(await texto('#avance-texto'), /1 de 6/);
+  await tocar('#tanda .boton', 'Practicar 3 preguntas');
+  for (let i = 0; i < 3; i++) { assert.equal((await responder(true)).punto, 'formas'); await tocar('.pregunta-tanda [role=status] .boton'); }
+  assert.match(await texto('.resultado-tanda'), /3 de 3 bien/);
+});
+
+test('tanda completa con errores: explica, resume qué reforzar y agenda el repaso', async () => {
+  await abrir();
+  await tocar('#tanda button', 'practicar todo');
+  const fallada = [];
+  for (let i = 0; i < 12; i++) {
+    if (i === 0) await foto('pregunta-390');
+    const e = await responder(i !== 1);
+    if (i === 1) { fallada.push(e.punto); assert.ok((await texto('.devolucion')).length > 40); await foto('error-390'); }
+    await tocar('.pregunta-tanda [role=status] .boton');
+  }
+  assert.match(await texto('.resultado-tanda'), /11 de 12 bien/);
+  await foto('resultado-390');
+  const { puntos } = (await guardado()).clases['A1-02'];
+  assert.equal(Object.keys(puntos).length, 6);
+  assert.equal(puntos[fallada[0]].vence, sumar(hoy(), 1));
+  assert.equal(puntos[fallada[0]].nivel, 0);
+  await tocar('#tanda button', 'Practicar lo que falló');
+  assert.equal(await texto('.cuenta span'), C.ramas.find((r) => r.punto === fallada[0]).titulo);
+});
+
+test('un apóstrofo olvidado no cuenta como error y se puede corregir', async () => {
+  const solo = J({ v: 1, clases: { 'A1-02': { ramas: { negativa: '2026-12-01' }, puntos: { negativa: { bien: 3, mal: 0, nivel: 1, dia: '2026-12-01', vence: '2099-01-01', vistos: ['n1', 'n4', 'n5', 'n6'] } }, textos: {} } } });
+  await abrir(solo);
+  await tocar('#tanda .boton', 'Practicar 3');
+  for (let i = 0; i < 2; i++) {
+    const ok = (await texto('.pregunta-tanda .pregunta span')).startsWith('Ellos') ? 'aren’t' : 'isn’t';
+    await page.evaluate(`document.querySelector('#respuesta').value = ${J(ok.replace('’', ''))}`);
+    await tocar('.pregunta-tanda [type=submit]');
+    assert.match(await texto('.casi'), /apóstrofo/);
+    assert.equal((await guardado()).clases['A1-02'].puntos.negativa.mal, 0);
+    await page.evaluate(`document.querySelector('#respuesta').value = ${J(ok)}`);
+    await tocar('.pregunta-tanda [type=submit]');
+    assert.equal(await texto('.veredicto'), 'Bien');
+    await tocar('.pregunta-tanda [role=status] .boton');
+  }
+});
+
+test('se completa una pregunta solo con teclado', async () => {
+  await abrir(NUEVE);
+  await page.evaluate(`document.querySelector('#t-practicar').focus()`);
+  await page.key('Tab'); await page.key('Enter');
+  await page.until(`document.querySelector('.cuenta')`);
+  assert.equal(await page.evaluate(`document.activeElement.className`), 'cuenta');
+  await page.key('Tab');
+  assert.ok(await page.evaluate(`document.querySelector('.pregunta-tanda').contains(document.activeElement)`));
+});
+
+test('repaso vencido: se anuncia en la clase y en la biblioteca, con una variante distinta', async () => {
+  await abrir(NUEVE);
+  assert.match(await texto('#repaso-texto'), /Para repasar hoy: «Am, is, are»/);
+  await tocar('#ir-practicar');
+  assert.notEqual((await responder(true)).id, 'f1');
+  assert.ok((await guardado()).clases['A1-02'].puntos.formas.vence > hoy());
+  await page.evaluate(`localStorage.setItem('pem:practica:v1', ${J(NUEVE)})`);
+  await page.goto(server.url + '/');
+  await page.until(`/Tenés 1 rama para repasar hoy/.test(document.querySelector('.entrada').textContent)`);
+});
+
+test('dos pestañas: lo que guarda una no borra lo de la otra', async () => {
+  await abrir(NUEVE);
+  const otra = await chrome.page();
+  await otra.goto(server.url + URL_CLASE);
+  await otra.until(`document.querySelector('[data-lista]')`);
+  await otra.evaluate(`(() => { const a = document.querySelector('#w1'); a.value = "I'm Laura."; a.dispatchEvent(new Event('input')); a.dispatchEvent(new Event('blur')); })()`);
+  await page.evaluate(`document.querySelector('[data-guiada=sujeto] input[value^="It"]').click()`);
+  await tocar('[data-guiada=sujeto] [type=submit]');
+  const c = (await guardado()).clases['A1-02'];
+  assert.equal(c.textos.w1, "I'm Laura.");
+  assert.ok(c.ramas.sujeto && c.ramas.formas && c.puntos.formas);
+  await page.until(`document.querySelector('#w1').value === "I'm Laura."`);
+});
+
+test('sin espacio o con progreso dañado avisa, no lo pisa y se puede seguir practicando', async () => {
+  await abrir('{roto');
+  assert.match(await texto('#aviso'), /dañado/);
+  await tocar('#tanda button', 'practicar todo');
+  await responder(true);
+  assert.equal(await page.evaluate(`localStorage.getItem('pem:practica:v1')`), '{roto');
+  await abrir();
+  await page.evaluate(`Storage.prototype.setItem = () => { throw new DOMException('x', 'QuotaExceededError'); }`);
+  await tocar('#tanda button', 'practicar todo');
+  await responder(false);
+  assert.match(await texto('#aviso'), /No se pudo guardar/);
+  await tocar('.pregunta-tanda [role=status] .boton');
+  assert.match(await texto('.cuenta'), /Pregunta 2/);
+});
+
+test('copia del progreso: descarga real, confirmación antes de reemplazar y rechazo de archivos ajenos', async () => {
+  await abrir(NUEVE);
+  const dir = await mkdtemp(join(tmpdir(), 'pem-copia-')), nombre = `english-maps-progreso-${hoy()}.json`;
+  await page.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: dir });
+  await tocar('#exportar');
+  let copia = '';
+  for (let i = 0; i < 60 && !copia; i++) { await new Promise((ok) => setTimeout(ok, 100)); copia = await readFile(join(dir, nombre), 'utf8').catch(() => ''); }
+  assert.deepEqual(JSON.parse(copia).practica, JSON.parse(NUEVE));
+  const cargar = (t) => page.evaluate(`(() => { const d = new DataTransfer(); d.items.add(new File([${J(t)}], 'x.json')); const i = document.querySelector('#importar'); i.files = d.files; i.dispatchEvent(new Event('change')); })()`);
+  await page.evaluate(`localStorage.clear()`);
+  await cargar('{"otra":"cosa"}');
+  await page.until(`/no es una copia válida/.test(document.querySelector('#aviso').textContent)`);
+  await cargar(copia);
+  await page.until(`!document.querySelector('#confirmar').hidden`);
+  assert.match(await texto('#confirmar'), /2 ramas vistas, 1 respuesta.*No se puede deshacer/);
+  assert.equal(await page.evaluate(`localStorage.getItem('pem:practica:v1')`), null, 'no cambia sin confirmar');
+  await tocar('#confirmar button', 'Cancelar');
+  assert.equal(await page.evaluate(`localStorage.getItem('pem:practica:v1')`), null);
+  await cargar(copia);
+  await page.until(`!document.querySelector('#confirmar').hidden`);
+  await tocar('#confirmar button', 'Reemplazar');
+  assert.deepEqual(await guardado(), JSON.parse(NUEVE));
+  assert.match(await texto('#avance-texto'), /2 de 6/);
+  await rm(dir, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 });
+});
+
+test('lo que escribe la persona se muestra como texto, nunca como HTML', async () => {
+  await abrir(NUEVE);
+  await page.evaluate(`document.querySelector('#w1').value = ''`);
+  await tocar('#tanda button', 'practicar todo');
+  for (let i = 0; i < 12; i++) {
+    if (await page.evaluate(`!!document.querySelector('#respuesta')`)) {
+      await page.evaluate(`document.querySelector('#respuesta').value = '<img src=x onerror=alert(1)>'`);
+      await tocar('.pregunta-tanda [type=submit]');
+      assert.equal(await page.evaluate(`document.querySelectorAll('.devolucion img').length`), 0);
+      return;
+    }
+    await responder(true); await tocar('.pregunta-tanda [role=status] .boton');
+  }
+  assert.fail('ninguna pregunta para escribir');
+});
+
+test('sin desborde en preguntas y respuestas a 320, 390, 768 y 1280 px', async () => {
+  for (const w of [320, 390, 768, 1280]) {
+    await page.size(w, 844); await abrir(NUEVE);
+    await page.evaluate(`document.querySelectorAll('details').forEach((d) => { d.open = true; })`);
+    const medir = () => page.evaluate(`[document.documentElement.scrollWidth - innerWidth, ...[...document.querySelectorAll('main *')].filter((e) => e.getClientRects().length && !e.closest('.oculto,svg') && e.getBoundingClientRect().right > innerWidth + 1).map((e) => e.className || e.tagName)]`);
+    assert.deepEqual(await medir(), [0], `todo abierto a ${w}`);
+    await page.evaluate(`document.querySelectorAll('details').forEach((d, i) => { d.open = !i; }); scrollTo(0, 0)`);
+    await foto(`pagina-${w}`);
+    await tocar('#tanda button', 'practicar todo');
+    for (let i = 0; i < 12; i++) { await responder(i % 2 === 0); assert.deepEqual(await medir(), [0], `pregunta ${i} a ${w}`); await tocar('.pregunta-tanda [role=status] .boton'); }
+  }
+});
+
+test('ningún error de consola ni de CSP', () => assert.deepEqual(page.errors, []));
+
+test('sin conexión, la práctica abre completa y guarda aunque nunca se haya visitado', async () => {
+  await page.goto(server.url + '/');
+  await page.evaluate(`localStorage.clear()`);
+  await page.until(`navigator.serviceWorker.controller`);
+  // Una lámina guardada con la versión anterior pedía /app.js, sin versión en el nombre.
+  const url = server.url;
+  await server.close();
+  await page.send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+  await page.goto(url + URL_CLASE);
+  await page.until(`document.querySelector('[data-lista]')`);
+  await tocar('#tanda button', 'practicar todo');
+  await responder(true);
+  assert.equal(Object.keys((await guardado()).clases['A1-02'].puntos).length, 1);
+  for (const f of ['/app.js', '/app.css', '/app.00000000.js']) assert.equal(await page.evaluate(`fetch(${J(f)}).then((r) => r.ok)`), true, f);
+});

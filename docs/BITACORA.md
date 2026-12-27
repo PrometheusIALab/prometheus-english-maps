@@ -1,5 +1,31 @@
 # Bitácora
 
+## 27/12/2026 · Fase 2: clase de *to be* (v0.2.0) · Claude Code
+
+**Pedido de Edu:** «Arrancá con to be». Un solo tema completo; *have got* (A1-03) y *present simple* (A1-04) recién después de que Edu lo pruebe y lo apruebe.
+
+**Archivos**
+- `src/clases/A1-02.js`: contenido propio de la clase. No se tocó `content/`.
+- `src/motor.js`: corrección, repaso, progreso y respaldo. Lo usan el navegador y las pruebas.
+- `src/clase.js`: pantalla de la clase. `src/paginas.mjs` (`clasePage`) y `src/app.css`: página y estilos.
+- `tools/clases.mjs`: corta el build si una clase tiene una respuesta que ella misma rechaza, una opción faltante, menos de 4 variantes por rama o una palabra sin pronunciación.
+- `build.mjs`, `src/sw.js`, `src/_headers`: ruta `/practica/*`, nombres con versión y caché inicial.
+- Entradas: tarjeta en la portada y botón «Practicar este tema» en la ficha.
+
+**Decisiones**
+- La práctica usa solo ramas ya vistas. Quien conoce el tema puede elegir «practicar todo».
+- Un apóstrofo olvidado no cuenta como error: se avisa y se puede corregir. La escritura libre no se corrige sola.
+- Progreso en `pem:practica:v1`, separado de `pem:progreso:v1` (fichas estudiadas) y de las otras academias. Antes de escribir se relee, para no pisar a otra pestaña. Si está dañado no se toca y se avisa.
+- La copia descargable incluye las dos claves y se valida entera antes de reemplazar.
+- Pronunciación escrita con la misma notación que Technical English, en un diccionario propio de la clase (`pron`).
+- Sin publicidad y sin servicios nuevos.
+
+**Verificación:** `npm test` (32), `npm run test:browser` (24): corrección y variantes, repaso, dos pestañas, falta de espacio, datos dañados, copia de ida y vuelta, teclado, contraste, sin conexión y anchos de 320 a 1280 px. Revisión de diseño sobre capturas de cada estado.
+
+**No se probó:** Safari, Firefox ni lector de pantalla. En esta versión falta la prueba de Edu en su celular.
+
+**Para sumar una clase:** crear `src/clases/<ID>.js` con la misma forma; el build genera la página, la entrada y la caché. Hay textos fijos por revisar en ese momento: la portada muestra una tarjeta por clase y convendrá agruparlas.
+
 ## 27/12/2026 · Tarjeta en Academy
 
 Edu probó la app en su celular y aprobó el piloto. Se agregó la ficha en el portal (repositorio `prometheusialab-web`, `docs/BITACORA_2026-12-27_ficha-english-maps.md`), con acceso `https://prometheusialab.com/apps/english-maps/`. Usa una captura de la portada: si la portada cambia, renovarla allá. Technical English 1.10.0 enlaza a esta biblioteca desde su Inicio, debajo de la próxima lección.

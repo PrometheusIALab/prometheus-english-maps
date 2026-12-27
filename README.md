@@ -2,12 +2,13 @@
 
 Biblioteca gratuita de 66 mapas de gramática inglesa en PDF, del A1 al C2. Se puede buscar, filtrar por nivel, ver, imprimir, descargar y guardar cada lámina para usarla sin conexión.
 
-**Sitio:** https://english-maps.prometheusialab.com · v0.1.3, fase 1 publicada el 27/12/2026 con la aprobación de Edu.
+**Sitio:** https://english-maps.prometheusialab.com · v0.2.0. Fase 1 (biblioteca) aprobada por Edu; fase 2 en curso, con la clase interactiva de *to be* en `/practica/A1-02/`.
 
 ## De quién es cada cosa
 
 - **Mapas, PDF y textos:** [English all levels · Mario's English Maps](https://github.com/oskarko/English-all-levels), de Óscar R. Garrucho (oskarko), [CC BY 4.0](upstream/LICENSE-CONTENT.txt), revisión `bff582072116232a6a245bbabea17be943aac6ef`. Los PDF y JSON son los originales, sin cambios.
 - **Adaptaciones:** `previews/` es la primera página de cada PDF convertida en imagen; las descripciones de cada ficha son textos originales con otro formato.
+- **Clases interactivas (`src/clases/`):** explicaciones, ejemplos y ejercicios propios de PrometheusIALab, sobre los temas del mapa correspondiente.
 - **Ilustraciones dentro de los PDF:** Twemoji, © Twitter, Inc. y colaboradores, CC BY 4.0.
 - **Tipografías:** SIL OFL 1.1 (avisos en `upstream/fonts/` y `src/assets/*-OFL.txt`).
 - **Validador en `upstream/tools/`:** licencia MIT del autor.
@@ -45,6 +46,8 @@ Cloudflare no usa el `build.command` de `wrangler.json`, por eso el comando est�
 | `content/`, `pdf/`, `upstream/`, `catalogo-procedencia.json`, `validacion.txt` | Originales. **No editar**: el build compara cada SHA. |
 | `previews/` | Vistas previas WebP. Se regeneran con `tools/render-previews.ps1` y `tools/make-previews.mjs`. |
 | `src/` | Plantillas, estilos, código del navegador, service worker y cabeceras. |
+| `src/clases/` | Una clase por archivo: ramas, ejemplos, ejercicios y pronunciación. El build la comprueba con `tools/clases.mjs`. |
+| `src/motor.js` | Reglas de corrección, repaso, progreso y respaldo, sin pantalla. |
 | `tools/` | Verificación de procedencia, auditoría de PDF y Chrome para pruebas. |
 | `test/` | Pruebas. |
 | `docs/` | [Encargo](docs/ENCARGO-FASE-1.md) y [bitácora](docs/BITACORA.md) para continuar. |

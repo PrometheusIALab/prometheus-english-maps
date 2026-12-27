@@ -1,5 +1,15 @@
 # Cambios
 
+## 0.2.0 · 27/12/2026 · primera clase interactiva
+
+- Clase de *to be* en `/practica/A1-02/`: seis ramas que se abren, con teoría en español, ejemplos bilingües, pronunciación escrita y una pregunta guiada que explica cada opción.
+- Práctica con 36 ejercicios (elegir, escribir y ordenar) sobre las ramas ya vistas. Acepta formas cortas y largas, cualquier apóstrofo y diferencias de mayúsculas o puntuación.
+- Repaso: lo que falla vuelve al día siguiente; lo que sale bien se aleja 1, 3, 7, 14 y 30 días.
+- Tres consignas de escritura propia con modelo y lista de revisión, sin corrección automática.
+- Progreso guardado en el navegador, con copia descargable y confirmación antes de reemplazar.
+- La clase entra en la caché inicial: funciona sin conexión aunque no se haya abierto antes.
+- Los archivos de código llevan su versión en el nombre, para no mezclar una página nueva con código viejo.
+
 ## 0.1.3 · 27/12/2026
 
 - Créditos reducidos a lo que exige CC BY 4.0: una línea al pie y una página breve. Sin bloque en las fichas ni enlaces a los libros del autor.

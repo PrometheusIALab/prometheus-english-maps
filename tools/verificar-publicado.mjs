@@ -44,13 +44,24 @@ try {
   await page.until(`/Guardada/.test(document.querySelector('#estado-guardado').textContent)`, 20000);
   assert.deepEqual(page.errors, []);
   ok('filtro, guardado y consola sin errores');
+  await page.goto(base + '/practica/A1-02/');
+  await page.until(`document.querySelector('[data-lista]')`);
+  assert.equal(await page.evaluate(`document.querySelectorAll('.rama').length`), 6);
+  const guiada = (v) => page.evaluate(`(() => { const f = document.querySelector('[data-guiada=formas]'); f.querySelector('input[value=${v}]').click(); f.querySelector('[type=submit]').click(); return f.textContent; })()`);
+  assert.match(await guiada('am'), /Todavía no/);
+  assert.match(await guiada('is'), /Bien/);
+  assert.match(await page.evaluate(`localStorage.getItem('pem:practica:v1')`), /"formas"/);
+  assert.deepEqual(page.errors, []);
+  ok('clase «to be»: corrige, explica y guarda');
   const off = { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 };
   await page.send('Network.emulateNetworkConditions', off);
   assert.ok(await chrome.workersOffline(), 'no hay service worker');
   await page.goto(base + '/fichas/A1-02/');
   await sleep(300);
   assert.equal(await page.evaluate(`fetch(document.querySelector('#descargar').href).then((r) => r.arrayBuffer()).then((b) => b.byteLength)`), assets.find((a) => a.id === 'A1-02').source_pdf.bytes);
+  await page.goto(base + '/practica/A1-02/');
+  await page.until(`document.querySelector('[data-lista]') && /1 de 6/.test(document.querySelector('#avance-texto').textContent)`);
   await page.goto(base + '/fichas/B1-01/');
   assert.match(await page.evaluate(`document.querySelector('h1').textContent`), /No hay conexión/);
-  ok('sin conexión: la guardada abre y la otra avisa');
+  ok('sin conexión: la guardada y la clase abren, y la otra avisa');
 } finally { await chrome.close(); }
