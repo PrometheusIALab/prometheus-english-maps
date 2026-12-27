@@ -16,7 +16,7 @@ const CLASES = await Promise.all((await readdir(new URL('../src/clases/', import
 let out, server, chrome, page;
 const shots = process.env.CAPTURAS, URL_CLASE = '/A1-02/';
 const J = JSON.stringify, guardado = () => page.evaluate(`JSON.parse(localStorage.getItem('pem:practica:v1'))`);
-const texto = (s) => page.evaluate(`document.querySelector(${J(s)})?.textContent ?? ''`);
+const texto = async (s) => (await page.evaluate(`document.querySelector(${J(s)})?.textContent ?? ''`)).replaceAll('\u2060', ''); // el que une «-s» en el build
 const tocar = (s, t) => page.evaluate(`(() => { const b = [...document.querySelectorAll(${J(s)})].find((x) => x.textContent.includes(${J(t || '')})); if (!b) throw new Error('falta ' + ${J(s + ' ' + (t || ''))}); b.click(); })()`);
 const abrir = async (datos, ruta = URL_CLASE) => {
   await page.goto(server.url + '/creditos/');

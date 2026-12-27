@@ -9,13 +9,16 @@ import * as P from './src/paginas.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const src = (root, f) => readFile(join(root, 'src', f), 'utf8');
 
+/** Une el guion a su terminación («-s», «-ies») con un carácter invisible, para que el renglón no se corte entre los dos. */
+export const unirGuion = (t) => t.replace(/(?<=[\s>«(])-(?=[a-z]{1,3}(?![\w-]))/g, '-\u2060');
+
 /** Escribe un sitio completo: código con versión en el nombre, páginas, recursos y service worker. */
 async function escribir({ root, out, codigo, paginas, cabeceras, manifiesto, inicial, copiar = [] }) {
   // El nombre de cada archivo lleva su versión: una página nueva nunca usa el código viejo que quedó en la caché.
   const nombres = new Map(), listos = [];
   const versionar = (texto) => texto.replace(/(["'])\.?(\/[\w-]+\.(?:js|css))\1/g, (todo, c, ruta) => (nombres.has(ruta) ? c + nombres.get(ruta) + c : todo));
   for (const [ruta, origen] of codigo) {
-    const texto = versionar(await src(root, origen));
+    const crudo = versionar(await src(root, origen)), texto = origen.startsWith('clases/') ? unirGuion(crudo) : crudo;
     const nombre = ruta.replace(/\.(\w+)$/, `.${createHash('sha256').update(texto).digest('hex').slice(0, 8)}.$1`);
     nombres.set(ruta, nombre); listos.push([nombre.slice(1), texto]);
   }
@@ -79,7 +82,7 @@ export async function buildPractica({ root = here, out = join(here, 'dist-practi
   const r = await escribir({
     root, out, cabeceras: '_headers-practica', manifiesto: 'practica.webmanifest', inicial: ['/', ...clases.map((c) => `/${c.id}/`)],
     codigo: [['/motor.js', 'motor.js'], ...clases.map((c) => [`/clase-${c.id}.js`, `clases/${c.id}.js`]), ['/clase.js', 'clase.js'], ['/temas.js', 'temas.js'], ['/mudanza.js', 'mudanza.js'], ...COMUN],
-    paginas: [['index.html', P.temasPage(clases)], ...clases.map((c, i) => [`${c.id}/index.html`, P.clasePage(c, clases[i + 1])]),
+    paginas: [['index.html', P.temasPage(clases)], ...clases.map((c, i) => [`${c.id}/index.html`, unirGuion(P.clasePage(c, clases[i + 1]))]),
       ['creditos/index.html', P.practicaCreditsPage()], ['sin-conexion/index.html', P.practicaOfflinePage()], ['404.html', P.practicaNotFoundPage()]],
   });
   return { clases, ...r };

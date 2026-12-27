@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.8.0 · 27/12/2026 · Clase de plurales
+
+- Clase de plurales en `/A1-07/`: seis ramas y 36 ejercicios.
+- Corregido en todas las clases: el renglón ya no se corta entre el guion y la terminación («-s», «-es»).
+
 ## 0.7.0 · 27/12/2026 · Clase de *always / never*
 
 - Clase de adverbios de frecuencia en `/A1-06/`: seis ramas y 36 ejercicios.

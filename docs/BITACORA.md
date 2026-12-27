@@ -1,5 +1,19 @@
 # Bitácora
 
+## 27/12/2026 · Clase de plurales (v0.8.0) · Claude Code
+
+**Clase:** `src/clases/A1-07.js`, sobre el mapa A1-07. Ramas: `ese`, `es`, `ies`, `ves`, `cambian`, `are`. No usa *there is / there are*, que es el mapa A1-11. *Persons* se marca «casi»: existe, pero no es la forma común.
+
+**Guion y terminación:** `unirGuion` (`build.mjs`) agrega un carácter invisible (U+2060) después del guion en las páginas y el código de las clases. En `src/clases/` se sigue escribiendo «-s» normal. Las pruebas que comparan textos de pantalla lo quitan antes de comparar.
+
+**Peso:** la caché inicial de la app es de 434 KB sin comprimir, unos 213 KB comprimidos (límite: 400 KB comprimidos).
+
+**Comprobado antes de publicar:** las tres suites completas; los 36 ejercicios respondidos bien y mal; pantallas a 390 px.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
+**Sigue:** A1-08, artículos (*a, an, the*).
+
 ## 27/12/2026 · Clase de *always / never* (v0.7.0) · Claude Code
 
 **Clase:** `src/clases/A1-06.js`, sobre el mapa A1-06. Ramas: `escala`, `antes`, `be`, `nunca`, `veces`, `cuanto`. En «A veces trabajo de noche» se aceptan las tres posiciones de *sometimes*.

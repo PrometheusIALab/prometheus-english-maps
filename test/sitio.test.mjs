@@ -108,3 +108,11 @@ test('las páginas llevan no-transform para que Cloudflare no inserte su script 
   assert.ok((await fetch(serverP.url + '/')).headers.get('content-security-policy'));
   assert.doesNotMatch((await fetch(server.url + site.maps[0].pdf)).headers.get('cache-control'), /no-transform/);
 });
+
+test('una terminación como «-s» no se separa de su guion al final del renglón', async () => {
+  for (const f of (await readdir(outP)).filter((n) => /^clase-A1|^A1-/.test(n))) {
+    const t = await readFile(join(outP, f.endsWith('.js') ? f : join(f, 'index.html')), 'utf8');
+    assert.doesNotMatch(t, /[\s>«(]-[a-z]{1,3}(?![\w-])/, f);
+  }
+  assert.match(await readFile(join(outP, 'A1-07/index.html'), 'utf8'), /-\u2060ies/);
+});
