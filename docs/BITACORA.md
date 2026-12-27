@@ -1,5 +1,24 @@
 # Bitácora
 
+## 27/12/2026 · Clase de posesivos (v0.11.0) · Claude Code
+
+**Clase:** `src/clases/A1-10.js`, sobre el mapa A1-10. Ramas: `mios`, `sus`, `ellos`, `nombre`, `varios`, `quien`.
+
+**Cambio en la corrección (`corregir`, `src/motor.js`):** el aviso general del apóstrofo se mira al final, después de `casi` y `errs` de cada ejercicio. Antes tapaba esas explicaciones, y acá *its / it's* y *brothers' / brother's* necesitan la suya. Prueba nueva en `test/motor.test.mjs`. Las otras clases no cambian: ninguna tenía un error previsto que difiriera solo en el apóstrofo.
+
+**Decisiones**
+- Cada consigna con «su» deja claro el dueño, porque en español no se distingue.
+- *Their* para un hotel se marca «casi»: se usa al pensar en su gente.
+- No se enseña *mine, yours*: es otro tema.
+
+**Peso:** la caché inicial de la app es de 557 KB sin comprimir, unos 247 KB comprimidos (límite: 400 KB comprimidos).
+
+**Comprobado antes de publicar:** las tres suites completas (40, 11 y 24); los 36 ejercicios respondidos bien y mal a 320 px; pantallas a 390 px.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
+**Sigue:** A1-11, *there is / there are*.
+
 ## 27/12/2026 · Clase de *this / that* (v0.10.0) · Claude Code
 
 **Clase:** `src/clases/A1-09.js`, sobre el mapa A1-09. Ramas: `this`, `that`, `these`, `those`, `pregunta`, `one`.

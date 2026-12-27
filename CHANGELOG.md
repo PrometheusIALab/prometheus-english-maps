@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.11.0 · 27/12/2026 · Clase de posesivos
+
+- Clase de *my, your, his, her* y *’s* en `/A1-10/`: seis ramas y 36 ejercicios.
+- La corrección muestra primero la explicación propia de cada ejercicio y después el aviso general del apóstrofo.
+
 ## 0.10.0 · 27/12/2026 · Clase de *this / that*
 
 - Clase de *this, that, these, those* en `/A1-09/`: seis ramas y 36 ejercicios.

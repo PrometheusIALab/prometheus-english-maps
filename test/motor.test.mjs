@@ -105,3 +105,13 @@ test('si la segunda escritura falla al restaurar, vuelve el progreso anterior', 
   assert.throws(() => M.restaurar(a, { practica: M.vacio(), estudiadas: {} }), /lleno/);
   assert.equal(a.datos[M.CLAVE], antes);
 });
+
+test('en los posesivos, el apóstrofo se explica según el caso y no con el aviso general', async () => {
+  const { default: C } = await import('../src/clases/A1-10.js');
+  const r = (id, t) => M.corregir(C.ejercicios.find((e) => e.id === id), t);
+  assert.equal(r('e5', 'its').r, 'bien');
+  assert.match(r('e5', "it's").texto, /it is/);
+  assert.equal(r('v2', "brother's").r, 'mal');
+  assert.match(r('v2', 'brothers').texto, /dueños/);
+  assert.equal(r('v2', "brothers'").r, 'bien');
+});
