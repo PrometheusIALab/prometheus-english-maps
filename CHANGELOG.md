@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.3.0 · 27/12/2026 · clase de *have got*
+
+- Clase de *have got* en `/practica/A1-03/`: seis ramas, 36 ejercicios, diálogo y escritura propia.
+- Enseña también «I have / Do you have», que es correcto, y cómo no mezclar las dos formas. Si alguien responde con esa forma, se le avisa y puede corregir sin que cuente como error.
+- Portada con una tarjeta por clase y botón «Siguiente clase» al final de cada una.
+- El build se detiene si una palabra tiene pronunciaciones distintas en dos clases.
+
 ## 0.2.0 · 27/12/2026 · primera clase interactiva
 
 - Clase de *to be* en `/practica/A1-02/`: seis ramas que se abren, con teoría en español, ejemplos bilingües, pronunciación escrita y una pregunta guiada que explica cada opción.

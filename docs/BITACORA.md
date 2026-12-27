@@ -1,5 +1,22 @@
 # Bitácora
 
+## 27/12/2026 · Fase 2: clase de *have got* (v0.3.0) · Claude Code
+
+**Pedido de Edu:** «Seguí con have got», después de recibir la clase de *to be*.
+
+**Archivos:** `src/clases/A1-03.js` (contenido propio), `src/motor.js` (campo `casi`), `tools/clases.mjs` (`comprobarPronunciacion`), `src/paginas.mjs` y `src/app.css` (tarjetas y siguiente clase), pruebas y `tools/verificar-publicado.mjs`.
+
+**Decisiones**
+- El mapa original marca «I have a dog» como error de examen. Es inglés correcto, así que la clase tiene una rama para esa forma. El mapa no se tocó.
+- `casi: { respuesta: explicación }` en un ejercicio de escribir: respuesta correcta en inglés con otra estructura. Avisa y deja reintentar.
+- Las palabras que ya están en la tabla de Technical English usan la misma pronunciación escrita.
+
+**Verificación:** `npm test` (34) y `npm run test:browser` (26). La prueba nueva recorre todas las opciones guiadas y una tanda completa, y comprueba que el avance de *to be* no cambia.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
+**Sigue:** *present simple* (A1-04), con el visto bueno de Edu. La tarjeta de Academy muestra una captura de la portada anterior a las clases: conviene renovarla cuando estén las tres.
+
 ## 27/12/2026 · Fase 2: clase de *to be* (v0.2.0) · Claude Code
 
 **Pedido de Edu:** «Arrancá con to be». Un solo tema completo; *have got* (A1-03) y *present simple* (A1-04) recién después de que Edu lo pruebe y lo apruebe.

@@ -82,7 +82,9 @@ export const homePage = (maps, clases = []) => layout({
 <h1>Mapas de inglés para estudiar e imprimir</h1>
 <p>${maps.length} láminas en PDF, del A1 al C2, con teoría en español e inglés, ejercicios y soluciones. Gratis y sin registro.</p>
 </div>
-${clases.map((c) => `<a class="entrada A1" href="/practica/${c.id}/" data-practica="${c.id}" data-ramas="${c.ramas.length}">${icon('practicar')}<span><strong>Practicar «${esc(c.corto)}»</strong><span class="detalle">Teoría en ramas, ejemplos y ejercicios con corrección</span></span>${icon('seguir')}</a>`).join('\n')}
+<div class="entradas">
+${clases.map((c) => `<a class="entrada A1" href="/practica/${c.id}/" data-practica="${c.id}" data-ramas="${c.ramas.length}">${icon('practicar')}<span><strong>Practicar «${esc(c.corto)}»</strong><span class="detalle">Teoría y ejercicios con corrección</span></span>${icon('seguir')}</a>`).join('\n')}
+</div>
 <form class="buscador" role="search" hidden>
 <label class="campo"><span class="oculto">Buscar un tema</span>${icon('buscar')}<input id="q" type="search" placeholder="Buscar un tema" autocomplete="off" enterkeyhint="search"></label>
 <label class="selector"><span class="oculto">Mostrar</span><select id="estado"><option value="">Todas las fichas</option><option value="guardada">Guardadas sin conexión</option><option value="hecha">Estudiadas</option><option value="pendiente">Sin estudiar</option></select>${icon('abajo')}</label>
@@ -141,7 +143,7 @@ ${r.error ? `<p class="trampa"><span>No se dice <s lang="en">${esc(r.error[0])}<
 </details>
 </li>`;
 
-export const clasePage = (c) => layout({
+export const clasePage = (c, sig) => layout({
   page: 'clase', level: c.id.slice(0, 2), title: `${c.titulo} · Práctica · English Maps`, script: '/clase.js',
   description: `Aprendé y practicá ${c.titulo.toLowerCase()} con teoría en español, ejemplos y ejercicios con corrección.`,
   body: `<a class="volver" href="/fichas/${c.id}/">${icon('volver')}Lámina ${c.id}</a>
@@ -163,6 +165,7 @@ ${c.ramas.map((r, i) => rama(c, r, i)).join('\n')}
 <section aria-labelledby="t-escribir"><h2 id="t-escribir">Escribí lo tuyo</h2><p class="guia">Acá no hay una única respuesta correcta, así que no la corregimos. Escribí, compará con el modelo y revisá la lista.</p>
 ${c.escribir.map((e) => `<div class="propio"><label for="${e.id}">${esc(e.es)}</label><textarea id="${e.id}" rows="3" maxlength="600" lang="en" autocapitalize="sentences" spellcheck="false"></textarea><p class="nota" data-guardado="${e.id}" role="status"></p>
 <details class="modelo"><summary>Ver un modelo y qué revisar${icon('abajo')}</summary><div>${ingles(c, e.modelo, e.trad)}<p class="nota">Es un ejemplo. El tuyo puede ser distinto y estar bien.</p><ul>${e.mirar.map((m) => `<li>${esc(m)}</li>`).join('')}</ul></div></details></div>`).join('\n')}</section>
+${sig ? `<a class="boton siguiente" href="/practica/${sig.id}/">Siguiente clase: «${esc(sig.corto)}»${icon('seguir')}</a>` : ''}
 </div>
 <aside class="avance" aria-labelledby="t-avance"><h2 id="t-avance">Tu avance</h2>
 <p id="avance-texto">Todavía no empezaste.</p>

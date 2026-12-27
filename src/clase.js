@@ -141,7 +141,7 @@ function preguntar() {
     ev.preventDefault();
     if (comprobar.hidden) return;
     const dada = leer(), r = M.corregir(e, dada);
-    if (r.r === 'vacio' || r.r === 'casi') { salida.replaceChildren(nodo('p', { className: 'nota' + (r.r === 'casi' ? ' casi' : '') }, e.tipo === 'ordenar' && r.r === 'vacio' ? 'Tocá las palabras para armar la frase.' : r.texto)); return; }
+    if (r.r === 'vacio' || r.r === 'casi') { salida.replaceChildren(nodo('p', { className: 'nota' + (r.r === 'casi' ? ' casi' : '') }, ...(e.tipo === 'ordenar' && r.r === 'vacio' ? ['Tocá las palabras para armar la frase.'] : conEnfasis(r.texto).childNodes))); return; }
     const bien = r.r === 'bien';
     cerrar(); comprobar.hidden = true;
     if (bien) tanda.bien++; else tanda.fallas.add(e.punto);

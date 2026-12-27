@@ -153,7 +153,9 @@ article { display: grid; gap: 1.5rem; margin-top: .5rem; }
 @media print { .top, .foot, .acciones, .volver, .pasos { display: none; } body { background: #fff; color: #000; } }
 
 /* Práctica: el mapa se vuelve un árbol; el tronco sale del centro y cada rama se abre. */
-.entrada { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.25rem; padding: .9rem 1rem; border: 1px solid var(--nivel); border-radius: 12px; background: var(--mesa); color: var(--texto); line-height: 1.4; text-decoration: none; }
+.entradas { display: grid; gap: .6rem; margin-bottom: 1.25rem; }
+.siguiente { justify-self: start; }
+.entrada { display: flex; align-items: center; gap: .9rem; padding: .8rem 1rem; border: 1px solid var(--nivel); border-radius: 12px; background: var(--mesa); color: var(--texto); line-height: 1.4; text-decoration: none; }
 .entrada > .ico:first-child { width: 2rem; height: 2rem; color: var(--nivel); }
 .entrada > span { flex: 1; min-width: 0; }
 .entrada strong, .entrada .detalle { display: block; }
@@ -195,6 +197,7 @@ th { padding: .3rem .5rem .3rem 0; color: var(--suave); font-size: .85rem; font-
 td { padding: .5rem .5rem .5rem 0; border-top: 1px solid var(--linea); vertical-align: top; font-weight: 600; }
 td small, .pron { display: block; color: var(--cian); font-size: .85rem; font-weight: 500; }
 td:last-child { color: var(--suave); font-weight: 400; }
+@media (min-width: 23.5rem) { td[lang] { white-space: nowrap; } }
 .frases { display: grid; gap: .9rem; }
 .frase { line-height: 1.4; }
 .frase .en { font-size: 1.08rem; font-weight: 700; }
@@ -266,7 +269,7 @@ input.oculto { min-height: 0; padding: 0; border: 0; }
 @media (min-width: 60rem) {
   .clase { grid-template-columns: minmax(0, 44rem) 20rem; justify-content: space-between; gap: 1.75rem 2.5rem; }
   .avance { position: sticky; top: 1.5rem; align-self: start; }
-  .entrada { max-width: 40rem; }
+  .entradas { grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); }
   .tanda { padding: 1.5rem; }
 }
 @media print { .avance, #practicar, .guiada { display: none; } }

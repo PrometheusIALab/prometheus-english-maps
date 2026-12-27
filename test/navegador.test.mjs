@@ -58,7 +58,7 @@ test('se recorre con teclado y el foco se ve', async () => {
   await page.goto(server.url + '/');
   await page.until(`!document.querySelector('.buscador').hidden`);
   const seen = [];
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 15; i++) {
     await page.key('Tab');
     seen.push(await page.evaluate(`(() => { const a = document.activeElement, s = getComputedStyle(a); return [a.className || a.id || a.pathname, s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2, a.getAttribute('href')]; })()`));
   }
@@ -73,7 +73,7 @@ test('se recorre con teclado y el foco se ve', async () => {
 test('sin desborde, con botones cómodos y texto legible en 320, 360, 390, 768 y 1280 px', async () => {
   for (const [w, h] of [[320, 640], [360, 780], [390, 844], [768, 1024], [1280, 900]]) {
     await page.size(w, h);
-    for (const [name, u] of [['inicio', '/'], ['ficha', '/fichas/B1-04/'], ['ficha-larga', '/fichas/C1-05/'], ['creditos', '/creditos/'], ['practica', '/practica/A1-02/']]) {
+    for (const [name, u] of [['inicio', '/'], ['ficha', '/fichas/B1-04/'], ['ficha-larga', '/fichas/C1-05/'], ['creditos', '/creditos/'], ['practica', '/practica/A1-02/'], ['practica-got', '/practica/A1-03/']]) {
       await page.goto(server.url + u);
       await page.until(`document.fonts.status === 'loaded'`);
       const r = await page.evaluate(`(() => {
@@ -91,7 +91,7 @@ test('sin desborde, con botones cómodos y texto legible en 320, 360, 390, 768 y
 
 test('contraste de texto WCAG AA en la biblioteca y la ficha', async () => {
   await page.size(390, 844);
-  for (const u of ['/', '/fichas/B2-04/', '/creditos/', '/practica/A1-02/']) {
+  for (const u of ['/', '/fichas/B2-04/', '/creditos/', '/practica/A1-02/', '/practica/A1-03/']) {
     await page.goto(server.url + u);
     const bad = await page.evaluate(`(() => {
       const rgb = (c) => (c.match(/[\\d.]+/g) || []).map(Number);

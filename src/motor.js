@@ -26,6 +26,7 @@ export function corregir(item, respuesta) {
   }
   if (item.tipo === 'escribir') {
     if (item.ok.some((o) => sinApostrofo(o) === sinApostrofo(respuesta))) return { r: 'casi', texto: 'Casi. Revisá el apóstrofo: marca dónde falta una letra.' };
+    for (const [otra, texto] of Object.entries(item.casi || {})) if (nucleo(otra) === n) return { r: 'casi', texto };
     for (const [mala, texto] of Object.entries(item.errs || {})) if (nucleo(mala) === n) return { r: 'mal', texto };
   }
   return { r: 'mal' };

@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadCatalog, MAX_ASSET } from './tools/catalogo.mjs';
-import { comprobarClase } from './tools/clases.mjs';
+import { comprobarClase, comprobarPronunciacion } from './tools/clases.mjs';
 import { homePage, mapPage, clasePage, creditsPage, offlinePage, notFoundPage } from './src/paginas.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -11,6 +11,7 @@ export async function build({ root = here, out = join(here, 'dist') } = {}) {
   const { maps } = await loadCatalog(root); // si algo no coincide, no se toca dist/
   const clases = [];
   for (const f of (await readdir(join(root, 'src/clases'))).sort()) clases.push(comprobarClase((await import(pathToFileURL(join(root, 'src/clases', f)).href)).default));
+  comprobarPronunciacion(clases);
 
   // El nombre de cada archivo lleva su versión: una página nueva nunca usa el código viejo que quedó en la caché.
   const nombres = new Map(), codigo = [];
@@ -29,7 +30,7 @@ export async function build({ root = here, out = join(here, 'dist') } = {}) {
   for (const [nombre, texto] of codigo) await put(nombre.slice(1), texto);
   await put('index.html', homePage(maps, clases));
   await Promise.all(maps.map((m, i) => put(`fichas/${m.id}/index.html`, mapPage(m, maps[i - 1], maps[i + 1], clases.some((c) => c.id === m.id)))));
-  for (const c of clases) await put(`practica/${c.id}/index.html`, clasePage(c));
+  for (const [i, c] of clases.entries()) await put(`practica/${c.id}/index.html`, clasePage(c, clases[i + 1]));
   await put('creditos/index.html', creditsPage());
   await put('sin-conexion/index.html', offlinePage());
   await put('404.html', notFoundPage());

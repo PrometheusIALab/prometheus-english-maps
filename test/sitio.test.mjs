@@ -84,6 +84,6 @@ test('una etiqueta no prevista en el contenido corta el build', () => {
 });
 
 test('las páginas llevan no-transform para que Cloudflare no inserte su script de estadísticas', async () => {
-  for (const u of ['/', '/fichas/A1-02/', '/practica/A1-02/', '/creditos/', '/sin-conexion/']) assert.match((await fetch(server.url + u)).headers.get('cache-control'), /no-transform/, u);
+  for (const u of ['/', '/fichas/A1-02/', '/practica/A1-02/', '/practica/A1-03/', '/creditos/', '/sin-conexion/']) assert.match((await fetch(server.url + u)).headers.get('cache-control'), /no-transform/, u);
   assert.doesNotMatch((await fetch(server.url + site.maps[0].pdf)).headers.get('cache-control'), /no-transform/);
 });

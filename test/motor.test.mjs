@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import C from '../src/clases/A1-02.js';
+import GOT from '../src/clases/A1-03.js';
 import * as M from '../src/motor.js';
 
 const item = (id) => C.ejercicios.find((e) => e.id === id);
@@ -20,6 +21,13 @@ test('un apóstrofo olvidado es «casi» y una respuesta vacía no cuenta', () =
   assert.equal(r('n2', '  '), 'vacio');
   assert.equal(r('n2', '?!'), 'vacio');
   assert.match(M.corregir(item('p4'), 'are they from chile').texto, /signo de pregunta/);
+});
+
+test('have got: variantes, mezclas y otra forma correcta', () => {
+  const g = (id, t) => M.corregir(GOT.ejercicios.find((e) => e.id === id), t);
+  for (const [id, t] of [['f2', 'has'], ['f2', "'s"], ['f6', "I've got"], ['n6', "she hasn't got a car"], ['n6', 'She has not got a car.'], ['p4', 'have they got a garden?'], ['t2', "'m"], ['t6', "I'm cold and hungry"], ['o6', "don't"]]) assert.equal(g(id, t).r, 'bien', `${id}: ${t}`);
+  for (const [id, t] of [['n6', "She doesn't have a car."], ['p4', 'Do they have a garden?'], ['f6', 'Ive got']]) assert.equal(g(id, t).r, 'casi', `${id}: ${t}`);
+  for (const [id, t] of [['p4', 'Do they have got a garden?'], ['r1', 'have got'], ['t2', 'have'], ['n2', "haven't"], ['o6', "haven't"]]) { assert.equal(g(id, t).r, 'mal', `${id}: ${t}`); assert.ok(g(id, t).texto, id); }
 });
 
 test('repaso: el error vuelve mañana y el acierto se aleja una sola vez por día', () => {
