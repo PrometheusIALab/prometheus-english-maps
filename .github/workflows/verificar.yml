@@ -12,4 +12,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm run build
-      - run: npm run test:browser
+      - run: npm run test:browser 2>&1 | tee navegador.log
+        shell: bash
+      # Deja el motivo de la falla a la vista, sin tener que abrir el registro.
+      - if: failure()
+        run: node -e "const t=require('fs').readFileSync('navegador.log','utf8');const i=t.indexOf('failing tests:');console.log('::error::'+t.slice(i<0?-3000:i,i<0?undefined:i+3000).replace(/%/g,'%25').replace(/\r?\n/g,'%0A'))"
