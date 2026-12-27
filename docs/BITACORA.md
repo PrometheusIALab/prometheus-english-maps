@@ -1,5 +1,22 @@
 # Bitácora
 
+## 27/12/2026 · Clase de *can* (v0.13.0) · Claude Code
+
+**Clase:** `src/clases/A1-12.js`, sobre el mapa A1-12. Ramas: `si`, `no`, `pregunta`, `respuesta`, `permiso`, `favor`.
+
+**Decisiones**
+- *Can not*, separado, se acepta al escribir; la clase enseña *cannot* y *can't*.
+- *Could I / may I / could you* se marcan «casi»: son correctos y más formales, pero la clase practica *can*.
+- `permiso` y `favor` van separadas para practicar quién hace la acción: *can I* o *can you*.
+
+**Peso:** la caché inicial de la app es de 637 KB sin comprimir, unos 268 KB comprimidos (límite: 400 KB comprimidos).
+
+**Comprobado antes de publicar:** las tres suites completas (40, 11 y 26); los 36 ejercicios respondidos bien y mal a 320 px; pantallas a 390 px.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
+**Sigue:** A1-13, preposiciones de lugar.
+
 ## 27/12/2026 · Clase de *there is / there are* (v0.12.0) · Claude Code
 
 **Clase:** `src/clases/A1-11.js`, sobre el mapa A1-11. Ramas: `uno`, `varios`, `no`, `pregunta`, `cuantos`, `despues`.

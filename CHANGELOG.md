@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.13.0 · 27/12/2026 · Clase de *can*
+
+- Clase de *can* en `/A1-12/`: seis ramas y 36 ejercicios, con pedir permiso y pedir un favor.
+
 ## 0.12.0 · 27/12/2026 · Clase de *there is / there are*
 
 - Clase de *there is, there are* en `/A1-11/`: seis ramas y 36 ejercicios, con *some*, *any* y *how many*.
