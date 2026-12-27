@@ -20,10 +20,13 @@ Hace falta Node 22 o más nuevo. No hay dependencias para instalar.
 ```
 node build.mjs         # arma dist/ (se detiene si un original no coincide)
 npm start              # abre el servidor en http://localhost:4173
+npm run celular        # lo mismo, visible desde el celular en la misma red wifi
 npm test               # catálogo, sitio y ensayo negativo
 npm run test:browser   # pruebas en Chrome o Edge
 npm run build          # npm test + build: es lo que debe usar la publicación
 ```
+
+En el modo `celular` no aparece «Guardar sin conexión»: el navegador solo lo permite en sitios con HTTPS. Esa función se prueba en la computadora o cuando el sitio esté publicado.
 
 ## Estructura
 

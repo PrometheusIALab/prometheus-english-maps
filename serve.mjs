@@ -1,6 +1,7 @@
 // Servidor local que respeta _headers y 404.html, como Cloudflare. Uso: node serve.mjs [puerto]
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { networkInterfaces } from 'node:os';
 import { dirname, extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -35,6 +36,8 @@ export async function serve({ dir = join(dirname(fileURLToPath(import.meta.url))
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const s = await serve({ port: Number(process.argv[2]) || Number(process.env.PORT) || 4173 });
+  const red = process.argv.includes('--red'); // visible para otros equipos de la misma red wifi
+  const s = await serve({ port: Number(process.argv.find((x) => /^\d+$/.test(x))) || Number(process.env.PORT) || 4173, host: red ? '0.0.0.0' : '127.0.0.1' });
   console.log(`English Maps en ${s.url}`);
+  if (red) for (const i of Object.values(networkInterfaces()).flat()) if (i.family === 'IPv4' && !i.internal) console.log(`Desde el celular, en la misma red wifi: http://${i.address}:${new URL(s.url).port}`);
 }

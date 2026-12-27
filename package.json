@@ -8,6 +8,7 @@
     "test:browser": "node --test test/navegador.test.mjs",
     "build": "npm test && node build.mjs",
     "start": "node serve.mjs",
+    "celular": "node build.mjs && node serve.mjs --red",
     "pdfs": "node tools/fetch-pdfs.mjs"
   },
   "engines": { "node": ">=22" }

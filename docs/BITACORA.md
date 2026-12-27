@@ -26,7 +26,7 @@
 **No se probó:** un celular físico (los anchos son emulación), Safari ni Firefox, impresión en papel, ni el sitio en Cloudflare.
 
 **Pendientes, en orden**
-1. Edu prueba el prototipo y aprueba o pide cambios.
+1. Edu prueba el prototipo (`npm run celular` lo muestra en el teléfono por wifi, sin guardado porque falta HTTPS) y aprueba o pide cambios.
 2. Con su aprobación, publicar: en Cloudflare, Workers, conectar este repositorio, rama `main`, comando de despliegue `npx wrangler deploy`. `wrangler.json` ya corre `npm run build` y define `english-maps.prometheusialab.com`.
 3. Verificar en el dominio las descargas, las cabeceras y el uso sin conexión en un celular real.
 4. Recién entonces, agregar la tarjeta en el portal Academy y el enlace desde Technical English. Esos repositorios no se tocaron.
