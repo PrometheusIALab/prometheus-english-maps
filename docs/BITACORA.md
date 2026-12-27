@@ -13,6 +13,10 @@
 
 **Verificación:** `npm test` (34) y `npm run test:browser` (26). La prueba nueva recorre todas las opciones guiadas y una tanda completa, y comprueba que el avance de *to be* no cambia.
 
+**En el sitio publicado:** archivos idénticos a los compilados y `npm run verificar` completo, con las dos clases.
+
+**Falla intermitente en GitHub:** la primera corrida de la v0.3.0 falló en `test:browser` y la siguiente, con la misma aplicación, pasó. No se pudo leer cuál prueba fue. La causa más probable es la de dos pestañas: se midió que 1 de cada 300 lecturas llega unos 2 ms atrasada, y ahora la prueba espera. Si vuelve a fallar, el motivo queda anotado en la corrida (paso nuevo en `verificar.yml`).
+
 **No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
 
 **Sigue:** *present simple* (A1-04), con el visto bueno de Edu. La tarjeta de Academy muestra una captura de la portada anterior a las clases: conviene renovarla cuando estén las tres.

@@ -172,6 +172,8 @@ test('dos pestañas: lo que guarda una no borra lo de la otra', async () => {
   await otra.goto(server.url + URL_CLASE);
   await otra.until(`document.querySelector('[data-lista]')`);
   await otra.evaluate(`(() => { const a = document.querySelector('#w1'); a.value = "I'm Laura."; a.dispatchEvent(new Event('input')); a.dispatchEvent(new Event('blur')); })()`);
+  // Chrome tarda unos milisegundos en pasar lo guardado de una pestaña a otra.
+  await page.until(`(localStorage.getItem('pem:practica:v1') || '').includes("I'm Laura.")`);
   await page.evaluate(`document.querySelector('[data-guiada=sujeto] input[value^="It"]').click()`);
   await tocar('[data-guiada=sujeto] [type=submit]');
   const c = (await guardado()).clases['A1-02'];
