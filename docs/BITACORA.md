@@ -1,5 +1,22 @@
 # Bitácora
 
+## 27/12/2026 · Clase de *this / that* (v0.10.0) · Claude Code
+
+**Clase:** `src/clases/A1-09.js`, sobre el mapa A1-09. Ramas: `this`, `that`, `these`, `those`, `pregunta`, `one`.
+
+**Decisiones**
+- «Ese» y «aquel» van los dos con *that*; «este» marca cerca. Así cada consigna tiene una sola respuesta.
+- *These ones* se acepta, pero se enseña *these* solo.
+- En «Me gusta ese» (*I like that ___*), repetir la palabra se marca «casi»: está bien dicho, pero la rama practica *one*.
+
+**Peso:** la caché inicial de la app es de 514 KB sin comprimir, unos 235 KB comprimidos (límite: 400 KB comprimidos).
+
+**Comprobado antes de publicar:** las tres suites completas (39, 11 y 23); los 36 ejercicios respondidos bien y mal a 320 px; pantallas a 390 px.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
+**Sigue:** A1-10, posesivos (*my, your, his, her*).
+
 ## 27/12/2026 · Clase de artículos (v0.9.0) · Claude Code
 
 **Clase:** `src/clases/A1-08.js`, sobre el mapa A1-08. Ramas: `uno`, `sonido`, `trabajo`, `the`, `general`, `fijas`.

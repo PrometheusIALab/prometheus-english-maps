@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.10.0 · 27/12/2026 · Clase de *this / that*
+
+- Clase de *this, that, these, those* en `/A1-09/`: seis ramas y 36 ejercicios.
+
 ## 0.9.0 · 27/12/2026 · Clase de artículos
 
 - Clase de *a, an, the* en `/A1-08/`: seis ramas y 36 ejercicios, incluido cuándo no va ningún artículo.
