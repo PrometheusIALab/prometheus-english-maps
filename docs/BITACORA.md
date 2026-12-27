@@ -1,5 +1,24 @@
 # Bitácora
 
+## 27/12/2026 · Clase de *present continuous* (v0.15.0) · Claude Code
+
+**Clase:** `src/clases/A1-14.js`, sobre el mapa A1-14. Ramas: `forma`, `ing`, `no`, `pregunta`, `que`, `ahora`.
+
+**Decisiones**
+- La rama `ahora` compara *I work* con *I’m working*. El mapa no la trae como tema propio, pero «¿qué hacés?» en español sirve para las dos cosas.
+- *Want, need, like* y *have* (tener) se enseñan sin *-ing*.
+- Las opciones que empiezan con contracción van con la persona (*I’m working*), para no separar *I* de *’m*.
+
+**Error encontrado y corregido antes de publicar:** la tabla de la primera rama desbordaba 48 px a 390 px; lo detectó `test/navegador.test.mjs`. Con filas más cortas la prueba pasó, pero la tarjeta seguía 13 px más ancha que las demás, dentro del margen, algo que la prueba no detecta. Se acortó también el ejemplo (*they’re eating*). En una tabla de tres columnas, conviene que las dos primeras sean cortas y mirar la captura.
+
+**Peso:** la caché inicial de la app es de 721 KB sin comprimir, unos 291 KB comprimidos (límite: 400 KB comprimidos). Cada clase suma unos 11 KB: antes de llegar a unas 9 clases más hay que decidir si se bajan a medida que se usan.
+
+**Comprobado antes de publicar:** las tres suites completas (40, 11 y 28); los 36 ejercicios respondidos bien y mal a 320 px; pantallas a 390 px.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
+**Sigue:** A1-15, palabras para preguntar.
+
 ## 27/12/2026 · Clase de preposiciones de lugar (v0.14.0) · Claude Code
 
 **Clase:** `src/clases/A1-13.js`, sobre el mapa A1-13. Ramas: `caja`, `lado`, `frente`, `altura`, `donde`, `en`.

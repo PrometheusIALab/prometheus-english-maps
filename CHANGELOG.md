@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.15.0 · 27/12/2026 · Clase de *present continuous*
+
+- Clase de *present continuous* en `/A1-14/`: seis ramas y 36 ejercicios, con la diferencia entre *I work* e *I’m working*.
+
 ## 0.14.0 · 27/12/2026 · Clase de preposiciones de lugar
 
 - Clase de *in, on, under, next to* y las demás en `/A1-13/`: seis ramas y 36 ejercicios, con las tres formas de decir «en».
