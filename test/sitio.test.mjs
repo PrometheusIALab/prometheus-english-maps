@@ -60,7 +60,7 @@ test('la caché inicial no incluye PDF ni vistas previas y pesa menos de 400 KB'
 test('sin scripts en línea, estilos en línea ni recursos de terceros', async () => {
   for (const p of await pages()) {
     const html = await readFile(join(out, p), 'utf8');
-    assert.doesNotMatch(html, /<script(?![^>]*src="\/(?:app|clase)\.[0-9a-f]{8}\.js")|style="|\son\w+="|<iframe/, p);
+    assert.doesNotMatch(html, /<script(?![^>]*src="\/(?:app|clase|temas)\.[0-9a-f]{8}\.js")|style="|\son\w+="|<iframe/, p);
     assert.doesNotMatch(html, /<(?:script|img|link)[^>]*(?:src|href)="(?:https?:)?\/\//, p);
   }
   const code = (await Promise.all([...site.nombres.values(), '/sw.js'].map((f) => readFile(join(out, f), 'utf8')))).join('\n').replaceAll('http://www.w3.org/2000/svg', '');
@@ -69,8 +69,18 @@ test('sin scripts en línea, estilos en línea ni recursos de terceros', async (
 
 test('cada archivo de código lleva su versión en el nombre y la práctica entra completa en la caché inicial', async () => {
   for (const [, n] of site.nombres) { assert.match(n, /\.[0-9a-f]{8}\.(js|css)$/); assert.ok(site.shell.includes(n), n); }
-  for (const p of await pages()) assert.doesNotMatch(await readFile(join(out, p), 'utf8'), /"\/(?:app|clase|motor|clase-[\w-]+)\.(?:js|css)"/, p);
+  for (const p of await pages()) assert.doesNotMatch(await readFile(join(out, p), 'utf8'), /"\/(?:app|clase|temas|motor|clase-[\w-]+)\.(?:js|css)"/, p);
   for (const c of site.clases) assert.ok(site.shell.includes(`/practica/${c.id}/`));
+});
+
+test('los mapas y la app de práctica van separados: ninguno enlaza al otro', async () => {
+  for (const p of await pages()) {
+    const html = await readFile(join(out, p), 'utf8'), practica = p.replace(/\\/g, '/').startsWith('practica/');
+    if (practica) assert.doesNotMatch(html, /href="\/(?:"|#|\?|fichas|pdf|manifest)/, p);
+    else assert.doesNotMatch(html, /\/practica|\/(?:clase|temas)\./, p);
+  }
+  const m = JSON.parse(await readFile(join(out, 'practica.webmanifest'), 'utf8'));
+  assert.deepEqual([m.start_url, m.scope], ['/practica/', '/practica/']);
 });
 
 test('una dirección inexistente responde 404 y no se sale de dist', async () => {
@@ -84,6 +94,6 @@ test('una etiqueta no prevista en el contenido corta el build', () => {
 });
 
 test('las páginas llevan no-transform para que Cloudflare no inserte su script de estadísticas', async () => {
-  for (const u of ['/', '/fichas/A1-02/', '/practica/A1-02/', '/practica/A1-03/', '/creditos/', '/sin-conexion/']) assert.match((await fetch(server.url + u)).headers.get('cache-control'), /no-transform/, u);
+  for (const u of ['/', '/fichas/A1-02/', '/practica/', '/practica/A1-02/', '/practica/A1-03/', '/practica/A1-04/', '/creditos/', '/sin-conexion/']) assert.match((await fetch(server.url + u)).headers.get('cache-control'), /no-transform/, u);
   assert.doesNotMatch((await fetch(server.url + site.maps[0].pdf)).headers.get('cache-control'), /no-transform/);
 });

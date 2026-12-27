@@ -1,5 +1,24 @@
 # Bitácora
 
+## 27/12/2026 · App separada de los mapas y *present simple* (v0.4.0) · Claude Code
+
+**Pedido de Edu:** la app dinámica va por fuera de los mapas, con su ingreso al lado en la ficha de Academy, para manejar aparte cosas como la publicidad. Y seguir con *present simple*. Reemplaza la decisión anterior de poner entradas en la portada y en las fichas.
+
+**Cómo queda**
+- Mismo repositorio, Worker y dominio. La app vive entera bajo `/practica/`: portada (`temasPage`, `src/temas.js`), cabecera, `practica.webmanifest` y código propios. Comparten estilos, service worker y créditos.
+- `test/sitio.test.mjs` falla si una página de mapas enlaza a la app o al revés.
+- Academy: segundo botón y acceso `/apps/practica-ingles/` (repositorio `prometheusialab-web`).
+
+**Publicidad (no activada):** sigue apagada. `src/_headers` admite reglas propias para `/practica/*`, así que se podría habilitar solo en la app. La CSP actual bloquea cualquier anuncio en todo el sitio.
+
+**Dirección propia (decisión de Edu, pendiente):** si la app va a tener su propio subdominio, conviene hacerlo antes de difundirla. El progreso se guarda por dominio y no se muda solo: cada persona tendría que descargar su copia y cargarla.
+
+**Clase:** `src/clases/A1-04.js`. Como el mapa, solo afirmaciones. Las preguntas y negaciones con do/does son la ficha A1-05. Campos nuevos y opcionales: `cabezas` (títulos de la tabla de una rama) y `guiada.trad` (traducción cuando la consigna no es una traducción).
+
+**Verificación:** `npm test` (36) y `npm run test:browser` (27). Ficha de Academy a 320, 412, 768 y 1366 px.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
 ## 27/12/2026 · Fase 2: clase de *have got* (v0.3.0) · Claude Code
 
 **Pedido de Edu:** «Seguí con have got», después de recibir la clase de *to be*.

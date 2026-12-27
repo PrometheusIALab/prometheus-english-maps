@@ -31,12 +31,11 @@ const PATHS = {
   hecho: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   abajo: '<path d="m6 9.5 6 6 6-6"/>',
   volver: '<path d="M19 12H5m6-6-6 6 6 6"/>',
-  practicar: '<path d="M12 20V9M12 9 6 5M12 9l6-4M12 14l-5 2M12 14l5 2"/><circle cx="12" cy="20" r="1.5"/>',
   seguir: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
 };
 const icon = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${PATHS[n]}</svg>`;
 
-const layout = ({ title, description, body, page, level = '', script = '' }) => `<!doctype html>
+const layout = ({ title, description, body, page, level = '', script = '', practica = false }) => `<!doctype html>
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
@@ -47,7 +46,7 @@ const layout = ({ title, description, body, page, level = '', script = '' }) => 
 <meta name="author" content="PrometheusIALab">
 <meta property="og:site_name" content="PrometheusIALab">
 <meta property="og:title" content="${esc(title)}">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="/${practica ? 'practica' : 'manifest'}.webmanifest">
 <link rel="icon" href="/assets/prometheus-isotipo-128.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="stylesheet" href="/app.css">
@@ -56,7 +55,7 @@ const layout = ({ title, description, body, page, level = '', script = '' }) => 
 <body data-page="${page}"${level ? ` class="${level}"` : ''}>
 <a class="skip" href="#contenido">Ir al contenido</a>
 <header class="top">
-<a class="logo" href="/" aria-label="English Maps, inicio"><img src="/assets/logo-prometheus-560.png" width="280" height="40" alt="PrometheusIALab"></a>
+<a class="logo" href="${practica ? '/practica/' : '/'}" aria-label="${practica ? 'Práctica de inglés' : 'English Maps'}, inicio"><img src="/assets/logo-prometheus-560.png" width="280" height="40" alt="PrometheusIALab"></a>
 <nav aria-label="Principal"><a href="https://prometheusialab.com/academy/">Academy</a><a href="https://technical-english.prometheusialab.com/">Technical English</a></nav>
 </header>
 <main id="contenido" tabindex="-1">
@@ -75,15 +74,12 @@ const sheet = (m) => `<li class="lamina" data-id="${m.id}" data-q="${esc(plain([
 <a href="/fichas/${m.id}/"><img src="/previews/${m.id}-s.webp" width="480" height="339" loading="lazy" decoding="async" alt=""><span class="datos"><span class="id">${m.id}</span><strong>${esc(m.title)}</strong><span class="sub">${esc(m.subtitle)}</span><span class="marcas"><span class="m-hecha" hidden>${icon('hecho')}Estudiada</span><span class="m-guardada" hidden>${icon('guardar')}Guardada</span></span></span></a></li>`;
 
 
-export const homePage = (maps, clases = []) => layout({
+export const homePage = (maps) => layout({
   page: 'inicio', title: 'English Maps: 66 mapas de inglés gratis, del A1 al C2',
   description: 'Biblioteca gratuita de 66 mapas de gramática inglesa en PDF, con teoría en español e inglés, ejercicios y soluciones.',
   body: `<div class="intro">
 <h1>Mapas de inglés para estudiar e imprimir</h1>
 <p>${maps.length} láminas en PDF, del A1 al C2, con teoría en español e inglés, ejercicios y soluciones. Gratis y sin registro.</p>
-</div>
-<div class="entradas">
-${clases.map((c) => `<a class="entrada A1" href="/practica/${c.id}/" data-practica="${c.id}" data-ramas="${c.ramas.length}">${icon('practicar')}<span><strong>Practicar «${esc(c.corto)}»</strong><span class="detalle">Teoría y ejercicios con corrección</span></span>${icon('seguir')}</a>`).join('\n')}
 </div>
 <form class="buscador" role="search" hidden>
 <label class="campo"><span class="oculto">Buscar un tema</span>${icon('buscar')}<input id="q" type="search" placeholder="Buscar un tema" autocomplete="off" enterkeyhint="search"></label>
@@ -104,7 +100,7 @@ ${list.map(sheet).join('\n')}
   }).join('\n')}`,
 });
 
-export const mapPage = (m, prev, next, clase) => layout({
+export const mapPage = (m, prev, next) => layout({
   page: 'ficha', level: m.level, title: `${m.title} · ${m.id} · English Maps`, description: m.en.replace(/<[^>]+>/g, ''),
   body: `<a class="volver" href="/#${m.level}">${icon('volver')}Nivel ${m.level}</a>
 <article data-ficha="${m.id}" data-pdf="${m.pdf}" data-sha="${m.sha}" data-bytes="${m.bytes}">
@@ -112,7 +108,7 @@ export const mapPage = (m, prev, next, clase) => layout({
 <a class="vista" href="${m.pdf}" target="_blank" rel="noopener"><img src="/previews/${m.id}.webp" width="1120" height="791" alt="Primera página de la lámina ${m.id}, ${esc(m.title)}. Se abre el PDF completo."></a>
 <div class="acciones">
 <p class="ficha-datos"><b class="codigo">${m.id}</b> ${m.pages}\u00a0páginas · ${m.exercises}\u00a0ejercicios · ${mb(m.bytes)}</p>
-${clase ? `<a class="boton practicar" href="/practica/${m.id}/">${icon('practicar')}Practicar este tema</a>\n` : ''}<a class="boton principal" id="descargar" href="${m.pdf}" download>${icon('bajar')}Descargar PDF</a>
+<a class="boton principal" id="descargar" href="${m.pdf}" download>${icon('bajar')}Descargar PDF</a>
 <a class="boton" href="${m.pdf}" target="_blank" rel="noopener">${icon('abrir')}Abrir para ver o imprimir</a>
 <button class="boton" id="guardar" type="button" hidden>${icon('guardar')}<span>Guardar sin conexión</span></button>
 <button class="boton" id="hecha" type="button" aria-pressed="false" hidden>${icon('hecho')}<span>Marcar como estudiada</span></button>
@@ -127,7 +123,21 @@ ${clase ? `<a class="boton practicar" href="/practica/${m.id}/">${icon('practica
 <nav class="pasos" aria-label="Otras fichas">${prev ? `<a rel="prev" href="/fichas/${prev.id}/">${icon('volver')}<span><small>${prev.id}</small>${esc(prev.title)}</span></a>` : '<span></span>'}${next ? `<a rel="next" href="/fichas/${next.id}/"><span><small>${next.id}</small>${esc(next.title)}</span>${icon('seguir')}</a>` : ''}</nav>`,
 });
 
-/* ---------- Clase interactiva ---------- */
+/* ---------- App de práctica ----------
+   Va separada de los mapas: portada, cabecera, instalación y código propios. Ninguna de las dos enlaza a la otra. */
+export const temasPage = (clases) => layout({
+  page: 'temas', practica: true, script: '/temas.js', title: 'Práctica de inglés · PrometheusIALab',
+  description: 'Clases de gramática inglesa con teoría en español, ejemplos con pronunciación y ejercicios con corrección.',
+  body: `<div class="intro">
+<h1>Practicá inglés, tema por tema</h1>
+<p>Teoría en español, ejemplos con pronunciación y ejercicios que te explican cada error. Gratis y sin registro.</p>
+</div>
+<h2 class="temas-nivel"><b class="codigo A1">A1</b> Para empezar</h2>
+<ol class="temas">
+${clases.map((c) => `<li><a class="tema A1" href="/practica/${c.id}/" data-practica="${c.id}" data-ramas="${c.ramas.length}"><strong>${esc(c.titulo)}</strong><span class="detalle">${esc(c.bajada)}</span><span class="estado">Sin empezar</span>${icon('seguir')}</a></li>`).join('\n')}
+</ol>`,
+});
+
 const ingles = (c, en, es) => `<div class="frase"><p class="en" lang="en">${esc(en)}</p><p class="pron"><span class="oculto">Se pronuncia: </span>${esc(pronunciar(c, en).texto)}</p><p class="es">${esc(es)}</p></div>`;
 
 const rama = (c, r, i) => `<li class="rama" data-punto="${r.punto}">
@@ -135,7 +145,7 @@ const rama = (c, r, i) => `<li class="rama" data-punto="${r.punto}">
 <summary><span class="rama-titulo"><b>${esc(r.titulo)}</b><small>${esc(r.resumen)}</small></span><span class="rama-vista" hidden>${icon('hecho')}<span>Vista</span></span>${icon('abajo')}</summary>
 <div class="rama-cuerpo">
 ${r.texto.map((t) => `<p>${rich(t)}</p>`).join('\n')}
-${r.tabla ? `<table><thead><tr><th scope="col">Completa</th><th scope="col">Corta</th><th scope="col">Quién</th></tr></thead><tbody>${r.tabla.map(([a, b, q]) => `<tr><td lang="en">${esc(a)}<small lang="es">${esc(pronunciar(c, a).texto)}</small></td><td lang="en">${esc(b)}<small lang="es">${esc(pronunciar(c, b).texto)}</small></td><td>${esc(q)}</td></tr>`).join('')}</tbody></table>` : ''}
+${r.tabla ? `<table><thead><tr>${(r.cabezas || ['Completa', 'Corta', 'Quién']).map((t) => `<th scope="col">${esc(t)}</th>`).join('')}</tr></thead><tbody>${r.tabla.map(([a, b, q]) => `<tr><td lang="en">${esc(a)}<small lang="es">${esc(pronunciar(c, a).texto)}</small></td><td lang="en">${esc(b)}<small lang="es">${esc(pronunciar(c, b).texto)}</small></td><td>${esc(q)}</td></tr>`).join('')}</tbody></table>` : ''}
 <div class="frases">${r.frases.map(([en, es]) => ingles(c, en, es)).join('')}</div>
 ${r.error ? `<p class="trampa"><span>No se dice <s lang="en">${esc(r.error[0])}</s></span><span>Se dice <b lang="en">${esc(r.error[1])}</b></span></p>` : ''}
 <div class="guiada" data-guiada="${r.punto}"></div>
@@ -144,9 +154,9 @@ ${r.error ? `<p class="trampa"><span>No se dice <s lang="en">${esc(r.error[0])}<
 </li>`;
 
 export const clasePage = (c, sig) => layout({
-  page: 'clase', level: c.id.slice(0, 2), title: `${c.titulo} · Práctica · English Maps`, script: '/clase.js',
+  page: 'clase', practica: true, level: c.id.slice(0, 2), title: `${c.titulo} · Práctica de inglés`, script: '/clase.js',
   description: `Aprendé y practicá ${c.titulo.toLowerCase()} con teoría en español, ejemplos y ejercicios con corrección.`,
-  body: `<a class="volver" href="/fichas/${c.id}/">${icon('volver')}Lámina ${c.id}</a>
+  body: `<a class="volver" href="/practica/">${icon('volver')}Todos los temas</a>
 <div class="clase" data-clase="${c.id}" data-datos="/clase-${c.id}.js">
 <div class="titulo"><h1>${esc(c.titulo)}</h1><p>${esc(c.bajada)}</p></div>
 <div class="clase-cuerpo">

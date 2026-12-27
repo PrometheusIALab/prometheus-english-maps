@@ -117,6 +117,6 @@ daughter:dóter desk:desk do:du dog:dog doesn't:dásnt don't:dóunt forty:fórti
 has:jas hasn't:jásnt have:jav haven't:jávnt he:ji he's:jis headache:jédeik hello:jelóu here:jíer hi:jái hotel:joutél house:jáus how:jáu hungry:jángri
 i:ái i'm:áim i've:áiv in:in is:is it:it it's:its job:dyab key:kíi kitchen:kíchen leo:líou lunch:lanch many:méni marta:márta meeting:míiting minute:mínit my:mái
 neighbour:néiber new:niu no:nóu office:ófis offices:ófises old:óuld one:uán open:óupen parents:pérents passport:pásport password:pásuerd pen:pen pets:pets phone:fóun pool:pul printer:prínter problem:práblem
-question:kuéschon reservation:reservéishon restaurant:réstorant room:rum she:shi she's:shis sister:síster son:san ten:ten thank:zank the:de they:déi they've:déiv thirsty:zérsti three:zrii time:táim today:tudéi two:tu
+question:kuéschon reservation:reservéishon restaurant:réstorant room:rum she:shi she's:shis sister:síster son:san ten:ten thank:zank the:de they:déi they've:déiv thirsty:zérsti three:zri time:táim today:tudéi two:tu
 umbrella:ambréla we:ui we've:uív what:uát wifi:uáifai window:uíndou with:uid years:íirs yes:ies you:iu you've:iúv your:ior`,
 };

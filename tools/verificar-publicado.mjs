@@ -44,24 +44,26 @@ try {
   await page.until(`/Guardada/.test(document.querySelector('#estado-guardado').textContent)`, 20000);
   assert.deepEqual(page.errors, []);
   ok('filtro, guardado y consola sin errores');
-  for (const [id, mal, bien] of [['A1-02', 'am', 'is'], ['A1-03', 'have got', 'has got']]) {
+  for (const [id, mal, bien, rama = 'formas'] of [['A1-02', 'am', 'is'], ['A1-03', 'have got', 'has got'], ['A1-04', 'am need', 'need', 'uso']]) {
   await page.goto(`${base}/practica/${id}/`);
   await page.until(`document.querySelector('[data-lista]')`);
   assert.equal(await page.evaluate(`document.querySelectorAll('.rama').length`), 6);
-  const guiada = (v) => page.evaluate(`(() => { const f = document.querySelector('[data-guiada=formas]'); f.querySelector('input[value="${v}"]').click(); f.querySelector('[type=submit]').click(); return f.textContent; })()`);
+  const guiada = (v) => page.evaluate(`(() => { const f = document.querySelector('[data-guiada=${rama}]'); f.querySelector('input[value="${v}"]').click(); f.querySelector('[type=submit]').click(); return f.textContent; })()`);
   assert.match(await guiada(mal), /Todavía no/);
   assert.match(await guiada(bien), /Bien/);
-  assert.ok(JSON.parse(await page.evaluate(`localStorage.getItem('pem:practica:v1')`)).clases[id].ramas.formas);
+  assert.ok(JSON.parse(await page.evaluate(`localStorage.getItem('pem:practica:v1')`)).clases[id].ramas[rama]);
   }
   assert.deepEqual(page.errors, []);
-  ok('clases «to be» y «have got»: corrigen, explican y guardan');
+  ok('app de práctica: las tres clases corrigen, explican y guardan');
   const off = { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 };
   await page.send('Network.emulateNetworkConditions', off);
   assert.ok(await chrome.workersOffline(), 'no hay service worker');
   await page.goto(base + '/fichas/A1-02/');
   await sleep(300);
   assert.equal(await page.evaluate(`fetch(document.querySelector('#descargar').href).then((r) => r.arrayBuffer()).then((b) => b.byteLength)`), assets.find((a) => a.id === 'A1-02').source_pdf.bytes);
-  for (const id of ['A1-02', 'A1-03']) {
+  await page.goto(base + '/practica/');
+  await page.until(`document.querySelectorAll('.tema').length === 3 && [...document.querySelectorAll('.estado')].every((e) => e.textContent === '1 de 6 ramas vistas')`);
+  for (const id of ['A1-02', 'A1-03', 'A1-04']) {
     await page.goto(`${base}/practica/${id}/`);
     await page.until(`document.querySelector('[data-lista]') && /1 de 6/.test(document.querySelector('#avance-texto').textContent)`);
   }

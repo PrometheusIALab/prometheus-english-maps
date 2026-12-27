@@ -9,6 +9,7 @@ import { serve } from '../serve.mjs';
 import { launch } from '../tools/chrome.mjs';
 import C from '../src/clases/A1-02.js';
 import GOT from '../src/clases/A1-03.js';
+import SIMPLE from '../src/clases/A1-04.js';
 import { hoy, sumar } from '../src/motor.js';
 
 let out, server, chrome, page;
@@ -43,14 +44,18 @@ before(async () => {
 });
 after(async () => { await chrome?.close(); await server?.close().catch(() => {}); await rm(out, { recursive: true, force: true }); });
 
-test('se llega desde la biblioteca y desde la lámina', async () => {
-  await page.goto(server.url + '/');
-  assert.equal(await page.evaluate(`document.querySelector('.entrada').pathname`), URL_CLASE);
-  await page.goto(server.url + '/fichas/A1-02/');
-  await tocar('.practicar');
-  await page.until(`location.pathname === ${J(URL_CLASE)} && document.querySelector('[data-lista]')`);
-  await page.goto(server.url + '/fichas/A1-04/');
-  assert.equal(await page.evaluate(`document.querySelectorAll('.practicar').length`), 0);
+test('la portada de la app lista los temas y muestra el avance de cada uno', async () => {
+  await abrir(NUEVE, URL_CLASE);
+  await page.goto(server.url + '/practica/');
+  await page.until(`/1 rama para repasar hoy/.test(document.querySelector('.tema').textContent)`);
+  await foto('temas-390');
+  assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('.tema')].map((a) => [a.pathname, a.querySelector('.estado').textContent])`),
+    [['/practica/A1-02/', '1 rama para repasar hoy'], ['/practica/A1-03/', 'Sin empezar'], ['/practica/A1-04/', 'Sin empezar']]);
+  assert.equal(await page.evaluate(`document.querySelector('.logo').pathname`), '/practica/');
+  await tocar('.tema', 'Have got');
+  await page.until(`location.pathname === '/practica/A1-03/' && document.querySelector('[data-lista]')`);
+  await tocar('.volver');
+  await page.until(`location.pathname === '/practica/' && document.querySelector('.tema')`);
 });
 
 test('la práctica no pregunta nada antes de enseñar; la guiada explica cada opción y habilita su rama', async () => {
@@ -119,10 +124,10 @@ test('se completa una pregunta solo con teclado', async () => {
   assert.ok(await page.evaluate(`document.querySelector('.pregunta-tanda').contains(document.activeElement)`));
 });
 
-test('have got: seis ramas con su guiada, tanda completa y progreso separado de to be', async () => {
-  await abrir(NUEVE, '/practica/A1-03/');
+for (const X of [GOT, SIMPLE]) test(`${X.corto}: seis ramas con su guiada, tanda completa y progreso separado de to be`, async () => {
+  await abrir(NUEVE, `/practica/${X.id}/`);
   assert.match(await texto('#avance-texto'), /Todavía no empezaste/);
-  for (const r of GOT.ramas) {
+  for (const r of X.ramas) {
     for (const [op, porque] of Object.entries(r.guiada.ops).sort(([a]) => (a === r.guiada.ok ? 1 : -1))) {
       await page.evaluate(`[...document.querySelectorAll('[data-guiada=${r.punto}] input')].find((i) => i.value === ${J(op)}).click()`);
       await tocar(`[data-guiada=${r.punto}] [type=submit]`);
@@ -133,12 +138,12 @@ test('have got: seis ramas con su guiada, tanda completa y progreso separado de 
   }
   assert.match(await texto('#avance-texto'), /6 de 6/);
   await tocar('#tanda .boton', 'Practicar 12');
-  for (let i = 0; i < 12; i++) { await responder(i % 3 > 0, GOT); await tocar('.pregunta-tanda [role=status] .boton'); }
+  for (let i = 0; i < 12; i++) { await responder(i % 3 > 0, X); await tocar('.pregunta-tanda [role=status] .boton'); }
   assert.match(await texto('.resultado-tanda'), /8 de 12 bien/);
   const g = await guardado();
   assert.deepEqual(g.clases['A1-02'], JSON.parse(NUEVE).clases['A1-02']);
-  assert.equal(Object.keys(g.clases['A1-03'].puntos).length, 6);
-  assert.equal(await page.evaluate(`document.querySelectorAll('.siguiente').length`), 0);
+  assert.equal(Object.keys(g.clases[X.id].puntos).length, 6);
+  assert.equal(await page.evaluate(`document.querySelectorAll('.siguiente').length`), X === SIMPLE ? 0 : 1);
   await page.goto(server.url + URL_CLASE);
   assert.equal(await page.evaluate(`document.querySelector('.siguiente').pathname`), '/practica/A1-03/');
 });
@@ -155,15 +160,15 @@ test('la otra forma correcta avisa y no cuenta como error', async () => {
   assert.equal((await responder(true, GOT)).id, 'n6');
 });
 
-test('repaso vencido: se anuncia en la clase y en la biblioteca, con una variante distinta', async () => {
+test('repaso vencido: se anuncia en la clase y en la portada, con una variante distinta', async () => {
   await abrir(NUEVE);
   assert.match(await texto('#repaso-texto'), /Para repasar hoy: «Am, is, are»/);
   await tocar('#ir-practicar');
   assert.notEqual((await responder(true)).id, 'f1');
   assert.ok((await guardado()).clases['A1-02'].puntos.formas.vence > hoy());
   await page.evaluate(`localStorage.setItem('pem:practica:v1', ${J(NUEVE)})`);
-  await page.goto(server.url + '/');
-  await page.until(`/Tenés 1 rama para repasar hoy/.test(document.querySelector('.entrada').textContent)`);
+  await page.goto(server.url + '/practica/');
+  await page.until(`/1 rama para repasar hoy/.test(document.querySelector('.tema').textContent)`);
 });
 
 test('dos pestañas: lo que guarda una no borra lo de la otra', async () => {
@@ -240,7 +245,7 @@ test('lo que escribe la persona se muestra como texto, nunca como HTML', async (
 });
 
 test('sin desborde en preguntas y respuestas a 320, 390, 768 y 1280 px', async () => {
-  for (const w of [320, 390, 768, 1280]) for (const clase of w === 320 ? [C, GOT] : [C]) {
+  for (const w of [320, 390, 768, 1280]) for (const clase of w === 320 ? [C, GOT, SIMPLE] : [C]) {
     await page.size(w, 844); await abrir(NUEVE, `/practica/${clase.id}/`);
     await page.evaluate(`document.querySelectorAll('details').forEach((d) => { d.open = true; })`);
     const medir = () => page.evaluate(`[document.documentElement.scrollWidth - innerWidth, ...[...document.querySelectorAll('main *')].filter((e) => e.getClientRects().length && !e.closest('.oculto,svg') && e.getBoundingClientRect().right > innerWidth + 1).map((e) => e.className || e.tagName)]`);

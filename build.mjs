@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadCatalog, MAX_ASSET } from './tools/catalogo.mjs';
 import { comprobarClase, comprobarPronunciacion } from './tools/clases.mjs';
-import { homePage, mapPage, clasePage, creditsPage, offlinePage, notFoundPage } from './src/paginas.mjs';
+import { temasPage, homePage, mapPage, clasePage, creditsPage, offlinePage, notFoundPage } from './src/paginas.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export async function build({ root = here, out = join(here, 'dist') } = {}) {
@@ -16,7 +16,7 @@ export async function build({ root = here, out = join(here, 'dist') } = {}) {
   // El nombre de cada archivo lleva su versión: una página nueva nunca usa el código viejo que quedó en la caché.
   const nombres = new Map(), codigo = [];
   const versionar = (texto) => texto.replace(/(["'])\.?(\/[\w-]+\.(?:js|css))\1/g, (todo, c, ruta) => (nombres.has(ruta) ? c + nombres.get(ruta) + c : todo));
-  for (const [ruta, origen] of [['/motor.js', 'motor.js'], ...clases.map((c) => [`/clase-${c.id}.js`, `clases/${c.id}.js`]), ['/clase.js', 'clase.js'], ['/app.js', 'app.js'], ['/app.css', 'app.css']]) {
+  for (const [ruta, origen] of [['/motor.js', 'motor.js'], ...clases.map((c) => [`/clase-${c.id}.js`, `clases/${c.id}.js`]), ['/clase.js', 'clase.js'], ['/temas.js', 'temas.js'], ['/app.js', 'app.js'], ['/app.css', 'app.css']]) {
     const texto = versionar(await readFile(join(root, 'src', origen), 'utf8'));
     const nombre = ruta.replace(/\.(\w+)$/, `.${createHash('sha256').update(texto).digest('hex').slice(0, 8)}.$1`);
     nombres.set(ruta, nombre); codigo.push([nombre, texto]);
@@ -28,14 +28,15 @@ export async function build({ root = here, out = join(here, 'dist') } = {}) {
     await writeFile(join(out, path), path.endsWith('.html') ? versionar(text) : text);
   };
   for (const [nombre, texto] of codigo) await put(nombre.slice(1), texto);
-  await put('index.html', homePage(maps, clases));
-  await Promise.all(maps.map((m, i) => put(`fichas/${m.id}/index.html`, mapPage(m, maps[i - 1], maps[i + 1], clases.some((c) => c.id === m.id)))));
+  await put('index.html', homePage(maps));
+  await Promise.all(maps.map((m, i) => put(`fichas/${m.id}/index.html`, mapPage(m, maps[i - 1], maps[i + 1]))));
+  await put('practica/index.html', temasPage(clases));
   for (const [i, c] of clases.entries()) await put(`practica/${c.id}/index.html`, clasePage(c, clases[i + 1]));
   await put('creditos/index.html', creditsPage());
   await put('sin-conexion/index.html', offlinePage());
   await put('404.html', notFoundPage());
   await cp(join(root, 'src/assets'), join(out, 'assets'), { recursive: true });
-  for (const f of ['manifest.webmanifest', '_headers']) await cp(join(root, 'src', f), join(out, f));
+  for (const f of ['manifest.webmanifest', 'practica.webmanifest', '_headers']) await cp(join(root, 'src', f), join(out, f));
   for (const m of maps) {
     await mkdir(dirname(join(out, m.pdf)), { recursive: true });
     await cp(join(root, m.pdf), join(out, m.pdf));
@@ -43,7 +44,7 @@ export async function build({ root = here, out = join(here, 'dist') } = {}) {
   }
 
   // Solo la aplicación y la práctica entran en la caché inicial: ni los PDF ni las vistas previas.
-  const shell = ['/', '/creditos/', '/sin-conexion/', ...clases.map((c) => `/practica/${c.id}/`), ...nombres.values(), '/manifest.webmanifest',
+  const shell = ['/', '/creditos/', '/sin-conexion/', '/practica/', ...clases.map((c) => `/practica/${c.id}/`), ...nombres.values(), '/manifest.webmanifest', '/practica.webmanifest',
     ...(await readdir(join(out, 'assets'))).filter((f) => /\.woff2$|^(logo|prometheus)/.test(f)).map((f) => `/assets/${f}`)];
   const hash = createHash('sha256');
   const sw = await readFile(join(root, 'src/sw.js'), 'utf8');

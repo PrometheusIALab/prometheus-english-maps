@@ -1,5 +1,3 @@
-import { hoy, leer, vencidos } from './motor.js';
-
 const SHEETS = 'pem-laminas-v1';
 const PROGRESS = 'pem:progreso:v1';
 const $ = (s, el = document) => el.querySelector(s);
@@ -31,8 +29,6 @@ function setDone(id, done) {
   if (done) p[id] = new Date().toISOString().slice(0, 10); else delete p[id];
   localStorage.setItem(PROGRESS, JSON.stringify(p));
 }
-
-const localStorageSeguro = () => { try { return localStorage; } catch { return { getItem: () => null }; } };
 
 const savedIds = async () => {
   if (!canSave) return new Set();
@@ -72,16 +68,7 @@ async function library() {
       : state.value === 'guardada' && !saved.size ? 'Todavía no guardaste ninguna lámina. Abrí una ficha y tocá «Guardar sin conexión».'
         : 'No hay fichas con esos filtros. Probá con otra palabra u otro nivel.';
   }
-  function entradas() {
-    const p = leer(localStorageSeguro());
-    for (const a of document.querySelectorAll('[data-practica]')) {
-      const c = p?.clases[a.dataset.practica], n = vencidos(c, hoy()).length, vistas = Object.keys(c?.ramas || {}).length;
-      if (n) $('.detalle', a).textContent = `Tenés ${n} ${n === 1 ? 'rama' : 'ramas'} para repasar hoy`;
-      else if (vistas) $('.detalle', a).textContent = vistas >= a.dataset.ramas ? `Viste las ${vistas} ramas. Podés seguir practicando` : `Seguí donde quedaste: ${vistas} de ${a.dataset.ramas} ramas vistas`;
-    }
-  }
   async function refresh() {
-    entradas();
     done = readProgress() || {};
     saved = await savedIds().catch(() => new Set());
     paint();

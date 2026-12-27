@@ -1,0 +1,17 @@
+{
+  "id": "/practica/",
+  "name": "Práctica de inglés · PrometheusIALab",
+  "short_name": "Práctica",
+  "description": "Clases de gramática inglesa con teoría en español y ejercicios con corrección.",
+  "lang": "es-AR",
+  "start_url": "/practica/",
+  "scope": "/practica/",
+  "display": "standalone",
+  "background_color": "#030E21",
+  "theme_color": "#030E21",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

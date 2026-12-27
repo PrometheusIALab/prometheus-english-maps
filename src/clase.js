@@ -71,7 +71,7 @@ for (const r of C.ramas) {
     const dada = new FormData(form).get('g-' + r.punto);
     if (!dada) { salida.replaceChildren(nodo('p', { className: 'nota' }, 'Elegí una opción.')); return; }
     const bien = dada === g.ok;
-    salida.replaceChildren(explicacion(bien, bien ? 'Bien' : 'Todavía no', [g.ops[dada], bien ? '' : 'Probá con otra opción.'], bien ? g.frase : '', bien ? g.es : ''));
+    salida.replaceChildren(explicacion(bien, bien ? 'Bien' : 'Todavía no', [g.ops[dada], bien ? '' : 'Probá con otra opción.'], bien ? g.frase : '', bien ? g.trad || g.es : ''));
     if (!bien) return;
     guardar((c) => { c.ramas[r.punto] ??= M.hoy(); });
     const sig = PUNTOS[PUNTOS.indexOf(r.punto) + 1];

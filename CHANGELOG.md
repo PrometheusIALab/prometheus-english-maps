@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.4.0 · 27/12/2026 · app de práctica separada y clase de *present simple*
+
+- La app de práctica tiene portada propia en `/practica/`, con el avance de cada tema, y se instala aparte de los mapas.
+- Los mapas ya no muestran tarjetas ni botones de la app, y la app no enlaza a los mapas. Una prueba lo controla.
+- Clase de *present simple* en `/practica/A1-04/`: seis ramas y 36 ejercicios, incluida la pronunciación de la -s.
+
 ## 0.3.0 · 27/12/2026 · clase de *have got*
 
 - Clase de *have got* en `/practica/A1-03/`: seis ramas, 36 ejercicios, diálogo y escritura propia.

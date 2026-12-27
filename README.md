@@ -2,7 +2,12 @@
 
 Biblioteca gratuita de 66 mapas de gramática inglesa en PDF, del A1 al C2. Se puede buscar, filtrar por nivel, ver, imprimir, descargar y guardar cada lámina para usarla sin conexión.
 
-**Sitio:** https://english-maps.prometheusialab.com · v0.3.0. Fase 1 (biblioteca) aprobada por Edu; fase 2 en curso, con las clases interactivas de *to be* (`/practica/A1-02/`) y *have got* (`/practica/A1-03/`).
+Este repositorio publica dos productos separados:
+
+- **Mapas:** https://english-maps.prometheusialab.com · biblioteca de láminas en PDF.
+- **App de práctica:** https://english-maps.prometheusialab.com/practica/ · clases con ejercicios y corrección (*to be*, *have got*, *present simple*).
+
+Cada uno tiene su portada y ninguno enlaza al otro; se juntan en la ficha de Academy. Versión v0.4.0.
 
 ## De quién es cada cosa
 
