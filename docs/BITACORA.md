@@ -1,5 +1,9 @@
 # Bitácora
 
+## 27/12/2026 · Tarjeta en Academy
+
+Edu probó la app en su celular y aprobó el piloto. Se agregó la ficha en el portal (repositorio `prometheusialab-web`, `docs/BITACORA_2026-12-27_ficha-english-maps.md`), con acceso `https://prometheusialab.com/apps/english-maps/`. Usa una captura de la portada: si la portada cambia, renovarla allá. Queda pendiente el enlace desde Technical English.
+
 ## 27/12/2026 · Créditos mínimos (v0.1.3)
 
 **Decisión de Edu** (reemplaza el pedido de «avisos completos en cada ficha» del encargo): el usuario ve solo lo que exige la licencia. No agregar explicaciones, permisos de uso ni aclaraciones de aval.
