@@ -1,5 +1,28 @@
 # Bitácora
 
+## 27/12/2026 · Siete arreglos de la auditoría (v0.20.0) · Claude Code
+
+**Origen:** auditoría de la v0.19.0 con la skill *Auditing Repositories* v0.2.3 (MatiDegli/engineering-skills), usada sin instalarla. Edu pidió arreglar los siete puntos principales antes de seguir con las clases.
+
+1. **Freno de publicación** (`tools/esperar-pruebas.mjs`, al final de `npm run build`). Solo actúa con la variable `WORKERS_CI` de Cloudflare: espera el resultado de «verificar» en GitHub para ese commit. Ante una falla o una duda, no publica. Lee la página pública del commit y, si no responde, la API, que tiene un límite de 60 consultas por hora. No usa credenciales ni otra rama, y no hizo falta tocar el panel.
+2. **Control de clases** (`tools/clases.mjs`): el formato de clase, rama y ejercicio es el mismo que exige `src/motor.js`. También consignas repetidas, diálogo, espacio `___` y ejercicios de ordenar.
+3. **Ramas desconocidas** (`soloRamas` en `src/motor.js`): se ignoran sin borrarlas. `src/ramas-publicadas.json` impide quitar o renombrar una publicada.
+4. **Respuestas**: si la consigna pide otra palabra (*drink*, *finish*, *big*), la alternativa correcta es «casi» y no cuenta como error; las demás se aceptan. Las cifras de 0 a 99 valen como palabras.
+5. **Progreso**: `navigator.storage.persist()` después de guardar por primera vez en la visita, y recordatorio de la copia desde las 30 respuestas, cada 30 días (`pem:copia:v1`). Se decide al abrir, para que la página no salte.
+6. **Vuelta atrás**: pasos en el README.
+7. **Verificador** (`tools/esperar-version.mjs`): compila esta copia y espera tres vueltas seguidas en que los dos sitios coincidan. Hay que correrlo con el repositorio igual a `main`.
+
+**Para la próxima clase**
+- Anotar sus ramas en `src/ramas-publicadas.json`.
+- Buscar sinónimos y otros órdenes correctos de cada ejercicio de escribir y ordenar.
+- En la de números, usar `letras: true` en los ejercicios que piden escribir el número con palabras: ahí la cifra da «casi».
+
+**Comprobado antes de publicar:** 50 pruebas de Node y 47 en Chrome. Vuelta atrás ensayada en local: `git revert` compila en una copia, y una app con la v0.20.0 guardada pasa a la v0.19.0 sin perder progreso y abre sin internet.
+
+**No se probó:** la reposición desde el panel de Cloudflare, Safari, Firefox, lector de pantalla ni celular físico. Quedan sin hacer los puntos menores de la auditoría: proteger `main`, fijar las acciones de GitHub por SHA, `SECURITY.md` y `AGENTS.md`.
+
+**Sigue:** A1-17, números y hora.
+
 ## 27/12/2026 · Caja de publicidad, apagada (v0.19.0) · Claude Code
 
 **Pedido de Edu:** los mapas son gratuitos y sin publicidad; la app de práctica se va a monetizar con publicidad, tanto en línea como descargada. Dejar una caja inactiva hasta ese momento.

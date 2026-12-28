@@ -9,7 +9,7 @@ Este repositorio publica dos sitios independientes, cada uno en su Worker de Clo
 | Mapas: biblioteca de láminas en PDF | https://english-maps.prometheusialab.com | `dist/` | `wrangler.json` |
 | English Maps Trainer: clases con ejercicios (*to be*, *have got*, *present simple*, *do / does*, *always / never*, plurales, *a / an / the*, *this / that*, posesivos, *there is / are*, *can*, preposiciones de lugar, *present continuous*, palabras para preguntar, adjetivos) | https://english-maps-trainer.prometheusialab.com | `dist-practica/` | `wrangler.practica.json` |
 
-`npm run build` genera los dos. No se enlazan entre sí; se juntan en la ficha de Academy. Versión v0.19.0.
+`npm run build` genera los dos. No se enlazan entre sí; se juntan en la ficha de Academy. Versión v0.20.0.
 
 Por dentro, la app conserva el nombre corto `practica` (carpetas, configuración y el Worker `prometheus-practica-ingles`): la conexión con Cloudflare depende de esos nombres.
 
@@ -43,8 +43,23 @@ En el modo `celular` no aparece «Guardar sin conexión»: el navegador solo lo 
 El Worker de los mapas (`prometheus-english-maps`) está conectado a este repositorio con Workers Builds: cada push a `main` corre `npm run build` y, si pasa, `npx wrangler deploy`. El de la app (`prometheus-practica-ingles`) usa el mismo repositorio con `npx wrangler deploy --config wrangler.practica.json`, también en cada push. Después, comprobar siempre el sitio:
 
 ```
-npm run verificar      # comprueba los dos sitios en línea
+npm run verificar      # espera a que llegue la versión nueva y comprueba los dos sitios
 ```
+
+**Freno:** en Cloudflare, `npm run build` termina con `tools/esperar-pruebas.mjs`, que espera el resultado de GitHub Actions para ese commit. Si las pruebas de navegador fallan, o no se puede confirmar en 12 minutos que pasaron, no se publica y sigue en línea la versión anterior. Si la falla fue pasajera, repetir primero las pruebas en GitHub y después la compilación en Cloudflare.
+
+### Volver a la versión anterior
+
+1. Deshacer el cambio en el código, sin borrar historial, y publicarlo. Pasa por las mismas pruebas:
+
+   ```
+   git revert --no-edit HEAD      # o el número del commit que trajo el problema
+   git push
+   ```
+2. Si es urgente, el panel de Cloudflare puede reponer una versión anterior de cada Worker en el momento ([guía de Cloudflare](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)). Después hay que hacer igual el paso 1: el próximo push vuelve a publicar lo que haya en `main`.
+3. `npm run verificar`.
+
+El progreso de cada persona queda en su navegador y no se pierde. Las apps instaladas toman la versión repuesta al abrirse con internet.
 
 Cloudflare no usa el `build.command` de `wrangler.json`, por eso el comando está cargado en su panel. Ese ajuste sirve para publicar a mano con `npx wrangler deploy`.
 
@@ -64,8 +79,9 @@ Una red de anuncios (por ejemplo, AdSense) todavía no está conectada. Hace fal
 | `previews/` | Vistas previas WebP. Se regeneran con `tools/render-previews.ps1` y `tools/make-previews.mjs`. |
 | `src/` | Plantillas, estilos, código del navegador, service worker y cabeceras. |
 | `src/clases/` | Una clase por archivo: ramas, ejemplos, ejercicios y pronunciación. El build la comprueba con `tools/clases.mjs`. |
+| `src/ramas-publicadas.json` | Ramas ya publicadas. Una clase nueva se anota acá. **No renombrar ni quitar**: quien ya la hizo perdería ese avance. |
 | `src/motor.js` | Reglas de corrección, repaso, progreso y respaldo, sin pantalla. |
-| `tools/` | Verificación de procedencia, auditoría de PDF y Chrome para pruebas. |
+| `tools/` | Verificación de procedencia, control de clases, freno de publicación, verificador del sitio y Chrome para pruebas. |
 | `test/` | Pruebas. |
 | `docs/` | [Encargo](docs/ENCARGO-FASE-1.md) y [bitácora](docs/BITACORA.md) para continuar. |
 

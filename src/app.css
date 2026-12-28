@@ -289,6 +289,9 @@ textarea:hover { border-color: var(--cian); }
 .modelo ul { display: grid; gap: .3rem; padding-left: 1.2rem; }
 .avance { display: grid; gap: .7rem; align-content: start; padding: 1rem; border: 1px solid var(--linea); border-radius: 12px; background: var(--mesa); }
 .avance h2 { font-size: 1.15rem; }
+.recordar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding-top: .7rem; border-top: 1px solid var(--linea); }
+.recordar[hidden] { display: none; }
+.recordar p { flex: 1 0 100%; font-size: .95rem; }
 #confirmar { display: grid; gap: .6rem; padding-top: .8rem; border-top: 1px solid var(--linea); }
 input.oculto { min-height: 0; padding: 0; border: 0; }
 .oculto:focus-visible + *, label:has(+ input.oculto:focus-visible) { outline: 3px solid var(--turquesa); outline-offset: 3px; }

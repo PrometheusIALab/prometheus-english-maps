@@ -1,15 +1,22 @@
 // Reglas de la práctica, sin pantalla: las usan el navegador y las pruebas de Node.
 export const CLAVE = 'pem:practica:v1';
 export const CLAVE_ESTUDIADAS = 'pem:progreso:v1';
+export const CLAVE_COPIA = 'pem:copia:v1'; // día de la última copia, o del último «Ahora no»
 const ESPERA = [1, 3, 7, 14, 30]; // días hasta el próximo repaso
-const ID = /^[ABC][12]-\d\d$/, FECHA = /^\d{4}-\d\d-\d\d$/, PUNTO = /^[a-z]{1,20}$/, ITEM = /^[a-z]\d{1,2}$/;
+/** Forma de los nombres que se guardan en el progreso. El build exige la misma a cada clase: uno distinto haría rechazar todo lo guardado. */
+export const ID = /^[ABC][12]-\d\d$/, PUNTO = /^[a-z]{1,20}$/, ITEM = /^[a-z]\d{1,2}$/;
+const FECHA = /^\d{4}-\d\d-\d\d$/;
 
 export const hoy = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const sumar = (fecha, dias) => { const [a, m, d] = fecha.split('-').map(Number); return hoy(new Date(a, m - 1, d + dias)); };
 
 /* ---------- Corrección ---------- */
 const limpiar = (s) => s.normalize('NFC').replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').replace(/\s+([.,!?'])/g, '$1').trim();
-const nucleo = (s) => limpiar(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+const UNIDADES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+const DECENAS = ',,twenty,thirty,forty,fifty,sixty,seventy,eighty,ninety'.split(',');
+/** «3» vale lo mismo que «three». No toca horas (9:30), decimales ni números de tres cifras. */
+const enLetras = (s) => s.replace(/(?<![\w:.,])\d{1,2}(?![\w:]|[.,]\d)/g, (d) => { const n = Number(d); return UNIDADES[n] || DECENAS[Math.floor(n / 10)] + (n % 10 ? '-' + UNIDADES[n % 10] : ''); });
+const nucleo = (s) => enLetras(limpiar(s)).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
 const sinApostrofo = (s) => nucleo(s).replace(/'/g, '');
 
 /** Devuelve r: 'bien', 'casi' (se puede corregir sin que cuente), 'mal' o 'vacio'; y un texto cuando hace falta. */
@@ -18,6 +25,8 @@ export function corregir(item, respuesta) {
   if (item.tipo === 'elegir') return { r: item.ok.includes(respuesta) ? 'bien' : 'mal' };
   const n = nucleo(respuesta), valida = item.ok.find((o) => nucleo(o) === n);
   if (valida) {
+    // «letras: true» es para los ejercicios que piden escribir el número en palabras.
+    if (item.letras && /\d/.test(respuesta)) return { r: 'casi', texto: 'El número está bien. Escribilo con letras.' };
     if (item.tipo === 'ordenar') return { r: 'bien' };
     const avisos = [];
     if (/(^|\s)i(?=\s|'|$)/.test(limpiar(respuesta))) avisos.push('La I de «yo» va siempre en mayúscula.');
@@ -100,6 +109,13 @@ export function anotar(clase, item, bien, dia) {
   else if (x.vence <= dia && x.dia !== dia) Object.assign(x, { vence: sumar(dia, ESPERA[Math.min(x.nivel, ESPERA.length - 1)]), nivel: Math.min(x.nivel + 1, ESPERA.length), dia });
 }
 
+/** Lo guardado de las ramas que la clase tiene hoy. Una que se quitó o cambió de nombre se ignora, pero no se borra. */
+export const soloRamas = (clase, puntos) => {
+  if (!clase) return clase;
+  const de = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => puntos.includes(k)));
+  return { ...clase, ramas: de(clase.ramas), puntos: de(clase.puntos) };
+};
+
 export const vencidos = (clase, dia) => Object.entries(clase?.puntos || {}).filter(([, x]) => x.vence <= dia).map(([k]) => k);
 
 export const mezclar = (lista, azar = Math.random) => {
@@ -135,6 +151,15 @@ export function crearRespaldo(almacen, dia) {
   let estudiadas;
   try { estudiadas = validarEstudiadas(JSON.parse(almacen.getItem(CLAVE_ESTUDIADAS) || '{}')); } catch { throw new Error('dañado'); }
   return JSON.stringify({ app: 'prometheus-english-maps', formato: 1, fecha: dia, estudiadas, practica }, null, 1);
+}
+/** Conviene recordar la copia cuando ya hay bastante para perder y pasó un mes desde la última. */
+export function tocaCopia(almacen, dia) {
+  const p = leer(almacen);
+  if (!p) return false;
+  const respuestas = Object.values(p.clases).flatMap((c) => Object.values(c.puntos)).reduce((n, x) => n + x.bien + x.mal, 0);
+  let ultima;
+  try { ultima = almacen.getItem(CLAVE_COPIA); } catch { return false; }
+  return respuestas >= 30 && !(FECHA.test(ultima) && sumar(ultima, 30) > dia);
 }
 export function leerRespaldo(texto) {
   if (texto.length > 1e6) throw new Error('formato: tamaño');

@@ -1,5 +1,5 @@
 // Portada de la app de práctica: propone por dónde seguir, muestra el avance y guarda niveles para usar sin internet.
-import { hoy, leer, recibir, vencidos } from './motor.js';
+import { hoy, leer, recibir, soloRamas, vencidos } from './motor.js';
 import { guardadas, guardarClases, listo } from './sin-red.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -10,7 +10,7 @@ const deNivel = (d) => [...d.querySelectorAll('[data-practica]')];
 function pintar() {
   const p = leer(almacen);
   const datos = clases.map((a) => {
-    const c = p?.clases[a.dataset.practica], repasar = vencidos(c, hoy()).length, total = Number(a.dataset.ramas);
+    const puntos = a.dataset.ramas.split(' '), total = puntos.length, c = soloRamas(p?.clases[a.dataset.practica], puntos), repasar = vencidos(c, hoy()).length;
     const vistas = Object.keys(c?.ramas || {}).length, empezada = vistas > 0 || Object.keys(c?.puntos || {}).length > 0;
     const estado = repasar ? `${repasar} ${repasar === 1 ? 'rama' : 'ramas'} para repasar hoy` : vistas >= total ? 'Todas las ramas vistas' : vistas ? `${vistas} de ${total} ramas vistas` : 'Sin empezar';
     $('.estado', a).textContent = estado;

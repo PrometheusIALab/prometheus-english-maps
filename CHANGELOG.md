@@ -1,5 +1,15 @@
 # Cambios
 
+## 0.20.0 · 27/12/2026 · Arreglos de la auditoría
+
+- Si las pruebas de navegador fallan, Cloudflare no publica.
+- El build rechaza una clase con nombres que el progreso guardado no acepta, consignas repetidas, un diálogo con una rama inexistente o una rama publicada que desaparece.
+- Una rama guardada que ya no existe no impide abrir la clase.
+- Doce respuestas correctas que se marcaban como error ahora se aceptan o avisan sin contar como error. Las cifras valen como palabras (*3 times*).
+- La app le pide al navegador que conserve el progreso y recuerda descargar una copia una vez por mes.
+- `npm run verificar` espera a que los dos sitios entreguen completa la versión nueva.
+- El README explica cómo volver a la versión anterior.
+
 ## 0.19.0 · 27/12/2026 · Caja de publicidad, apagada
 
 - English Maps Trainer tiene lista una caja de publicidad en la portada y en cada clase. Está apagada: no se ve ni ocupa lugar.

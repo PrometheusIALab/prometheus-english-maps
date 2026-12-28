@@ -1,14 +1,25 @@
 // Comprueba los dos sitios publicados. Uso: node tools/verificar-publicado.mjs [mapas] [práctica]
 import assert from 'node:assert/strict';
-import { readdir, readFile } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { build, buildPractica } from '../build.mjs';
 import { blobSha } from './lib.mjs';
 import { launch, sleep } from './chrome.mjs';
+import { archivos, esperarVersion } from './esperar-version.mjs';
 
 const base = (process.argv[2] || 'https://english-maps.prometheusialab.com').replace(/\/$/, '');
 const app = (process.argv[3] || 'https://english-maps-trainer.prometheusialab.com').replace(/\/$/, '');
 const { assets } = JSON.parse(await readFile(new URL('../catalogo-procedencia.json', import.meta.url), 'utf8'));
 const clases = await Promise.all((await readdir(new URL('../src/clases/', import.meta.url))).sort().map(async (f) => (await import(`../src/clases/${f}`)).default));
 const ok = (m) => console.log('✔', m);
+
+const dir = await mkdtemp(join(tmpdir(), 'pem-verificar-'));
+try {
+  await Promise.all([build({ out: join(dir, 'mapas') }), buildPractica({ out: join(dir, 'app') })]);
+  await esperarVersion([[base, await archivos(join(dir, 'mapas'))], [app, await archivos(join(dir, 'app'))]]);
+} finally { await rm(dir, { recursive: true, force: true }); }
+ok('los dos sitios entregan completa la versión de esta carpeta');
 
 const queue = [...assets];
 await Promise.all(Array.from({ length: 6 }, async () => {

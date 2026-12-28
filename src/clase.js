@@ -28,14 +28,21 @@ const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 const aviso = $('#aviso'); let reloj;
 function avisar(texto) { aviso.textContent = texto; clearTimeout(reloj); reloj = setTimeout(() => { aviso.textContent = ''; }, 8000); }
 const DANADO = 'El progreso guardado en este navegador está dañado. No lo modificamos. Podés cargar una copia desde «Copia de tu progreso».';
+/** Pide al navegador que no borre el progreso cuando le falte espacio. Una vez por visita y recién cuando hay algo guardado. */
+let pedido = false;
+function cuidar() {
+  if (pedido) return;
+  pedido = true;
+  navigator.storage?.persist?.().catch(() => { /* si no se puede, queda la copia manual */ });
+}
 /** Devuelve si se guardó. Nunca corta la práctica: la corrección sigue funcionando aunque no se pueda guardar. */
 function guardar(fn) {
-  try { M.cambiar(almacen, id, fn); return true; } catch (e) {
+  try { M.cambiar(almacen, id, fn); cuidar(); return true; } catch (e) {
     avisar(e.message === 'dañado' ? DANADO : 'No se pudo guardar tu progreso: el navegador no permite escribir o no queda espacio. Podés seguir practicando.');
     return false;
   } finally { pintar(); }
 }
-const estado = () => M.leer(almacen)?.clases[id];
+const estado = () => M.soloRamas(M.leer(almacen)?.clases[id], PUNTOS);
 const vistas = () => PUNTOS.filter((p) => estado()?.ramas[p]);
 
 /* ---------- Avance ---------- */
@@ -189,12 +196,16 @@ for (const e of C.escribir) {
 }
 
 /* ---------- Copia del progreso ---------- */
+const anotarCopia = () => { try { almacen.setItem(M.CLAVE_COPIA, M.hoy()); } catch { /* volverá a recordarlo */ } $('#recordar').hidden = true; };
+$('#recordar-si').addEventListener('click', () => { $('#exportar').click(); $('#ir-practicar').focus({ preventScroll: true }); });
+$('#recordar-no').addEventListener('click', () => { anotarCopia(); $('#ir-practicar').focus({ preventScroll: true }); });
 $('#exportar').addEventListener('click', () => {
   let texto;
   try { texto = M.crearRespaldo(almacen, M.hoy()); } catch { avisar(DANADO); return; }
   const url = URL.createObjectURL(new Blob([texto], { type: 'application/json' }));
   nodo('a', { href: url, download: `english-maps-trainer-progreso-${M.hoy()}.json` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
+  anotarCopia();
   avisar('Copia descargada.');
 });
 const confirmar = $('#confirmar'), archivo = $('#importar');
@@ -210,7 +221,7 @@ archivo.addEventListener('change', async () => {
   confirmar.replaceChildren(nodo('p', {}, `Copia del ${r.fecha.split('-').reverse().join('/')}: ${M.resumir(r)}.`), nodo('p', {}, `Reemplaza lo que hay ahora: ${actual}. No se puede deshacer.`),
     boton('Reemplazar mi progreso', () => {
       try { M.restaurar(almacen, r); } catch { avisar('No se pudo guardar la copia. Tu progreso anterior sigue igual.'); return; }
-      cerrar(); pintar(); cargarTextos(); menu(); avisar('Progreso reemplazado.');
+      cerrar(); anotarCopia(); pintar(); cargarTextos(); menu(); avisar('Progreso reemplazado.');
     }), boton('Cancelar', cerrar, 'boton'));
   confirmar.hidden = false; confirmar.focus();
 });
@@ -229,6 +240,7 @@ addEventListener('pageshow', (e) => { if (e.persisted) refrescar(); });
 raiz.classList.toggle('empezada', M.leer(almacen) === null || !!estado());
 refrescar();
 if (!M.leer(almacen)) avisar(DANADO);
+$('#recordar').hidden = !M.tocaCopia(almacen, M.hoy()); // solo al abrir, para que la página no salte mientras se practica
 raiz.dataset.lista = 'si';
 const copiar = () => guardarClases([id]).catch(() => { /* sin copia para usar sin internet, la clase funciona igual */ });
 copiar();

@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadCatalog, MAX_ASSET } from './tools/catalogo.mjs';
-import { comprobarClase, comprobarPronunciacion } from './tools/clases.mjs';
+import { comprobarClase, comprobarPronunciacion, comprobarRamas } from './tools/clases.mjs';
 import * as P from './src/paginas.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -94,6 +94,7 @@ export async function buildPractica({ root = here, out = join(here, 'dist-practi
   const clases = [];
   for (const f of (await readdir(join(root, 'src/clases'))).sort()) clases.push(comprobarClase((await import(pathToFileURL(join(root, 'src/clases', f)).href)).default));
   comprobarPronunciacion(clases);
+  comprobarRamas(clases, JSON.parse(await src(root, 'ramas-publicadas.json')));
   const r = await escribir({
     root, out, cabeceras: '_headers-practica', manifiesto: 'practica.webmanifest', inicial: ['/', '/publicidad.json'],
     aparte: Object.fromEntries(clases.map((c) => [c.id, [`/clase-${c.id}.js`, `/${c.id}/`]])),

@@ -115,3 +115,39 @@ test('en los posesivos, el apóstrofo se explica según el caso y no con el avis
   assert.match(r('v2', 'brothers').texto, /dueños/);
   assert.equal(r('v2', "brothers'").r, 'bien');
 });
+
+const clases = Object.fromEntries(await Promise.all(['A1-04', 'A1-05', 'A1-06', 'A1-07', 'A1-08', 'A1-11', 'A1-14', 'A1-16'].map(async (id) => [id, (await import(`../src/clases/${id}.js`)).default])));
+test('otra respuesta correcta nunca se marca como error', () => {
+  const g = (clase, id, t) => M.corregir(clases[clase].ejercicios.find((e) => e.id === id), t).r;
+  for (const [c, id, t] of [['A1-05', 'n3', 'On Mondays We don’t work'], ['A1-06', 'v5', '3 times'], ['A1-08', 'f4', 'At two We have lunch'], ['A1-11', 'v5', 'There are 2 boxes here.'], ['A1-11', 'p5', 'are not any'], ['A1-14', 'a4', 'My dad is now driving']]) assert.equal(g(c, id, t), 'bien', `${c} ${id}: ${t}`);
+  for (const [c, id, t] of [['A1-04', 'u4', 'have'], ['A1-04', 'l6', 'ends'], ['A1-06', 'n2', 'has'], ['A1-07', 's5', 'large dogs'], ['A1-16', 'a2', 'large house'], ['A1-16', 'p2', 'large tables'], ['A1-16', 's5', 'large']]) assert.equal(g(c, id, t), 'casi', `${c} ${id}: ${t}`);
+  assert.equal(g('A1-06', 'v5', '4 times'), 'mal');
+});
+test('las cifras valen como palabras, salvo que el ejercicio pida letras; horas y decimales no se tocan', () => {
+  const e = (ok, mas) => ({ tipo: 'escribir', ok: [ok], ...mas });
+  for (const [ok, t] of [['two', '2'], ['twenty-one', '21'], ['zero', '0'], ['forty', '40'], ['I’m thirty.', 'I’m 30.'], ['ninety-nine cars', '99 cars']]) assert.equal(M.corregir(e(ok), t).r, 'bien', t);
+  assert.equal(M.corregir(e('at 9:30'), 'at 9:30').r, 'bien');
+  assert.equal(M.corregir(e('at nine:thirty'), 'at 9:30').r, 'mal');
+  assert.equal(M.corregir(e('one hundred'), '100').r, 'mal');
+  assert.equal(M.corregir(e('thirteen', { letras: true }), '13').r, 'casi');
+  assert.equal(M.corregir(e('thirteen', { letras: true }), 'thirteen').r, 'bien');
+  assert.equal(M.corregir(e('thirteen', { letras: true }), '30').r, 'mal');
+});
+test('una rama que la clase ya no tiene se ignora sin borrarla', () => {
+  const x = { bien: 1, mal: 0, nivel: 1, dia: '2026-12-01', vence: '2026-12-02', vistos: ['f1'] };
+  const c = { ramas: { formas: '2026-12-01', vieja: '2026-12-01' }, puntos: { formas: x, vieja: x }, textos: { w1: 'a' } };
+  assert.deepEqual(M.soloRamas(c, ['formas']), { ramas: { formas: '2026-12-01' }, puntos: { formas: x }, textos: { w1: 'a' } });
+  assert.ok(c.ramas.vieja && c.puntos.vieja);
+  assert.equal(M.soloRamas(undefined, ['formas']), undefined);
+});
+test('la copia se recuerda desde las 30 respuestas y cada 30 días', () => {
+  const a = caja(), sumarle = (n) => M.cambiar(a, 'A1-02', (c) => { for (let i = 0; i < n; i++) M.anotar(c, item('f1'), true, '2026-12-01'); });
+  assert.equal(M.tocaCopia(a, '2026-12-27'), false);
+  sumarle(29); assert.equal(M.tocaCopia(a, '2026-12-27'), false);
+  sumarle(1); assert.equal(M.tocaCopia(a, '2026-12-27'), true);
+  a.setItem(M.CLAVE_COPIA, '2026-12-27');
+  assert.equal(M.tocaCopia(a, '2027-01-25'), false);
+  assert.equal(M.tocaCopia(a, '2027-01-26'), true);
+  a.setItem(M.CLAVE_COPIA, 'roto'); assert.equal(M.tocaCopia(a, '2026-12-27'), true);
+  assert.equal(M.tocaCopia(caja({ [M.CLAVE]: '{' }), '2026-12-27'), false);
+});

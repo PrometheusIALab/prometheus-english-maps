@@ -218,6 +218,38 @@ test('repaso vencido: se anuncia en la clase y en la portada, con una variante d
   await page.until(`/1 rama para repasar hoy/.test(document.querySelector('.tema').textContent)`);
 });
 
+test('una rama que ya no existe no impide abrir la clase ni aparece para repasar', async () => {
+  const x = { bien: 1, mal: 0, nivel: 1, dia: '2026-12-01', vence: '2026-12-02', vistos: ['f1'] };
+  await abrir(J({ v: 1, clases: { 'A1-02': { ramas: { formas: '2026-12-01', vieja: '2026-12-01' }, puntos: { vieja: x }, textos: {} } } }));
+  assert.match(await texto('#avance-texto'), /^1 de 6 ramas vistas\.$/);
+  assert.equal(await texto('#repaso-texto'), '');
+  await tocar('#tanda button', 'Practicar');
+  await responder(true);
+  assert.ok((await guardado()).clases['A1-02'].puntos.vieja, 'no la borra');
+  await page.goto(server.url + '/');
+  await page.until(`/1 de 6 ramas vistas/.test(document.querySelector('.tema .estado').textContent)`);
+});
+
+test('con bastante progreso recuerda la copia, se puede postergar y pide que el navegador no lo borre', async () => {
+  const x = { bien: 30, mal: 0, nivel: 1, dia: hoy(), vence: sumar(hoy(), 1), vistos: ['f1'] };
+  const mucho = J({ v: 1, clases: { 'A1-02': { ramas: { formas: hoy() }, puntos: { formas: x }, textos: {} } } });
+  const visible = () => page.evaluate(`document.querySelector('#recordar').getClientRects().length > 0`);
+  await abrir(NUEVE);
+  assert.equal(await visible(), false, 'con poco progreso no molesta');
+  await abrir(mucho);
+  assert.equal(await visible(), true);
+  for (const w of [320, 390, 1280]) { await page.size(w, 844); assert.ok(await page.evaluate('document.documentElement.scrollWidth <= innerWidth'), String(w)); await foto('recordar-' + w); }
+  await page.size(390, 844);
+  await page.evaluate(`window.pedidos = 0; Object.defineProperty(navigator.storage, 'persist', { value: async () => { window.pedidos++; return true; } })`);
+  await tocar('#recordar-no');
+  assert.equal(await visible(), false);
+  await tocar('#tanda button', 'Practicar'); await responder(true);
+  await tocar('.pregunta-tanda [role=status] .boton'); await responder(true);
+  assert.equal(await page.evaluate('window.pedidos'), 1, 'lo pide una sola vez');
+  await page.goto(server.url + URL_CLASE); await page.until(`document.querySelector('[data-lista]')`);
+  assert.equal(await visible(), false, 'no insiste hasta dentro de un mes');
+});
+
 test('dos pestañas: lo que guarda una no borra lo de la otra', async () => {
   await abrir(NUEVE);
   const otra = await chrome.page();

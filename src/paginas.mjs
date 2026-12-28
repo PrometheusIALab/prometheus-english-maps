@@ -143,7 +143,7 @@ export const temasPage = (clases) => layout({
 ${Object.entries(LEVELS).map(([l, v]) => [l, v, clases.filter((c) => c.id.startsWith(l))]).filter(([, , suyas]) => suyas.length).map(([l, v, suyas]) => `<details class="nivel-clases ${l}" id="${l}">
 <summary><b class="codigo">${l}</b><span class="nivel-nombre"><b>${l === 'A1' ? 'Para empezar' : v.name}</b><small>${suyas.length} ${suyas.length === 1 ? 'clase' : 'clases'}</small></span>${icon('abajo')}</summary>
 <ol class="temas">
-${suyas.map((c) => `<li><a class="tema" href="/${c.id}/" data-practica="${c.id}" data-ramas="${c.ramas.length}" data-bajada="${esc(c.bajada)}"><strong>${esc(c.titulo)}</strong><span class="marcas"><span class="estado">Sin empezar</span><span class="guardada" hidden>${icon('guardar')}Guardada</span></span>${icon('seguir')}</a></li>`).join('\n')}
+${suyas.map((c) => `<li><a class="tema" href="/${c.id}/" data-practica="${c.id}" data-ramas="${c.ramas.map((r) => r.punto).join(' ')}" data-bajada="${esc(c.bajada)}"><strong>${esc(c.titulo)}</strong><span class="marcas"><span class="estado">Sin empezar</span><span class="guardada" hidden>${icon('guardar')}Guardada</span></span>${icon('seguir')}</a></li>`).join('\n')}
 </ol>
 <div class="guardar-nivel" hidden><button class="boton" type="button">${icon('guardar')}<span>Guardar este nivel</span></button><p class="nota" role="status"></p></div>
 </details>`).join('\n')}
@@ -196,6 +196,7 @@ ${sig ? `<a class="boton siguiente" href="/${sig.id}/">Siguiente clase: «${esc(
 <p id="avance-texto">Todavía no empezaste.</p>
 <p id="repaso-texto" class="nota"></p>
 <a class="boton principal" id="ir-practicar" href="#practicar">Ir a practicar</a>
+<div id="recordar" class="recordar" hidden><p>Tu progreso está solo en este navegador. Conviene guardar una copia.</p><button class="boton" id="recordar-si" type="button">Descargar copia</button><button class="enlace" id="recordar-no" type="button">Ahora no</button></div>
 <details class="respaldo"><summary>Copia de tu progreso${icon('abajo')}</summary><div>
 <p class="nota">El progreso queda solo en este navegador. Descargá una copia para pasarlo a otro equipo o por si se borra.</p>
 <button class="boton" id="exportar" type="button">Descargar copia</button>

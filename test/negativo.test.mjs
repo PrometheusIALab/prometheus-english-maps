@@ -41,4 +41,29 @@ test('una clase que contradice el sonido de otra palabra', () => sabotage('src/c
 test('una palabra que suena distinto en dos clases', () => sabotage('src/clases/A1-03.js', (b) => String(b).replace(' hungry:jángri', ' hungry:júngri'), /hungry.*otra clase dice/));
 test('una palabra sin pronunciación', () => sabotage('src/clases/A1-02.js', (b) => String(b).replace(' tired:táierd', ''), /sin pronunciación: tired/));
 
+// Estos corren sin compilar: cambian una clase en memoria.
+const { default: BUENA } = await import('../src/clases/A1-16.js');
+const { comprobarClase, comprobarRamas } = await import('../tools/clases.mjs');
+const rota = (fn, espera) => { const c = structuredClone(BUENA); fn(c); assert.throws(() => comprobarClase(c), espera); };
+test('una clase con un nombre que el progreso no acepta, o con datos que romperían la pantalla', () => {
+  comprobarClase(structuredClone(BUENA));
+  const de = (c, tipo) => c.ejercicios.find((e) => e.tipo === tipo);
+  rota((c) => { c.id = 'A1-1'; }, /ID de la clase/);
+  rota((c) => { c.ejercicios[0].id = 'f100'; }, /f100/);
+  rota((c) => { c.escribir[0].id = 'texto1'; }, /texto1/);
+  rota((c) => { c.ramas[0].punto = 'forma2'; }, /forma2/);
+  rota((c) => { c.dialogo.lineas[0][3] = 'otra'; }, /diálogo.*otra/);
+  rota((c) => { c.ejercicios[1].es = c.ejercicios[0].es; }, /consigna repetida/);
+  rota((c) => { de(c, 'escribir').q = 'Sin espacio.'; }, /espacio ___/);
+  rota((c) => { const e = de(c, 'ordenar'); e.ok = ['Stop now.']; }, /tres palabras/);
+  rota((c) => { de(c, 'elegir').tipo = 'otro'; }, /tipo desconocido/);
+});
+test('una rama publicada que desaparece, o una nueva sin anotar', () => {
+  const publicadas = { 'A1-16': BUENA.ramas.map((r) => r.punto) };
+  comprobarRamas([BUENA], publicadas);
+  assert.throws(() => comprobarRamas([BUENA], { 'A1-16': [...publicadas['A1-16'], 'vieja'] }), /falta la rama publicada «vieja»/);
+  assert.throws(() => comprobarRamas([BUENA], { 'A1-16': publicadas['A1-16'].slice(1) }), /anotá la rama/);
+  assert.throws(() => comprobarRamas([], publicadas), /publicada y falta/);
+});
+
 test('la copia sin sabotaje sí compila', () => { const r = run(); assert.equal(r.status, 0, r.stderr); });
