@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.17.0 · 27/12/2026 · Clase de palabras para preguntar
+
+- Clase de *what, who, where, when, why, how* en `/A1-15/`: seis ramas y 36 ejercicios, con *how many* y *how much*.
+
 ## 0.16.0 · 27/12/2026 · Descarga por clase y portada por niveles
 
 - La app baja solo la base; cada clase se guarda al abrirla y ya no se descargan todas al entrar.

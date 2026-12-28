@@ -1,5 +1,22 @@
 # Bitácora
 
+## 27/12/2026 · Clase de palabras para preguntar (v0.17.0) · Claude Code
+
+**Clase:** `src/clases/A1-15.js`, sobre el mapa A1-15. Ramas: `que`, `donde`, `porque`, `como`, `cuanto`, `orden`.
+
+**Decisiones**
+- La rama `orden` parte de la pregunta de sí o no, que ya se enseñó en las clases anteriores, y le agrega la palabra adelante.
+- *Who* como sujeto (*Who works here?*, sin *do*) no se enseña ni se pregunta: el mapa no lo trae.
+- Errores de escritura comunes de *because* se marcan «casi» y dejan corregir.
+
+**Peso:** la descarga inicial sigue igual (201 KB sin comprimir): la clase nueva no entra en ella.
+
+**Comprobado antes de publicar:** las cuatro suites completas (40, 11, 29 y 2); los 36 ejercicios respondidos bien y mal a 320 px; pantallas a 390 px.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
+**Sigue:** A1-16, adjetivos.
+
 ## 27/12/2026 · Descarga por clase y portada por niveles (v0.16.0) · Claude Code
 
 **Pedido de Edu:** la app crece con cada clase y puede resultar pesada para el usuario. Aprobó cuatro cambios: bajar solo lo que se usa, no repetir descargas, un botón para guardar el nivel y una portada más liviana.
