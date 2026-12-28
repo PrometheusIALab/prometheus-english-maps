@@ -2,6 +2,7 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildPractica } from '../build.mjs';
@@ -54,12 +55,13 @@ test('al publicar una versión nueva se baja solo lo que cambió y no se pierde 
   const dir = await mkdtemp(join(tmpdir(), 'pem-ver-'));
   await cp(out, dir, { recursive: true });
   const sw = await readFile(join(dir, 'sw.js'), 'utf8');
-  // Así guardaba la v0.15.0: todas las clases en una sola caché y sin huellas.
+  const huella = (t) => createHash('sha256').update(t).digest('hex').slice(0, 12);
+  // Así guardaba la v0.15.0: todas las clases en una sola caché.
   const viejas = [...Object.keys(JSON.parse(sw.match(/const BASE = (.*);/)[1])), ...CLASES.flatMap(({ id }) => Object.keys(JSON.parse(sw.match(/const APARTE = (.*);/)[1])[id]))];
   await writeFile(join(dir, 'sw.js'), `self.addEventListener('install', (e) => e.waitUntil(caches.open('pem-app-vieja').then((c) => c.addAll(${J(viejas)})).then(() => self.skipWaiting()))); self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));`);
   const s = await serve({ dir }), p = await chrome.page();
-  const actualizar = async (texto) => {
-    const antes = await p.evaluate('caches.keys()');
+  const actualizar = async (texto, vieja) => {
+    const antes = vieja ? [vieja] : await p.evaluate('caches.keys()');
     await writeFile(join(dir, 'sw.js'), texto);
     s.pedidos.length = 0;
     await p.evaluate(`navigator.serviceWorker.getRegistration().then((r) => r.update())`);
@@ -74,9 +76,18 @@ test('al publicar una versión nueva se baja solo lo que cambió y no se pierde 
     for (const { id } of CLASES) assert.ok(await p.evaluate(`caches.match('/${id}/').then(Boolean)`), id);
     // Una versión en la que cambia una sola clase.
     const html = await readFile(join(dir, 'A1-05/index.html'), 'utf8'), h = sw.match(/"\/A1-05\/":"([0-9a-f]+)"/)[1];
-    await writeFile(join(dir, 'A1-05/index.html'), html.replace('</main>', '<!-- nueva --></main>'));
-    const nueva = sw.replace(h, 'cambiada0000').replace(/'pem-app-' \+ "\w+"/, `'pem-app-' + "otra"`);
-    assert.deepEqual(await actualizar(nueva), ['/A1-05/']);
+    const cambiada = html.replace('</main>', '<!-- nueva --></main>');
+    const nueva = sw.replace(h, huella(cambiada)).replace(/'pem-app-' \+ "\w+"/, `'pem-app-' + "otra"`);
+    // Publicación a medio llegar: el service worker ya es el nuevo y la página todavía es la vieja. No se instala ni toca lo guardado.
+    const antes = (await p.evaluate('caches.keys()'))[0];
+    await writeFile(join(dir, 'sw.js'), nueva);
+    await p.evaluate(`navigator.serviceWorker.getRegistration().then((r) => r.update()).then((r) => new Promise((ok) => { const w = r.installing; if (!w || w.state === 'redundant') ok(); else w.onstatechange = () => w.state === 'redundant' && ok(); }))`);
+    assert.ok(await p.evaluate(`caches.has(${J(antes)})`));
+    assert.doesNotMatch(await p.evaluate(`caches.match('/A1-05/').then((r) => r.text())`), /<!-- nueva -->/);
+    assert.equal(await p.evaluate(`caches.open('pem-app-otra').then((c) => c.match('/A1-05/')).then(Boolean)`), false);
+    // En la visita siguiente ya llegó todo.
+    await writeFile(join(dir, 'A1-05/index.html'), cambiada);
+    assert.deepEqual(await actualizar(nueva, antes), ['/A1-05/']);
     assert.match(await p.evaluate(`caches.match('/A1-05/').then((r) => r.text())`), /<!-- nueva -->/);
     assert.equal((await ficheros(p)).filter((u) => /^\/A1-/.test(u)).length, CLASES.length);
     // Y si no hay clases guardadas, no aparece ninguna.

@@ -5,29 +5,28 @@ const SHEETS = 'pem-laminas-v1';
 const BASE = __BASE__;
 const APARTE = __APARTE__;
 const HUELLAS = Object.assign({}, BASE, ...Object.values(APARTE));
-const INDICE = '/_indice'; // las huellas de esa versión, guardadas junto a sus archivos
+const huella = async (r) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', await r.clone().arrayBuffer()))].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 12);
 
-/** Deja los archivos en la caché de esta versión: copia de una versión anterior lo que no cambió y descarga solo el resto. */
+/**
+ * Deja los archivos en la caché de esta versión: copia de una versión anterior lo que no cambió y descarga solo el resto.
+ * Todo se compara con su huella. Mientras Cloudflare reparte una versión nueva puede llegar un archivo de la vieja: en ese caso no se guarda nada y se reintenta en otra visita.
+ */
 async function traer(urls, previas = []) {
   const destino = await caches.open(APP);
   await Promise.all(urls.map(async (u) => {
     if (await destino.match(u)) return;
-    for (const { cache, huellas } of previas) {
-      // Un nombre con versión no cambia de contenido; para los demás hay que comparar la huella.
-      const igual = huellas[u] === HUELLAS[u] || /\.[0-9a-f]{8}\.(js|css)$/.test(u);
-      const copia = igual && await cache.match(u);
-      if (copia) return destino.put(u, copia);
+    for (const { cache } of previas) {
+      const copia = await cache.match(u);
+      if (copia && await huella(copia) === HUELLAS[u]) return destino.put(u, copia);
     }
     // Sin la caché HTTP: así este pedido y el de la página, que puede ser del mismo archivo, no se esperan entre sí.
     const r = await fetch(u, { cache: 'no-store' });
     if (!r.ok) throw new Error(`${r.status} ${u}`);
+    if (await huella(r) !== HUELLAS[u]) throw new Error(`otra versión de ${u}`);
     await destino.put(u, r);
   }));
 }
-const anteriores = async () => Promise.all((await caches.keys()).filter((k) => k.startsWith('pem-app-') && k !== APP).map(async (nombre) => {
-  const cache = await caches.open(nombre);
-  return { nombre, cache, huellas: await (await cache.match(INDICE))?.json() ?? {} };
-}));
+const anteriores = async () => Promise.all((await caches.keys()).filter((k) => k.startsWith('pem-app-') && k !== APP).map(async (nombre) => ({ nombre, cache: await caches.open(nombre) })));
 /** La página va última: es lo que marca la clase como guardada. */
 async function guardarAparte(ids, previas) {
   await Promise.all(ids.map(async (id) => {
@@ -47,7 +46,6 @@ self.addEventListener('install', (e) => {
     const previas = await anteriores();
     await traer(Object.keys(BASE), previas);
     await guardarAparte(await guardadasEn(previas), previas);
-    await (await caches.open(APP)).put(INDICE, new Response(JSON.stringify(HUELLAS)));
     await self.skipWaiting();
   })());
 });

@@ -230,4 +230,6 @@ raiz.classList.toggle('empezada', M.leer(almacen) === null || !!estado());
 refrescar();
 if (!M.leer(almacen)) avisar(DANADO);
 raiz.dataset.lista = 'si';
-guardarClases([id]).catch(() => { /* sin copia para usar sin internet, la clase funciona igual */ });
+const copiar = () => guardarClases([id]).catch(() => { /* sin copia para usar sin internet, la clase funciona igual */ });
+copiar();
+navigator.serviceWorker?.addEventListener('controllerchange', copiar); // recién publicada, la versión anterior no puede guardar la clase nueva

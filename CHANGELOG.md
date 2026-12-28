@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.18.0 · 27/12/2026 · Clase de adjetivos y guardado seguro
+
+- Clase de adjetivos en `/A1-16/`: seis ramas y 36 ejercicios.
+- La app compara la huella de cada archivo antes de guardarlo: si Cloudflare todavía entrega uno de la versión anterior, no lo guarda y reintenta en la visita siguiente.
+
 ## 0.17.0 · 27/12/2026 · Clase de palabras para preguntar
 
 - Clase de *what, who, where, when, why, how* en `/A1-15/`: seis ramas y 36 ejercicios, con *how many* y *how much*.

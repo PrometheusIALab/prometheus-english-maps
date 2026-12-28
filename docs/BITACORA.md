@@ -1,5 +1,23 @@
 # Bitácora
 
+## 27/12/2026 · Clase de adjetivos y guardado seguro (v0.18.0) · Claude Code
+
+**Problema:** al publicar la v0.17.0, Cloudflare entregó durante unos minutos archivos nuevos y viejos mezclados. El service worker anotaba la huella esperada sin mirar el contenido: podía guardar una página vieja como si fuera la nueva y no volver a bajarla hasta que cambiara otra vez.
+
+**Arreglo (`src/sw.js`):** `traer` calcula la huella de cada archivo, bajado o copiado de una versión anterior, y solo guarda el que coincide. Si uno no coincide, la versión nueva no se instala, la anterior sigue funcionando y el navegador reintenta en otra visita. Una copia vieja que haya quedado de antes también se reemplaza. Ya no hace falta `/_indice`. `src/clase.js` vuelve a pedir el guardado cuando cambia el service worker, porque el anterior no conoce una clase recién publicada.
+
+**Prueba nueva:** `test/guardado.test.mjs` publica el service worker nuevo con una página todavía vieja: no se instala ni toca lo guardado; cuando llega la página, se actualiza bajando solo esa.
+
+**Clase:** `src/clases/A1-16.js`, sobre el mapa A1-16. Ramas: `antes`, `plural`, `ser`, `muy`, `contrario`, `hambre`. Los contrarios que se preguntan están todos en la teoría de la rama.
+
+**Comprobado antes de publicar:** las cuatro suites completas (40, 11, 30 y 2); los 36 ejercicios respondidos bien y mal a 320 px; pantallas a 390 px.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
+**Al publicar:** esperar a que varias lecturas seguidas coincidan con `dist-practica/` antes de verificar; una sola no alcanza.
+
+**Sigue:** A1-17.
+
 ## 27/12/2026 · Clase de palabras para preguntar (v0.17.0) · Claude Code
 
 **Clase:** `src/clases/A1-15.js`, sobre el mapa A1-15. Ramas: `que`, `donde`, `porque`, `como`, `cuanto`, `orden`.
