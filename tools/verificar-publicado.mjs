@@ -59,6 +59,7 @@ try {
   assert.match(await guiada(mal), /Todavía no/);
   assert.match(await guiada(bien), /Bien/);
   assert.ok(JSON.parse(await page.evaluate(`localStorage.getItem('pem:practica:v1')`)).clases[id].ramas[rama]);
+  await page.until(`caches.match('/${id}/').then(Boolean)`, 20000); // se guarda sola al abrirla
   }
   assert.deepEqual(page.errors, []);
   await page.until(`navigator.serviceWorker.controller`);

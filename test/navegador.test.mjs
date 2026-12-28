@@ -78,7 +78,7 @@ test('sin desborde, con botones cómodos y texto legible en 320, 360, 390, 768 y
     await page.size(w, h);
     for (const [name, u] of [['inicio', '/'], ['ficha', '/fichas/B1-04/'], ['ficha-larga', '/fichas/C1-05/'], ['creditos', '/creditos/'], ['temas', app.url + '/'], ...clases.map((c) => [`practica-${c.id}`, `${app.url}/${c.id}/`]), ['practica-creditos', app.url + '/creditos/'], ['practica-sin-conexion', app.url + '/sin-conexion/']]) {
       await page.goto(new URL(u, server.url).href);
-      await page.evaluate(`document.querySelectorAll('.rama details').forEach((d) => { d.open = true; })`); // cerradas esconden un desborde
+      await page.evaluate(`document.querySelectorAll('.rama details, .nivel-clases').forEach((d) => { d.open = true; })`); // cerradas esconden un desborde
       await page.until(`document.fonts.status === 'loaded'`);
       const r = await page.evaluate(`(() => {
         const vis = (e) => e.getClientRects().length;
@@ -97,6 +97,7 @@ test('contraste de texto WCAG AA en la biblioteca y la ficha', async () => {
   await page.size(390, 844);
   for (const u of ['/', '/fichas/B2-04/', '/creditos/', app.url + '/', ...clases.map((c) => `${app.url}/${c.id}/`)]) {
     await page.goto(new URL(u, server.url).href);
+    await page.evaluate(`document.querySelectorAll('.nivel-clases').forEach((d) => { d.open = true; })`);
     const bad = await page.evaluate(`(() => {
       const rgb = (c) => (c.match(/[\\d.]+/g) || []).map(Number);
       const lum = (c) => { const [r, g, b] = c.map((v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };

@@ -16,7 +16,9 @@ export async function serve({ dir = join(dirname(fileURLToPath(import.meta.url))
     if (!/^\s/.test(line)) rules.push({ test: new RegExp('^' + line.trim().replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace('*', '.*') + '$'), set: [] });
     else rules.at(-1).set.push(line.trim());
   }
+  const pedidos = []; // qué se descargó, para las pruebas
   const server = createServer(async (req, res) => {
+    pedidos.push(req.url);
     let path;
     try { path = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end(); return; }
     const file = normalize(join(dir, path.endsWith('/') ? path + 'index.html' : path));
@@ -32,7 +34,7 @@ export async function serve({ dir = join(dirname(fileURLToPath(import.meta.url))
     res.end(req.method === 'HEAD' ? undefined : body);
   });
   await new Promise((ok, no) => server.once('error', no).listen(port, host, ok));
-  return { url: `http://${host === '0.0.0.0' ? 'localhost' : host}:${server.address().port}`, close: () => { server.closeAllConnections(); return new Promise((r) => server.close(r)); } };
+  return { pedidos, url: `http://${host === '0.0.0.0' ? 'localhost' : host}:${server.address().port}`, close: () => { server.closeAllConnections(); return new Promise((r) => server.close(r)); } };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

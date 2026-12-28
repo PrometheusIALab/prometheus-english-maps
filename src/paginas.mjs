@@ -134,10 +134,17 @@ export const temasPage = (clases) => layout({
 <h1>English Maps Trainer</h1>
 <p>Practicá inglés tema por tema: teoría en español, ejemplos con pronunciación y ejercicios que te explican cada error. Gratis y sin registro.</p>
 </div>
-<h2 class="temas-nivel"><b class="codigo A1">A1</b> Para empezar</h2>
+<section class="seguir" aria-labelledby="t-seguir"><h2 id="t-seguir">Empezá por acá</h2>
+<a class="actual ${clases[0].id.slice(0, 2)}" href="/${clases[0].id}/"><strong>${esc(clases[0].titulo)}</strong><span class="detalle">${esc(clases[0].bajada)}</span><span class="estado">Sin empezar</span>${icon('seguir')}</a></section>
+<section aria-labelledby="t-niveles"><h2 id="t-niveles">Todas las clases</h2>
+${Object.entries(LEVELS).map(([l, v]) => [l, v, clases.filter((c) => c.id.startsWith(l))]).filter(([, , suyas]) => suyas.length).map(([l, v, suyas]) => `<details class="nivel-clases ${l}" id="${l}">
+<summary><b class="codigo">${l}</b><span class="nivel-nombre"><b>${l === 'A1' ? 'Para empezar' : v.name}</b><small>${suyas.length} ${suyas.length === 1 ? 'clase' : 'clases'}</small></span>${icon('abajo')}</summary>
 <ol class="temas">
-${clases.map((c) => `<li><a class="tema A1" href="/${c.id}/" data-practica="${c.id}" data-ramas="${c.ramas.length}"><strong>${esc(c.titulo)}</strong><span class="detalle">${esc(c.bajada)}</span><span class="estado">Sin empezar</span>${icon('seguir')}</a></li>`).join('\n')}
-</ol>`,
+${suyas.map((c) => `<li><a class="tema" href="/${c.id}/" data-practica="${c.id}" data-ramas="${c.ramas.length}" data-bajada="${esc(c.bajada)}"><strong>${esc(c.titulo)}</strong><span class="marcas"><span class="estado">Sin empezar</span><span class="guardada" hidden>${icon('guardar')}Guardada</span></span>${icon('seguir')}</a></li>`).join('\n')}
+</ol>
+<div class="guardar-nivel" hidden><button class="boton" type="button">${icon('guardar')}<span>Guardar este nivel</span></button><p class="nota" role="status"></p></div>
+</details>`).join('\n')}
+${(() => { const faltan = Object.keys(LEVELS).filter((l) => !clases.some((c) => c.id.startsWith(l))); return faltan.length ? `<p class="nota faltan">Todavía no hay clases de ${faltan.length > 1 ? `${faltan.slice(0, -1).join(', ')} ni ${faltan.at(-1)}` : faltan[0]}.</p>` : ''; })()}</section>`,
 });
 
 const sonido = (c, en) => (/\p{L}/u.test(en) ? `<small lang="es">${esc(pronunciar(c, en).texto)}</small>` : ''); // «100 %» no lleva
@@ -159,7 +166,7 @@ ${r.error ? `<p class="trampa"><span>No se dice <s lang="en">${esc(r.error[0])}<
 export const clasePage = (c, sig) => layout({
   page: 'clase', practica: true, level: c.id.slice(0, 2), title: `${c.titulo} · English Maps Trainer`, script: '/clase.js',
   description: `Aprendé y practicá ${c.titulo.toLowerCase()} con teoría en español, ejemplos y ejercicios con corrección.`,
-  body: `<a class="volver" href="/">${icon('volver')}Todos los temas</a>
+  body: `<a class="volver" href="/#${c.id.slice(0, 2)}">${icon('volver')}Todas las clases</a>
 <div class="clase" data-clase="${c.id}" data-datos="/clase-${c.id}.js">
 <div class="titulo"><h1>${esc(c.titulo)}</h1><p>${esc(c.bajada)}</p></div>
 <div class="clase-cuerpo">
@@ -219,17 +226,17 @@ export const notFoundPage = () => layout({
 
 export const practicaCreditsPage = () => layout({
   page: 'texto', practica: true, title: 'Créditos · English Maps Trainer', description: 'Créditos de los mapas en que se basan las clases.',
-  body: `<a class="volver" href="/">${icon('volver')}Todos los temas</a>
+  body: `<a class="volver" href="/">${icon('volver')}Todas las clases</a>
 <div class="prosa"><h1>Créditos</h1>
 <p>Las clases son una adaptación de los mapas <a href="${REPO}">English all levels · Mario’s English Maps</a>, de Óscar R. Garrucho (oskarko), <a href="${CC}">CC BY 4.0</a>.</p></div>`,
 });
 
 export const practicaOfflinePage = () => layout({
   page: 'texto', practica: true, title: 'Sin conexión · English Maps Trainer', description: 'No hay conexión y esta página no está guardada.',
-  body: `<div class="prosa"><h1>No hay conexión</h1><p>Esta página no está guardada en tu dispositivo. Los temas que ya están en la portada funcionan sin internet.</p><p><a class="boton principal" href="/">Ver los temas</a></p></div>`,
+  body: `<div class="prosa"><h1>No hay conexión</h1><p>Esta clase no está guardada en tu dispositivo. Conectate y volvé a intentarlo.</p><p>Sin internet podés usar las que dicen «Guardada»: las que ya abriste y las que guardaste con su nivel.</p><p><a class="boton principal" href="/">Ver las clases</a></p></div>`,
 });
 
 export const practicaNotFoundPage = () => layout({
   page: 'texto', practica: true, title: 'Página no encontrada · English Maps Trainer', description: 'Esta dirección no existe.',
-  body: `<div class="prosa"><h1>Esta página no existe</h1><p>Puede que el enlace esté incompleto. Todos los temas están en la portada.</p><p><a class="boton principal" href="/">Ver los temas</a></p></div>`,
+  body: `<div class="prosa"><h1>Esta página no existe</h1><p>Puede que el enlace esté incompleto. Todas las clases están en la portada.</p><p><a class="boton principal" href="/">Ver las clases</a></p></div>`,
 });

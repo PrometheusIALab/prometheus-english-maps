@@ -1,5 +1,33 @@
 # Bitácora
 
+## 27/12/2026 · Descarga por clase y portada por niveles (v0.16.0) · Claude Code
+
+**Pedido de Edu:** la app crece con cada clase y puede resultar pesada para el usuario. Aprobó cuatro cambios: bajar solo lo que se usa, no repetir descargas, un botón para guardar el nivel y una portada más liviana.
+
+**Cómo funciona ahora**
+- `src/sw.js`: `BASE` (portada, código, letra y logos) se guarda siempre. `APARTE` trae cada clase, que se guarda al abrirla o con el botón. Las dos listas llevan la huella del contenido de cada archivo.
+- Al publicar una versión, el service worker copia de la caché anterior lo que tiene la misma huella y descarga el resto. Las clases guardadas pasan a la versión nueva. Las huellas de cada versión quedan en `/_indice`, dentro de su caché.
+- Quien ya usaba la app conserva todas las clases que tenía guardadas.
+- `src/sin-red.js` (nuevo): la página le pide al service worker que guarde clases y consulta cuáles hay.
+- `src/temas.js`: la tarjeta de arriba propone primero lo que toca repasar, después lo empezado y al final la próxima clase. «Volver» desde una clase abre su nivel (`/#A1`).
+- `build.mjs`: `aparte` define qué queda fuera de la caché inicial. Los mapas usan el mismo service worker, sin nada en `aparte`.
+
+**Cambio para el alumno:** sin internet abren las clases que ya abrió o guardó, no todas. Las demás muestran un aviso.
+
+**Decisiones**
+- La portada muestra solo niveles que tienen clases, y una línea dice cuáles faltan. Al sumar la primera clase de A2, su nivel aparece solo; hay que agregar su ruta (`/A2-*`) en `src/_headers-practica`, y `test/sitio.test.mjs` falla si falta.
+- No se ofrece borrar clases guardadas: pesan unos 11 KB cada una.
+
+**Peso:** la descarga inicial de la app es de 200 KB sin comprimir (antes 721) y ya no crece con las clases. La prueba exige menos de 200 KB comprimidos.
+
+**Comprobado antes de publicar:** 40 pruebas de Node, 11 de `navegador`, 28 de `practica` y 2 de `guardado` (archivo nuevo). Este último simula el paso desde la v0.15.0, una versión en la que cambia una sola clase y el uso sin internet con el servidor apagado. Pantallas a 390 y 1280 px.
+
+**Lentitud observada:** durante las pruebas, algunas páginas tardaron varios segundos y una llegó a 19,8. Se midió contra la v0.15.0 con el equipo al 80 % de procesador (Google Drive de fondo): las dos versiones tuvieron demoras parecidas, al dibujar la página, y el service worker respondió en 0 a 2 ms. El caso de 19,8 no se repitió ni quedó explicado. Por precaución, el guardado pide los archivos con `no-store`, para no competir con la página por la caché HTTP. Conviene correr las suites de a una si el equipo está cargado.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
+**Sigue:** A1-15, palabras para preguntar.
+
 ## 27/12/2026 · Clase de *present continuous* (v0.15.0) · Claude Code
 
 **Clase:** `src/clases/A1-14.js`, sobre el mapa A1-14. Ramas: `forma`, `ing`, `no`, `pregunta`, `que`, `ahora`.

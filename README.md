@@ -9,7 +9,7 @@ Este repositorio publica dos sitios independientes, cada uno en su Worker de Clo
 | Mapas: biblioteca de láminas en PDF | https://english-maps.prometheusialab.com | `dist/` | `wrangler.json` |
 | English Maps Trainer: clases con ejercicios (*to be*, *have got*, *present simple*, *do / does*, *always / never*, plurales, *a / an / the*, *this / that*, posesivos, *there is / are*, *can*, preposiciones de lugar, *present continuous*) | https://english-maps-trainer.prometheusialab.com | `dist-practica/` | `wrangler.practica.json` |
 
-`npm run build` genera los dos. No se enlazan entre sí; se juntan en la ficha de Academy. Versión v0.15.0.
+`npm run build` genera los dos. No se enlazan entre sí; se juntan en la ficha de Academy. Versión v0.16.0.
 
 Por dentro, la app conserva el nombre corto `practica` (carpetas, configuración y el Worker `prometheus-practica-ingles`): la conexión con Cloudflare depende de esos nombres.
 

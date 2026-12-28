@@ -306,18 +306,26 @@ test('sin desborde en preguntas y respuestas a 320, 390, 768 y 1280 px', async (
 
 test('ningún error de consola ni de CSP', () => assert.deepEqual(page.errors, []));
 
-test('sin conexión, la práctica abre completa y guarda aunque nunca se haya visitado', async () => {
-  await page.goto(server.url + '/');
-  await page.evaluate(`localStorage.clear()`);
-  await page.until(`navigator.serviceWorker.controller`);
-  // Una lámina guardada con la versión anterior pedía /app.js, sin versión en el nombre.
-  const url = server.url;
-  await server.close();
-  await page.send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
-  await page.goto(url + URL_CLASE);
-  await page.until(`document.querySelector('[data-lista]')`);
-  await tocar('#tanda button', 'practicar todo');
-  await responder(true);
-  assert.equal(Object.keys((await guardado()).clases['A1-02'].puntos).length, 1);
-  for (const f of ['/app.js', '/app.css', '/app.00000000.js']) assert.equal(await page.evaluate(`fetch(${J(f)}).then((r) => r.ok)`), true, f);
+test('la portada propone por dónde seguir: primero el repaso, después lo empezado y al final lo nuevo', async () => {
+  await page.size(390, 844);
+  const todas = (c) => Object.fromEntries(c.ramas.map((r) => [r.punto, '2026-12-01']));
+  const portada = async (clases) => {
+    await page.goto(server.url + '/creditos/');
+    await page.evaluate(`localStorage.clear(); localStorage.setItem('pem:practica:v1', ${J(J({ v: 1, clases }))})`);
+    await page.goto(server.url + '/');
+    return page.evaluate(`[document.querySelector('.seguir').hidden, document.querySelector('#t-seguir').textContent, document.querySelector('.actual').pathname, document.querySelector('.actual .estado').textContent]`);
+  };
+  const [a, b, c] = CLASES, vista = (x) => ({ ramas: todas(x), puntos: {}, textos: {} });
+  assert.deepEqual(await portada({}), [false, 'Empezá por acá', `/${a.id}/`, 'Sin empezar']);
+  assert.equal(await page.evaluate(`document.querySelector('.nivel-clases').open`), false);
+  await foto('portada-390');
+  assert.deepEqual(await portada({ [a.id]: vista(a) }), [false, 'Seguí con esta clase', `/${b.id}/`, 'Sin empezar']);
+  assert.match(await texto('.nivel-nombre small'), /clases, 1 completa$/);
+  const media = { ramas: { [c.ramas[0].punto]: '2026-12-01' }, puntos: {}, textos: {} };
+  assert.deepEqual(await portada({ [a.id]: vista(a), [c.id]: media }), [false, 'Seguí con esta clase', `/${c.id}/`, '1 de 6 ramas vistas']);
+  assert.deepEqual(await portada({ ...JSON.parse(NUEVE).clases, [c.id]: media }), [false, 'Hoy toca repasar', `/${a.id}/`, '1 rama para repasar hoy']);
+  assert.equal((await portada(Object.fromEntries(CLASES.map((x) => [x.id, vista(x)]))))[0], true);
+  await page.goto(server.url + `/${b.id}/`);
+  await tocar('.volver');
+  await page.until(`location.hash === '#A1' && document.querySelector('#A1')?.open`);
 });

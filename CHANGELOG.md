@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.16.0 · 27/12/2026 · Descarga por clase y portada por niveles
+
+- La app baja solo la base; cada clase se guarda al abrirla y ya no se descargan todas al entrar.
+- Al publicar una versión se descarga solo lo que cambió, y las clases guardadas se conservan.
+- Botón «Guardar este nivel» para usar todas sus clases sin internet, y marca «Guardada» en cada clase.
+- Portada nueva: una tarjeta propone por dónde seguir y las clases quedan dentro de su nivel, cerrado al entrar.
+
 ## 0.15.0 · 27/12/2026 · Clase de *present continuous*
 
 - Clase de *present continuous* en `/A1-14/`: seis ramas y 36 ejercicios, con la diferencia entre *I work* e *I’m working*.

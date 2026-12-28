@@ -1,4 +1,5 @@
 import * as M from './motor.js';
+import { guardarClases } from './sin-red.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const raiz = $('[data-clase]'), id = raiz.dataset.clase;
@@ -229,3 +230,4 @@ raiz.classList.toggle('empezada', M.leer(almacen) === null || !!estado());
 refrescar();
 if (!M.leer(almacen)) avisar(DANADO);
 raiz.dataset.lista = 'si';
+guardarClases([id]).catch(() => { /* sin copia para usar sin internet, la clase funciona igual */ });

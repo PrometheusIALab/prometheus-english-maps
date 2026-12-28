@@ -13,7 +13,7 @@ const src = (root, f) => readFile(join(root, 'src', f), 'utf8');
 export const unirGuion = (t) => t.replace(/(?<=[\s>«(])-(?=[a-z]{1,3}(?![\w-]))/g, '-\u2060');
 
 /** Escribe un sitio completo: código con versión en el nombre, páginas, recursos y service worker. */
-async function escribir({ root, out, codigo, paginas, cabeceras, manifiesto, inicial, copiar = [] }) {
+async function escribir({ root, out, codigo, paginas, cabeceras, manifiesto, inicial, aparte = {}, copiar = [] }) {
   // El nombre de cada archivo lleva su versión: una página nueva nunca usa el código viejo que quedó en la caché.
   const nombres = new Map(), listos = [];
   const versionar = (texto) => texto.replace(/(["'])\.?(\/[\w-]+\.(?:js|css))\1/g, (todo, c, ruta) => (nombres.has(ruta) ? c + nombres.get(ruta) + c : todo));
@@ -34,18 +34,23 @@ async function escribir({ root, out, codigo, paginas, cabeceras, manifiesto, ini
     await cp(join(root, f), join(out, f));
   }
 
-  const shell = [...inicial, '/creditos/', '/sin-conexion/', ...nombres.values(), '/manifest.webmanifest',
+  // Lo de «aparte» (las clases) no entra en la caché inicial: se guarda cuando la persona lo abre o lo pide.
+  const grupos = Object.fromEntries(Object.entries(aparte).map(([id, urls]) => [id, urls.map((u) => nombres.get(u) || u)]));
+  const separados = new Set(Object.values(grupos).flat());
+  const shell = [...inicial, '/creditos/', '/sin-conexion/', ...[...nombres.values()].filter((n) => !separados.has(n)), '/manifest.webmanifest',
     ...(await readdir(join(out, 'assets'))).filter((f) => /\.woff2$|^(logo|prometheus)/.test(f)).map((f) => `/assets/${f}`)];
-  const hash = createHash('sha256');
-  const sw = await src(root, 'sw.js');
-  hash.update(sw);
+  const huella = (t) => createHash('sha256').update(t).digest('hex').slice(0, 12);
   let shellBytes = 0;
-  for (const u of shell) {
+  const huellas = async (urls, contar) => Object.fromEntries(await Promise.all(urls.map(async (u) => {
     const b = await readFile(join(out, u.endsWith('/') ? u + 'index.html' : u));
-    shellBytes += b.length; hash.update(u).update(b);
-  }
-  const done = sw.replace("'__VERSION__'", JSON.stringify(hash.digest('hex').slice(0, 12))).replace('__SHELL__', JSON.stringify(shell));
-  if (/__(VERSION|SHELL)__/.test(done)) throw new Error('No se completó el service worker');
+    if (contar) shellBytes += b.length;
+    return [u, huella(b)];
+  })));
+  const base = JSON.stringify(await huellas(shell, true));
+  const clases = JSON.stringify(Object.fromEntries(await Promise.all(Object.entries(grupos).map(async ([id, urls]) => [id, await huellas(urls)]))));
+  const sw = await src(root, 'sw.js');
+  const done = sw.replace("'__VERSION__'", JSON.stringify(huella(sw + base + clases))).replace('__BASE__', base).replace('__APARTE__', clases);
+  if (/__(VERSION|BASE|APARTE)__/.test(done)) throw new Error('No se completó el service worker');
   await put('sw.js', done);
 
   let files = 0;
@@ -55,7 +60,7 @@ async function escribir({ root, out, codigo, paginas, cabeceras, manifiesto, ini
     const p = join(e.parentPath, e.name);
     if ((await stat(p)).size >= MAX_ASSET) throw new Error(`${p} supera el límite de 25 MiB`);
   }
-  return { nombres, shell, shellBytes, files };
+  return { nombres, shell, grupos, shellBytes, files };
 }
 
 const COMUN = [['/app.js', 'app.js'], ['/app.css', 'app.css']];
@@ -80,8 +85,9 @@ export async function buildPractica({ root = here, out = join(here, 'dist-practi
   for (const f of (await readdir(join(root, 'src/clases'))).sort()) clases.push(comprobarClase((await import(pathToFileURL(join(root, 'src/clases', f)).href)).default));
   comprobarPronunciacion(clases);
   const r = await escribir({
-    root, out, cabeceras: '_headers-practica', manifiesto: 'practica.webmanifest', inicial: ['/', ...clases.map((c) => `/${c.id}/`)],
-    codigo: [['/motor.js', 'motor.js'], ...clases.map((c) => [`/clase-${c.id}.js`, `clases/${c.id}.js`]), ['/clase.js', 'clase.js'], ['/temas.js', 'temas.js'], ['/mudanza.js', 'mudanza.js'], ...COMUN],
+    root, out, cabeceras: '_headers-practica', manifiesto: 'practica.webmanifest', inicial: ['/'],
+    aparte: Object.fromEntries(clases.map((c) => [c.id, [`/clase-${c.id}.js`, `/${c.id}/`]])),
+    codigo: [['/motor.js', 'motor.js'], ['/sin-red.js', 'sin-red.js'], ...clases.map((c) => [`/clase-${c.id}.js`, `clases/${c.id}.js`]), ['/clase.js', 'clase.js'], ['/temas.js', 'temas.js'], ['/mudanza.js', 'mudanza.js'], ...COMUN],
     paginas: [['index.html', P.temasPage(clases)], ...clases.map((c, i) => [`${c.id}/index.html`, unirGuion(P.clasePage(c, clases[i + 1]))]),
       ['creditos/index.html', P.practicaCreditsPage()], ['sin-conexion/index.html', P.practicaOfflinePage()], ['404.html', P.practicaNotFoundPage()]],
   });

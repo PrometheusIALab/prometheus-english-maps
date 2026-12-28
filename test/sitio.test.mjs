@@ -60,9 +60,9 @@ test('Créditos cumple lo que exige CC BY 4.0 (autor, obra, licencia y aviso de 
 test('la caché inicial no incluye PDF ni vistas previas y pesa menos de 400 KB', async () => {
   assert.ok(!site.shell.some((u) => /pdf|previews|fichas/.test(u)), site.shell.join());
   assert.ok(site.shellBytes < 400 * 1024, String(site.shellBytes));
-  // La app suma clases: lo que importa es lo que viaja, ya comprimido.
+  // En la app no entran las clases: este número no crece al sumar más. Se mide lo que viaja, ya comprimido.
   const viaja = (await Promise.all(app.shell.map(async (u) => gzipSync(await readFile(join(outP, u.endsWith('/') ? u + 'index.html' : u))).length))).reduce((a, b) => a + b);
-  assert.ok(viaja < 400 * 1024, String(viaja));
+  assert.ok(viaja < 200 * 1024, String(viaja));
 });
 
 test('sin scripts en línea, estilos en línea ni recursos de terceros', async () => {
@@ -75,10 +75,11 @@ test('sin scripts en línea, estilos en línea ni recursos de terceros', async (
   assert.doesNotMatch(code, /https?:\/\//);
 });
 
-test('cada archivo de código lleva su versión en el nombre y la práctica entra completa en la caché inicial', async () => {
-  for (const s of [site, app]) for (const [, n] of s.nombres) { assert.match(n, /\.[0-9a-f]{8}\.(js|css)$/); assert.ok(s.shell.includes(n), n); }
-  for (const p of await todas()) assert.doesNotMatch(await readFile(p, 'utf8'), /"\/(?:app|clase|temas|mudanza|motor|clase-[\w-]+)\.(?:js|css)"/, p);
-  for (const c of app.clases) assert.ok(app.shell.includes(`/${c.id}/`));
+test('cada archivo de código lleva su versión en el nombre y las clases quedan fuera de la caché inicial', async () => {
+  for (const s of [site, app]) for (const [, n] of s.nombres) { assert.match(n, /\.[0-9a-f]{8}\.(js|css)$/); assert.equal(s.shell.includes(n), !/^\/clase-/.test(n), n); }
+  for (const p of await todas()) assert.doesNotMatch(await readFile(p, 'utf8'), /"\/(?:app|clase|temas|mudanza|motor|sin-red|clase-[\w-]+)\.(?:js|css)"/, p);
+  for (const c of app.clases) { assert.ok(!app.shell.includes(`/${c.id}/`)); assert.deepEqual(app.grupos[c.id], [app.nombres.get(`/clase-${c.id}.js`), `/${c.id}/`]); }
+  assert.deepEqual(site.grupos, {});
 });
 
 test('los mapas y la app son dos sitios: ninguno enlaza al otro, salvo la página de mudanza', async () => {
