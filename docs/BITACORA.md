@@ -1,5 +1,16 @@
 # Bitácora
 
+## 27/12/2026 · Pausa del proyecto · Claude Code
+
+Edu pausa el proyecto. Queda publicada la v0.21.0, con 16 clases (A1-02 a A1-17), todo en `main` y sin otras ramas.
+
+**Para retomar:** clase A1-18, describir personas, la última del nivel A1. La receta está en `docs/HACER-UNA-CLASE.md`; se sumaron dos ayudas, `tools/llenar-pronunciacion.mjs` y `tools/responder-clase.mjs`.
+
+**Pendiente, sin urgencia**
+- Publicidad: la caja está lista y apagada. Falta que Edu elija la red.
+- Puntos menores de la auditoría: proteger `main`, fijar las acciones de GitHub por SHA, `SECURITY.md` y `AGENTS.md`.
+- Probar en celular físico, Safari, Firefox y lector de pantalla.
+
 ## 27/12/2026 · Clase de números y hora (v0.21.0) · Claude Code
 
 **Clase:** `src/clases/A1-17.js`, sobre el mapa A1-17. Ramas: `numeros`, `letras`, `ordinales`, `fecha`, `hora`, `cuarto`.

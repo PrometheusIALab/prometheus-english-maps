@@ -83,7 +83,7 @@ Una red de anuncios (por ejemplo, AdSense) todavía no está conectada. Hace fal
 | `src/motor.js` | Reglas de corrección, repaso, progreso y respaldo, sin pantalla. |
 | `tools/` | Verificación de procedencia, control de clases, freno de publicación, verificador del sitio y Chrome para pruebas. |
 | `test/` | Pruebas. |
-| `docs/` | [Encargo](docs/ENCARGO-FASE-1.md) y [bitácora](docs/BITACORA.md) para continuar. |
+| `docs/` | [Encargo](docs/ENCARGO-FASE-1.md) y [bitácora](docs/BITACORA.md) para continuar, y [cómo hacer una clase](docs/HACER-UNA-CLASE.md). |
 
 ---
 ### **PrometheusIALab**
