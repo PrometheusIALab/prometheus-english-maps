@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.21.0 · 27/12/2026 · Clase de números y hora
+
+- Clase de números, fechas y la hora en `/A1-17/`: seis ramas y 36 ejercicios.
+- Donde hay que escribir un número con palabras, la cifra correcta avisa y no cuenta como error.
+
 ## 0.20.0 · 27/12/2026 · Arreglos de la auditoría
 
 - Si las pruebas de navegador fallan, Cloudflare no publica.

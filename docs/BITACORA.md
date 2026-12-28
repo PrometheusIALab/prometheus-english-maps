@@ -1,5 +1,24 @@
 # Bitácora
 
+## 27/12/2026 · Clase de números y hora (v0.21.0) · Claude Code
+
+**Clase:** `src/clases/A1-17.js`, sobre el mapa A1-17. Ramas: `numeros`, `letras`, `ordinales`, `fecha`, `hora`, `cuarto`.
+
+**Decisiones**
+- Primera clase que usa `letras: true` (n2, n5, l2, l5): «12» da «casi» y pide escribirlo.
+- Otras formas correctas de la hora (*eight thirty*, 8:30, *quarter after*) son «casi», con su explicación.
+- En `frase` los números van con letras: la pronunciación se arma por palabra y no lee cifras.
+- La tabla de meses lleva el español abreviado porque completa no entraba a 320 px.
+- Ningún texto para escribir pide el cumpleaños ni la dirección de la persona.
+
+**Comprobado antes de publicar:** 51 pruebas de Node y 48 en Chrome; los 36 ejercicios respondidos bien y mal a 320 px; pantallas a 320 y 390 px.
+
+**Sin explicar:** con todas las suites a la vez, una prueba de la A1-02 no llegó a cargar `clase-A1-02.js`. Repetida, pasó, y 100 aperturas seguidas no fallaron. Conviene no correr más de dos suites de Chrome juntas.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
+**Sigue:** A1-18, describir personas (la última del nivel A1).
+
 ## 27/12/2026 · Siete arreglos de la auditoría (v0.20.0) · Claude Code
 
 **Origen:** auditoría de la v0.19.0 con la skill *Auditing Repositories* v0.2.3 (MatiDegli/engineering-skills), usada sin instalarla. Edu pidió arreglar los siete puntos principales antes de seguir con las clases.

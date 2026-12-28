@@ -151,3 +151,10 @@ test('la copia se recuerda desde las 30 respuestas y cada 30 días', () => {
   a.setItem(M.CLAVE_COPIA, 'roto'); assert.equal(M.tocaCopia(a, '2026-12-27'), true);
   assert.equal(M.tocaCopia(caja({ [M.CLAVE]: '{' }), '2026-12-27'), false);
 });
+test('números y hora: pide letras, acepta la hora con cifras sueltas y avisa ante otra forma correcta', async () => {
+  const { default: H } = await import('../src/clases/A1-17.js');
+  const g = (id, t) => M.corregir(H.ejercicios.find((e) => e.id === id), t);
+  for (const [id, t] of [['h2', 'half past 8'], ['c5', 'a quarter past 4'], ['l5', 'forty-five years old'], ['h5', 'it is']]) assert.equal(g(id, t).r, 'bien', `${id}: ${t}`);
+  for (const [id, t] of [['n2', '12'], ['l5', '45'], ['l5', 'forty five'], ['o2', '3rd'], ['h2', '8:30'], ['h2', 'eight thirty'], ['c5', '4:15'], ['c2', 'till']]) assert.equal(g(id, t).r, 'casi', `${id}: ${t}`);
+  for (const [id, t] of [['n5', 'thirty'], ['c2', 'past'], ['h2', 'eight and half'], ['h5', 'its']]) { assert.equal(g(id, t).r, 'mal', `${id}: ${t}`); assert.ok(g(id, t).texto, id); }
+});

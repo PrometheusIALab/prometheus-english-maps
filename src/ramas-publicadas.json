@@ -13,5 +13,6 @@
   "A1-13": ["caja", "lado", "frente", "altura", "donde", "en"],
   "A1-14": ["forma", "ing", "no", "pregunta", "que", "ahora"],
   "A1-15": ["que", "donde", "porque", "como", "cuanto", "orden"],
-  "A1-16": ["antes", "plural", "ser", "muy", "contrario", "hambre"]
+  "A1-16": ["antes", "plural", "ser", "muy", "contrario", "hambre"],
+  "A1-17": ["numeros", "letras", "ordinales", "fecha", "hora", "cuarto"]
 }
