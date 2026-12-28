@@ -9,7 +9,7 @@ Este repositorio publica dos sitios independientes, cada uno en su Worker de Clo
 | Mapas: biblioteca de láminas en PDF | https://english-maps.prometheusialab.com | `dist/` | `wrangler.json` |
 | English Maps Trainer: clases con ejercicios (*to be*, *have got*, *present simple*, *do / does*, *always / never*, plurales, *a / an / the*, *this / that*, posesivos, *there is / are*, *can*, preposiciones de lugar, *present continuous*, palabras para preguntar, adjetivos) | https://english-maps-trainer.prometheusialab.com | `dist-practica/` | `wrangler.practica.json` |
 
-`npm run build` genera los dos. No se enlazan entre sí; se juntan en la ficha de Academy. Versión v0.18.0.
+`npm run build` genera los dos. No se enlazan entre sí; se juntan en la ficha de Academy. Versión v0.19.0.
 
 Por dentro, la app conserva el nombre corto `practica` (carpetas, configuración y el Worker `prometheus-practica-ingles`): la conexión con Cloudflare depende de esos nombres.
 
@@ -47,6 +47,14 @@ npm run verificar      # comprueba los dos sitios en línea
 ```
 
 Cloudflare no usa el `build.command` de `wrangler.json`, por eso el comando está cargado en su panel. Ese ajuste sirve para publicar a mano con `npx wrangler deploy`.
+
+## Publicidad de la app
+
+English Maps Trainer tiene una caja de publicidad en la portada y otra en cada clase, entre el diálogo y la práctica. Está **apagada**: no se ve ni ocupa lugar. Los mapas no la tienen.
+
+Se maneja en `src/publicidad.json`. Para mostrar un anuncio propio o de un auspiciante: completar `titulo`, `texto`, `boton` y `enlace` (con https), poner `"activa": true` y publicar. Quien tiene la app instalada lo recibe al abrirla con internet, y después lo ve también sin conexión. Si falta un dato, el build se detiene.
+
+Una red de anuncios (por ejemplo, AdSense) todavía no está conectada. Hace falta elegirla, revisar sus condiciones para una app con contenido educativo y menores, sumar política de privacidad y consentimiento, y abrirle paso en `src/_headers-practica`. Sus anuncios necesitan internet.
 
 ## Estructura
 

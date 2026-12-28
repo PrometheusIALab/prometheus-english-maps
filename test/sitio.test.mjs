@@ -68,7 +68,7 @@ test('la caché inicial no incluye PDF ni vistas previas y pesa menos de 400 KB'
 test('sin scripts en línea, estilos en línea ni recursos de terceros', async () => {
   for (const p of await todas()) {
     const html = await readFile(p, 'utf8');
-    assert.doesNotMatch(html, /<script(?![^>]*src="\/(?:app|clase|temas|mudanza)\.[0-9a-f]{8}\.js")|style="|\son\w+="|<iframe/, p);
+    assert.doesNotMatch(html, /<script(?![^>]*src="\/(?:app|clase|temas|mudanza|publicidad)\.[0-9a-f]{8}\.js")|style="|\son\w+="|<iframe/, p);
     assert.doesNotMatch(html, /<(?:script|img|link(?! rel="canonical"))[^>]*(?:src|href)="(?:https?:)?\/\//, p);
   }
   const code = (await Promise.all([[out, site], [outP, app]].flatMap(([d, s]) => [...s.nombres.values(), '/sw.js'].map((f) => readFile(join(d, f), 'utf8'))))).join('\n').replaceAll('http://www.w3.org/2000/svg', '');
@@ -77,9 +77,19 @@ test('sin scripts en línea, estilos en línea ni recursos de terceros', async (
 
 test('cada archivo de código lleva su versión en el nombre y las clases quedan fuera de la caché inicial', async () => {
   for (const s of [site, app]) for (const [, n] of s.nombres) { assert.match(n, /\.[0-9a-f]{8}\.(js|css)$/); assert.equal(s.shell.includes(n), !/^\/clase-/.test(n), n); }
-  for (const p of await todas()) assert.doesNotMatch(await readFile(p, 'utf8'), /"\/(?:app|clase|temas|mudanza|motor|sin-red|clase-[\w-]+)\.(?:js|css)"/, p);
+  for (const p of await todas()) assert.doesNotMatch(await readFile(p, 'utf8'), /"\/(?:app|clase|temas|mudanza|motor|sin-red|publicidad|clase-[\w-]+)\.(?:js|css)"/, p);
   for (const c of app.clases) { assert.ok(!app.shell.includes(`/${c.id}/`)); assert.deepEqual(app.grupos[c.id], [app.nombres.get(`/clase-${c.id}.js`), `/${c.id}/`]); }
   assert.deepEqual(site.grupos, {});
+});
+
+test('la caja de publicidad está solo en la portada y las clases de la app, y se publica apagada', async () => {
+  for (const p of await pages()) assert.doesNotMatch(await readFile(p, 'utf8'), /publicidad/i, p);
+  for (const p of await pages(outP)) {
+    const n = (await readFile(p, 'utf8')).match(/<aside class="publicidad"[^>]* hidden>/g)?.length ?? 0;
+    assert.equal(n, /creditos|sin-conexion|404/.test(p) ? 0 : 1, p);
+  }
+  assert.equal(JSON.parse(await readFile(join(outP, 'publicidad.json'), 'utf8')).activa, false);
+  assert.ok(app.shell.includes('/publicidad.json'));
 });
 
 test('los mapas y la app son dos sitios: ninguno enlaza al otro, salvo la página de mudanza', async () => {

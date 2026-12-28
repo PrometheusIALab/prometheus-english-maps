@@ -63,6 +63,14 @@ async function escribir({ root, out, codigo, paginas, cabeceras, manifiesto, ini
   return { nombres, shell, grupos, shellBytes, files };
 }
 
+/** La publicidad de la app: apagada, o encendida con un anuncio completo. */
+export function comprobarPublicidad({ activa, anuncio }) {
+  if (typeof activa !== 'boolean') throw new Error('publicidad.json: «activa» tiene que ser true o false');
+  if (!activa) return;
+  for (const k of ['titulo', 'texto', 'boton', 'enlace']) if (!anuncio?.[k]?.trim?.()) throw new Error(`publicidad.json: falta «${k}»`);
+  if (!/^https:\/\/[^\s/]+/.test(anuncio.enlace)) throw new Error('publicidad.json: el enlace tiene que empezar con https://');
+}
+
 const COMUN = [['/app.js', 'app.js'], ['/app.css', 'app.css']];
 
 /** Biblioteca de láminas: english-maps.prometheusialab.com */
@@ -80,15 +88,17 @@ export async function build({ root = here, out = join(here, 'dist') } = {}) {
 }
 
 /** English Maps Trainer: english-maps-trainer.prometheusialab.com */
-export async function buildPractica({ root = here, out = join(here, 'dist-practica') } = {}) {
+export async function buildPractica({ root = here, out = join(here, 'dist-practica'), publicidad } = {}) {
+  publicidad ??= JSON.parse(await src(root, 'publicidad.json'));
+  comprobarPublicidad(publicidad);
   const clases = [];
   for (const f of (await readdir(join(root, 'src/clases'))).sort()) clases.push(comprobarClase((await import(pathToFileURL(join(root, 'src/clases', f)).href)).default));
   comprobarPronunciacion(clases);
   const r = await escribir({
-    root, out, cabeceras: '_headers-practica', manifiesto: 'practica.webmanifest', inicial: ['/'],
+    root, out, cabeceras: '_headers-practica', manifiesto: 'practica.webmanifest', inicial: ['/', '/publicidad.json'],
     aparte: Object.fromEntries(clases.map((c) => [c.id, [`/clase-${c.id}.js`, `/${c.id}/`]])),
-    codigo: [['/motor.js', 'motor.js'], ['/sin-red.js', 'sin-red.js'], ...clases.map((c) => [`/clase-${c.id}.js`, `clases/${c.id}.js`]), ['/clase.js', 'clase.js'], ['/temas.js', 'temas.js'], ['/mudanza.js', 'mudanza.js'], ...COMUN],
-    paginas: [['index.html', P.temasPage(clases)], ...clases.map((c, i) => [`${c.id}/index.html`, unirGuion(P.clasePage(c, clases[i + 1]))]),
+    codigo: [['/motor.js', 'motor.js'], ['/sin-red.js', 'sin-red.js'], ['/publicidad.js', 'publicidad.js'], ...clases.map((c) => [`/clase-${c.id}.js`, `clases/${c.id}.js`]), ['/clase.js', 'clase.js'], ['/temas.js', 'temas.js'], ['/mudanza.js', 'mudanza.js'], ...COMUN],
+    paginas: [['publicidad.json', JSON.stringify(publicidad)], ['index.html', P.temasPage(clases)], ...clases.map((c, i) => [`${c.id}/index.html`, unirGuion(P.clasePage(c, clases[i + 1]))]),
       ['creditos/index.html', P.practicaCreditsPage()], ['sin-conexion/index.html', P.practicaOfflinePage()], ['404.html', P.practicaNotFoundPage()]],
   });
   return { clases, ...r };

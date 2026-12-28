@@ -1,11 +1,11 @@
 {
   "name": "prometheus-english-maps",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test test/catalogo.test.mjs test/sitio.test.mjs test/negativo.test.mjs test/motor.test.mjs",
-    "test:browser": "node --test test/navegador.test.mjs test/practica.test.mjs test/guardado.test.mjs",
+    "test:browser": "node --test test/navegador.test.mjs test/practica.test.mjs test/guardado.test.mjs test/publicidad.test.mjs",
     "build": "npm test && node build.mjs",
     "start": "node serve.mjs",
     "start:practica": "node serve.mjs --practica 4174",

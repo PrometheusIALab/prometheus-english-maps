@@ -50,7 +50,7 @@ const layout = ({ title, description, body, page, level = '', script = '', pract
 <link rel="icon" href="/assets/prometheus-isotipo-128.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="stylesheet" href="/app.css">
-${practica ? `<link rel="canonical" href="${PRACTICA}">\n<script type="module" src="/mudanza.js"></script>\n` : ''}<script type="module" src="/app.js"></script>${script && `\n<script type="module" src="${script}"></script>`}
+${practica ? `<link rel="canonical" href="${PRACTICA}">\n<script type="module" src="/mudanza.js"></script>\n` : ''}<script type="module" src="/app.js"></script>${script && `\n<script type="module" src="${script}"></script>`}${body.includes('class="publicidad"') ? '\n<script type="module" src="/publicidad.js"></script>' : ''}
 </head>
 <body data-page="${page}"${level ? ` class="${level}"` : ''}>
 <a class="skip" href="#contenido">Ir al contenido</a>
@@ -127,6 +127,9 @@ export const mapPage = (m, prev, next) => layout({
    Es otro sitio, con dirección propia (dist-practica/). Los mapas no la enlazan ni ella a los mapas. */
 export const PRACTICA = 'https://english-maps-trainer.prometheusialab.com/';
 
+/** Apagada hasta que se decida monetizar: ver publicidad.json. Solo en la app; los mapas no llevan publicidad. */
+const publicidad = `<aside class="publicidad" aria-label="Publicidad" hidden><p class="publicidad-rotulo">Publicidad</p><strong></strong><p class="publicidad-texto"></p><a class="boton" target="_blank" rel="sponsored noopener"></a></aside>`;
+
 export const temasPage = (clases) => layout({
   page: 'temas', practica: true, script: '/temas.js', title: 'English Maps Trainer · Practicá inglés con ejercicios',
   description: 'Clases de gramática inglesa con teoría en español, ejemplos con pronunciación y ejercicios con corrección.',
@@ -144,7 +147,8 @@ ${suyas.map((c) => `<li><a class="tema" href="/${c.id}/" data-practica="${c.id}"
 </ol>
 <div class="guardar-nivel" hidden><button class="boton" type="button">${icon('guardar')}<span>Guardar este nivel</span></button><p class="nota" role="status"></p></div>
 </details>`).join('\n')}
-${(() => { const faltan = Object.keys(LEVELS).filter((l) => !clases.some((c) => c.id.startsWith(l))); return faltan.length ? `<p class="nota faltan">Todavía no hay clases de ${faltan.length > 1 ? `${faltan.slice(0, -1).join(', ')} ni ${faltan.at(-1)}` : faltan[0]}.</p>` : ''; })()}</section>`,
+${(() => { const faltan = Object.keys(LEVELS).filter((l) => !clases.some((c) => c.id.startsWith(l))); return faltan.length ? `<p class="nota faltan">Todavía no hay clases de ${faltan.length > 1 ? `${faltan.slice(0, -1).join(', ')} ni ${faltan.at(-1)}` : faltan[0]}.</p>` : ''; })()}</section>
+${publicidad}`,
 });
 
 const sonido = (c, en) => (/\p{L}/u.test(en) ? `<small lang="es">${esc(pronunciar(c, en).texto)}</small>` : ''); // «100 %» no lleva
@@ -179,6 +183,7 @@ ${c.ramas.map((r, i) => rama(c, r, i)).join('\n')}
 </ol></section>
 <section aria-labelledby="t-junto"><h2 id="t-junto">${esc(c.dialogo.titulo)}</h2><p class="guia">${esc(c.dialogo.texto)} Debajo de cada frase está la rama que usa.</p>
 <ol class="dialogo">${c.dialogo.lineas.map(([quien, en, es, p]) => `<li><b class="quien">${esc(quien)}</b>${ingles(c, en, es)}<span class="usa">${esc(c.ramas.find((r) => r.punto === p).titulo)}</span></li>`).join('')}</ol></section>
+${publicidad}
 <section aria-labelledby="t-practicar" id="practicar"><h2 id="t-practicar" tabindex="-1">Practicá</h2>
 <noscript><p>Para practicar hace falta activar JavaScript en el navegador.</p></noscript>
 <div id="tanda"></div></section>

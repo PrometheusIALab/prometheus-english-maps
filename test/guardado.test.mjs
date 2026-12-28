@@ -15,6 +15,7 @@ let out, chrome;
 before(async () => { out = await mkdtemp(join(tmpdir(), 'pem-gua-')); await buildPractica({ out }); chrome = await launch(); if (shots) await mkdir(shots, { recursive: true }); });
 after(async () => { await chrome?.close(); await rm(out, { recursive: true, force: true }); });
 
+const VERSIONES = `caches.keys().then((k) => k.filter((n) => n.startsWith('pem-app-')))`; // sin contar la caché de láminas
 const ficheros = (p) => p.evaluate(`caches.keys().then(async (ks) => (await Promise.all(ks.map(async (k) => (await (await caches.open(k)).keys()).map((r) => new URL(r.url).pathname)))).flat())`);
 
 test('se guarda solo la clase que se abre; el botón guarda el nivel; sin internet abre lo guardado y avisa del resto', async () => {
@@ -61,16 +62,16 @@ test('al publicar una versión nueva se baja solo lo que cambió y no se pierde 
   await writeFile(join(dir, 'sw.js'), `self.addEventListener('install', (e) => e.waitUntil(caches.open('pem-app-vieja').then((c) => c.addAll(${J(viejas)})).then(() => self.skipWaiting()))); self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));`);
   const s = await serve({ dir }), p = await chrome.page();
   const actualizar = async (texto, vieja) => {
-    const antes = vieja ? [vieja] : await p.evaluate('caches.keys()');
+    const antes = vieja ? [vieja] : await p.evaluate(VERSIONES);
     await writeFile(join(dir, 'sw.js'), texto);
     s.pedidos.length = 0;
     await p.evaluate(`navigator.serviceWorker.getRegistration().then((r) => r.update())`);
-    await p.until(`caches.keys().then((k) => k.length === 1 && k[0] !== ${J(antes[0])})`);
+    await p.until(`${VERSIONES}.then((k) => k.length === 1 && k[0] !== ${J(antes[0])})`);
     return [...new Set(s.pedidos)].filter((u) => u !== '/sw.js').sort();
   };
   try {
     await p.goto(s.url + '/creditos/');
-    await p.until(`navigator.serviceWorker.controller && caches.keys().then((k) => k.length === 1)`);
+    await p.until(`navigator.serviceWorker.controller && ${VERSIONES}.then((k) => k.length === 1)`);
     const migrado = await actualizar(sw);
     assert.ok(!migrado.some((u) => /\.[0-9a-f]{8}\./.test(u)), migrado.join());
     for (const { id } of CLASES) assert.ok(await p.evaluate(`caches.match('/${id}/').then(Boolean)`), id);
@@ -79,7 +80,7 @@ test('al publicar una versión nueva se baja solo lo que cambió y no se pierde 
     const cambiada = html.replace('</main>', '<!-- nueva --></main>');
     const nueva = sw.replace(h, huella(cambiada)).replace(/'pem-app-' \+ "\w+"/, `'pem-app-' + "otra"`);
     // Publicación a medio llegar: el service worker ya es el nuevo y la página todavía es la vieja. No se instala ni toca lo guardado.
-    const antes = (await p.evaluate('caches.keys()'))[0];
+    const antes = (await p.evaluate(VERSIONES))[0];
     await writeFile(join(dir, 'sw.js'), nueva);
     await p.evaluate(`navigator.serviceWorker.getRegistration().then((r) => r.update()).then((r) => new Promise((ok) => { const w = r.installing; if (!w || w.state === 'redundant') ok(); else w.onstatechange = () => w.state === 'redundant' && ok(); }))`);
     assert.ok(await p.evaluate(`caches.has(${J(antes)})`));

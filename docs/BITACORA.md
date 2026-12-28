@@ -1,5 +1,23 @@
 # Bitácora
 
+## 27/12/2026 · Caja de publicidad, apagada (v0.19.0) · Claude Code
+
+**Pedido de Edu:** los mapas son gratuitos y sin publicidad; la app de práctica se va a monetizar con publicidad, tanto en línea como descargada. Dejar una caja inactiva hasta ese momento.
+
+**Cómo funciona:** `src/publicidad.json` es el interruptor (`activa: false`). `src/publicidad.js` lo lee y, si está encendido, completa y muestra la caja que ya está escondida en la portada y en cada clase (entre el diálogo y la práctica, lejos de los botones de respuesta). El JSON entra en la caché inicial: el anuncio propio se ve sin internet. Como no cambia el HTML, encender o cambiar el anuncio no obliga a bajar de nuevo las clases guardadas.
+
+**Decisiones**
+- Apagada no muestra un hueco ni un cartel: la persona no la nota.
+- Va rotulada «Publicidad»; los textos se escriben como texto, nunca como HTML; el enlace exige https y lleva `rel="sponsored"`.
+- No se conectó ninguna red de anuncios ni rastreador, y la CSP sigue igual. Una red necesita internet, política de privacidad, consentimiento y una decisión de Edu sobre menores: sin anuncios personalizados para ellos.
+- Los mapas no llevan caja: lo comprueba `test/sitio.test.mjs`.
+
+**Comprobado antes de publicar:** suites completas (41 Node, 11 navegador, 30 práctica, 2 guardado, 2 publicidad). La nueva, `test/publicidad.test.mjs`, prueba la caja apagada, encendida a 320, 390 y 1280 px, el paso de una a otra con la app ya guardada y sin internet.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
+**Sigue:** clase A1-17, números y hora. Conectar una red solo cuando Edu lo decida.
+
 ## 27/12/2026 · Clase de adjetivos y guardado seguro (v0.18.0) · Claude Code
 
 **Problema:** al publicar la v0.17.0, Cloudflare entregó durante unos minutos archivos nuevos y viejos mezclados. El service worker anotaba la huella esperada sin mirar el contenido: podía guardar una página vieja como si fuera la nueva y no volver a bajarla hasta que cambiara otra vez.

@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.19.0 · 27/12/2026 · Caja de publicidad, apagada
+
+- English Maps Trainer tiene lista una caja de publicidad en la portada y en cada clase. Está apagada: no se ve ni ocupa lugar.
+- Se enciende en `src/publicidad.json`. El anuncio propio funciona también con la app instalada y sin internet.
+
 ## 0.18.0 · 27/12/2026 · Clase de adjetivos y guardado seguro
 
 - Clase de adjetivos en `/A1-16/`: seis ramas y 36 ejercicios.
