@@ -40,5 +40,6 @@
   "B1-07": ["que", "estructura", "orden", "negpreg", "unless", "ifwhen"],
   "B1-08": ["que", "estructura", "were", "consejo", "negpreg", "cual"],
   "B1-09": ["who", "which", "that", "where", "whose", "quitar"],
-  "B1-10": ["que", "afirmativa", "negativa", "pregunta", "ahora", "beused"]
+  "B1-10": ["que", "afirmativa", "negativa", "pregunta", "ahora", "beused"],
+  "B1-11": ["ing", "to", "prep", "sujeto", "like", "truco"]
 }

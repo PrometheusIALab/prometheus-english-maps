@@ -11,7 +11,7 @@ try{ for(const id of process.argv.slice(2)){ const C=(await import(`../src/clase
   await p.goto(s.url+`/${id}/`); await p.until(`document.querySelector('[data-lista]')`);
   for(let t=0;t<2;t++){ await p.evaluate(`[...document.querySelectorAll('#tanda button')].find(b=>/^Practicar (3|lo)/.test(b.textContent)&&!/lo que/.test(b.textContent)).click()`);
    for(let i=0;i<3;i++){ const es=await p.evaluate(`document.querySelector('.pregunta-tanda .pregunta span').textContent.replaceAll('\u2060','')`), e=C.ejercicios.find(x=>x.es===es); n++;
-    if(e.tipo==='elegir')await p.evaluate(`[...document.querySelectorAll('.pregunta-tanda input')].find(x=>(x.value===${J(e.ok[0])})===${bien}).click()`);
+    if(e.tipo==='elegir')await p.evaluate(`[...document.querySelectorAll('.pregunta-tanda input')].find(x=>(x.value.replaceAll('\u2060','')===${J(e.ok[0])})===${bien}).click()`);
     else if(e.tipo==='escribir')await p.evaluate(`document.querySelector('#respuesta').value=${J(bien?e.ok[0]:'zzz')}`);
     else {const q=e.ok[0].replace(/[.?]$/,'').split(' ');if(!bien)q.reverse();for(const x of q)await p.evaluate(`[...document.querySelectorAll('.fichas button')].find(b=>b.textContent===${J(x)}).click()`);}
     await p.evaluate(`document.querySelector('.pregunta-tanda [type=submit]').click()`);

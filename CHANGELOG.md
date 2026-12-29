@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.48.0 · 29/12/2026 · B1-11 gerundio o infinitivo
+
+Nueva clase B1-11: verbos con -ing (enjoy, finish, avoid…), verbos con to (want, decide, hope…), preposición y -ing, -ing como sujeto, like/love/hate y would like to.
+
 ## 0.47.0 · 29/12/2026 · B1-10 used to
 
 Nueva clase B1-10: used to (afirmativa, didn't use to, Did you use to…?), usually para el presente y la diferencia con be used to. La ayuda de pronunciación dice «iúst tu» cuando used va seguido de to.

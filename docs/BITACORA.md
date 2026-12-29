@@ -1,5 +1,17 @@
 # Bitácora
 
+## 29/12/2026 · B1-11 gerundio o infinitivo (v0.48.0) · Claude (sesión en la nube)
+
+Se sumó B1-11 (gerundio o infinitivo) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras.
+
+**Decisiones**
+- *To learn English takes time* se acepta: es correcto aunque formal; se explica que lo natural es *Learning*.
+- La «ayuda para recordar» (to mira adelante, -ing es la actividad) se presenta como ayuda y no como regla.
+
+**Herramienta:** `tools/responder-clase.mjs` ahora ignora el separador invisible que `build.mjs` pone en «-ing», porque no encontraba la opción correcta; la app ya comparaba bien.
+
+Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B1-12, voz pasiva, y con ella B1 queda completo.
+
 ## 29/12/2026 · B1-10 used to (v0.47.0) · Claude (sesión en la nube)
 
 Se sumó B1-10 (used to) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras.
