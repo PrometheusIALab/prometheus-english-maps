@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.57.0 · 29/12/2026 · B2-08 wish / if only
+
+Nueva clase B2-08: wish e if only para el presente (pasado simple) y el pasado (past perfect), quejas con would, was o were, y la diferencia con hope.
+
 ## 0.56.0 · 29/12/2026 · B2-07 modales de deducción
 
 Nueva clase B2-07: must, might, could y can't para deducir en presente, en pasado (must have) y en este momento (must be + -ing), negativas y de la pista a la conclusión.
