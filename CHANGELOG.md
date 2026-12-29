@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.62.0 · 29/12/2026 · C1-03 condicionales avanzados
+
+Nueva clase C1-03: condicionales mixtos (pasado → ahora y siempre → pasado), unless, otherwise, but for, provided that y as long as, supposing, what if, assuming, in case e in the event that.
+
 ## 0.61.0 · 29/12/2026 · C1-02 cleft sentences
 
 Nueva clase C1-02: cleft sentences para destacar información: it was… who/that, what… is, all, the thing, the reason, it wasn’t until… that, y cuándo usarlas.
