@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.61.0 · 29/12/2026 · C1-02 cleft sentences
+
+Nueva clase C1-02: cleft sentences para destacar información: it was… who/that, what… is, all, the thing, the reason, it wasn’t until… that, y cuándo usarlas.
+
 ## 0.60.0 · 29/12/2026 · C1-01 inversión
 
 Nueva clase C1-01, la primera de C1: inversión con never, rarely y seldom, hardly y no sooner, not only y only when, condicionales formales (had I known, should you need) y cuándo usarla.

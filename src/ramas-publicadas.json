@@ -53,5 +53,6 @@
   "B2-08": ["presente", "pasado", "quejas", "ifonly", "were", "hope"],
   "B2-09": ["que", "separa", "pronombre", "inseparable", "sinobjeto", "tres"],
   "B2-10": ["aunque", "despite", "however", "whereas", "therefore", "para"],
-  "C1-01": ["que", "adverbios", "sooner", "notonly", "condicional", "cuando"]
+  "C1-01": ["que", "adverbios", "sooner", "notonly", "condicional", "cuando"],
+  "C1-02": ["que", "itwas", "what", "all", "cuando", "until"]
 }

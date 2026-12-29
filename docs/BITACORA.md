@@ -1,5 +1,9 @@
 # Bitácora
 
+## 29/12/2026 · C1-02 cleft sentences (v0.61.0) · Claude (sesión en la nube)
+
+Se sumó C1-02 (cleft sentences) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue C1-03, condicionales avanzados.
+
 ## 29/12/2026 · C1-01 inversión (v0.60.0) · Claude (sesión en la nube)
 
 Se sumó C1-01 (inversión) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Es la primera clase de C1. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue C1-02, cleft sentences.
