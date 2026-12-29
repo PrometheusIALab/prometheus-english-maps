@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.40.0 · 29/12/2026 · B1-03 for / since
+
+Nueva clase B1-03: for y since con present perfect, How long…?, el error «I live here since…», negativas y la diferencia con ago.
+
 ## 0.39.0 · 29/12/2026 · B1-02 already, yet, just, still
 
 Nueva clase B1-02: already, yet (negativa y pregunta), just, still y los «ya» del español (not… any more).

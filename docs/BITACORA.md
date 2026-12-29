@@ -1,5 +1,9 @@
 # Bitácora
 
+## 29/12/2026 · B1-03 for / since (v0.40.0) · Claude (sesión en la nube)
+
+Se sumó B1-03 (for / since) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. La tabla for/since/ago se quitó porque mezclaba nombres de tiempos en español en columnas que llevan pronunciación. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B1-04, present perfect o pasado simple.
+
 ## 29/12/2026 · B1-02 already, yet, just, still (v0.39.0) · Claude (sesión en la nube)
 
 Se sumó B1-02 (already, yet, just, still) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. *Just* no se acepta como «ya»: significa «acabar de». Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B1-03, *for / since*.

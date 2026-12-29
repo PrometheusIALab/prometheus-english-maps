@@ -32,5 +32,6 @@
   "A2-13": ["objeto", "donde", "mine", "mymine", "whose", "suyo"],
   "A2-14": ["dinero", "precios", "cuanto", "pedir", "pagar", "caro"],
   "B1-01": ["forma", "experiencia", "never", "ever", "beengone", "participio"],
-  "B1-02": ["already", "yet", "pregunta", "just", "still", "ya"]
+  "B1-02": ["already", "yet", "pregunta", "just", "still", "ya"],
+  "B1-03": ["for", "since", "howlong", "presente", "negar", "ago"]
 }
