@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.56.0 · 29/12/2026 · B2-07 modales de deducción
+
+Nueva clase B2-07: must, might, could y can't para deducir en presente, en pasado (must have) y en este momento (must be + -ing), negativas y de la pista a la conclusión.
+
 ## 0.55.0 · 29/12/2026 · B2-06 present perfect continuous
 
 Nueva clase B2-06: present perfect continuous (have been + -ing) para «llevo una hora…», lo que se nota ahora, negar y preguntar, simple o continuo y verbos de estado.

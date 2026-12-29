@@ -1,5 +1,9 @@
 # Bitácora
 
+## 29/12/2026 · B2-07 modales de deducción (v0.56.0) · Claude (sesión en la nube)
+
+Se sumó B2-07 (modales de deducción) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Los porcentajes del mapa no se copiaron: se explica como opinión según las pistas, porque no son medidas exactas. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B2-08, wish / if only.
+
 ## 29/12/2026 · B2-06 present perfect continuous (v0.55.0) · Claude (sesión en la nube)
 
 Se sumó B2-06 (present perfect continuous) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B2-07, modales de deducción.
