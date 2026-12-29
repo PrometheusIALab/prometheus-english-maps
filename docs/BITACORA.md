@@ -1,5 +1,9 @@
 # Bitácora
 
+## 29/12/2026 · B1-07 primer condicional (v0.44.0) · Claude (sesión en la nube)
+
+Se sumó B1-07 (primer condicional) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B1-08, segundo condicional.
+
 ## 29/12/2026 · B1-06 formas de futuro (v0.43.0) · Claude (sesión en la nube)
 
 Se sumó B1-06 (formas de futuro) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. En los huecos con contracción, la opción incluye el sujeto (*I’ll*, *You’re going to*) para que la frase completa no quede con un espacio antes del apóstrofo. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B1-07, primer condicional.

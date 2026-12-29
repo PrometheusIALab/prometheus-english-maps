@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.44.0 · 29/12/2026 · B1-07 primer condicional
+
+Nueva clase B1-07: primer condicional (if + presente, will), orden y coma, negativas y preguntas, unless y la diferencia entre if y when.
+
 ## 0.43.0 · 29/12/2026 · B1-06 formas de futuro
 
 Nueva clase B1-06: will (decisión del momento, promesas, opiniones), going to (planes y lo que se ve venir), present continuous para citas, won't y preguntas.
