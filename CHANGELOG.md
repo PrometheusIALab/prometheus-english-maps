@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.59.0 · 29/12/2026 · B2-10 conectores: B2 completo
+
+Nueva clase B2-10: conectores de contraste (although, despite, however, whereas), resultado (therefore, so) y finalidad (to, in order to, so that). Con ella B2 queda completo (10 clases). Encabezados de caché listos para C1 y C2.
+
 ## 0.58.0 · 29/12/2026 · B2-09 phrasal verbs
 
 Nueva clase B2-09: phrasal verbs: qué son, separables, pronombre en el medio, inseparables, sin objeto, de tres palabras y sus equivalentes formales.

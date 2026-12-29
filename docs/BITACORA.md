@@ -1,5 +1,11 @@
 # Bitácora
 
+## 29/12/2026 · B2-10 conectores: B2 completo (v0.59.0) · Claude (sesión en la nube)
+
+Se sumó B2-10 (conectores) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras; B2 queda completo con 10 clases. También se agregaron los encabezados /C1-* y /C2-* en _headers-practica. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px.
+
+Prompt de continuidad: seguir con C1 (7 clases: C1-01 inversion, C1-02 cleft sentences, C1-03 advanced conditionals, C1-04 participle clauses, C1-05 future advanced, C1-06 past modals, C1-07 unreal past) y después C2 (5: subjunctive, ellipsis/substitution, hedging/emphasis, idioms, nominalisation), con el mismo formato y la misma rutina por clase (llenar-pronunciacion, comprobarClase, build, responder-clase con 72 respuestas, desborde de 320 a 768, npm test, commit y push a main). Revisar el contraste del color de nivel C1 y C2 en la prueba de accesibilidad; si falla, agregar --nivel-texto como se hizo con B2.
+
 ## 29/12/2026 · B2-09 phrasal verbs (v0.58.0) · Claude (sesión en la nube)
 
 Se sumó B2-09 (phrasal verbs) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B2-10, conectores, y con ella B2 queda completo.
