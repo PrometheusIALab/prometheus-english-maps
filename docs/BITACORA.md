@@ -1,5 +1,17 @@
 # Bitácora
 
+## 29/12/2026 · Superlativos: A2-06 (v0.29.0) · Claude (sesión en la nube)
+
+**Clase:** `src/clases/A2-06.js`, sobre el mapa A2-06. Ramas: `est`, `iest`, `most`, `irreg`, `inof`, `dos`.
+
+**Decisiones**
+- *The furthest* y *the farthest* valen las dos; *eldest* también, para la familia.
+- *In the year* no se marca como error grave: se explica que con un tiempo lo común es *of*.
+
+**Comprobado antes de publicar:** `npm test`, los 72 ejercicios bien y mal a 320 px y sin desborde de 320 a 768 px. Las suites de Chrome corren en GitHub antes de publicar.
+
+**Sigue:** A2-07, preposiciones de tiempo.
+
 ## 29/12/2026 · Arreglos de la agenda #55 (v0.28.0) · Claude (sesión en la nube)
 
 **Pedido de Edu:** «Sí, arreglalos», sobre los dos fallos que encontró Samuel (agenda #55).

@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.29.0 · 29/12/2026 · Superlativos
+
+- Clase de superlativos en `/A2-06/`: *-est*, *-iest*, *the most*, *the best / the worst / the furthest*, *in* u *of*, y cuándo va el comparativo. Seis ramas y 36 ejercicios.
+
 ## 0.28.0 · 29/12/2026 · Dos arreglos de la agenda #55
 
 - Si el navegador no deja leer el progreso guardado, la app ya no escribe encima: avisa y no lo toca. Lo mismo al traer el progreso de la dirección vieja y al crear la copia.
