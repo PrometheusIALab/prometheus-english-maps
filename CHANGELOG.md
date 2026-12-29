@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.65.0 · 29/12/2026 · C1-06 modales en pasado
+
+Nueva clase C1-06: should have para criticar y lamentar, needn’t have y didn’t need to, could have, may y might have, would have, y la forma correcta (nunca should of; must have es «seguro que»).
+
 ## 0.64.0 · 29/12/2026 · C1-05 futuro avanzado
 
 Nueva clase C1-05: future continuous, future perfect, future perfect continuous, about to, on the point of, due to, was going to y would, y presente después de by the time, when y until.
