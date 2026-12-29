@@ -1,5 +1,9 @@
 # Bitácora
 
+## 29/12/2026 · C1-04 participle clauses (v0.63.0) · Claude (sesión en la nube)
+
+Se sumó C1-04 (participle clauses) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue C1-05, futuro avanzado.
+
 ## 29/12/2026 · C1-03 condicionales avanzados (v0.62.0) · Claude (sesión en la nube)
 
 Se sumó C1-03 (condicionales avanzados) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue C1-04, participle clauses.

@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.63.0 · 29/12/2026 · C1-04 participle clauses
+
+Nueva clase C1-04: participle clauses con -ing (activa), participio (pasiva), having + participio, relativas reducidas y la regla del mismo sujeto.
+
 ## 0.62.0 · 29/12/2026 · C1-03 condicionales avanzados
 
 Nueva clase C1-03: condicionales mixtos (pasado → ahora y siempre → pasado), unless, otherwise, but for, provided that y as long as, supposing, what if, assuming, in case e in the event that.
