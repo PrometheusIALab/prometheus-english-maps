@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.25.0 · 29/12/2026 · Pasado irregular
+
+- Clase del pasado irregular en `/A2-03/`, por familias: los que no cambian, *-ought*, cambio de vocal, *-ew*, los que terminan en t o d, y *went, saw, ate, did, took*. Seis ramas y 36 ejercicios.
+
 ## 0.24.0 · 29/12/2026 · Pasado regular
 
 - Clase del pasado con *-ed* en `/A2-02/`: la regla general, los verbos que terminan en e, la y que pasa a i, la letra doble, cómo suena la -ed y *yesterday / last / ago*. Seis ramas y 36 ejercicios.
