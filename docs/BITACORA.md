@@ -1,5 +1,20 @@
 # Bitácora
 
+## 29/12/2026 · A2-14 de compras y el dinero, A2 completo (v0.37.0) · Claude (sesión en la nube)
+
+**Clase:** `src/clases/A2-14.js`, sobre el mapa A2-14. Ramas: `dinero`, `precios`, `cuanto`, `pedir`, `pagar`, `caro`. Con esta clase **A2 queda completo: 14 clases**.
+
+**Decisiones**
+- Los precios van en palabras en las frases en inglés (*three pounds fifty*), porque la ayuda de pronunciación solo lee letras y no muestra cifras.
+- Se suma el dólar a libra y euro, porque es la moneda que más va a ver quien practica desde Argentina.
+
+**Comprobado antes de publicar:** `npm test`, los 72 ejercicios bien y mal y sin desborde de 320 a 768 px.
+
+**Aviso de CI:** el run de 0f61d53 (v0.33.0) falló dos veces porque Chrome no arrancó en la máquina de GitHub, no por la clase; los commits siguientes pasaron y publicaron.
+
+**Prompt de continuidad**
+> Seguí con el nivel B1 de English Maps Trainer (repo PrometheusIALab/prometheus-english-maps, rama main). Leé `docs/HACER-UNA-CLASE.md` y esta bitácora. Empezá por B1-01 (`content/B1/B1-01-present-perfect-experiences.json`) y seguí hasta B1-12, una clase por versión, con el mismo formato de A1 y A2: 6 ramas, 36 ejercicios, diálogo, 3 escrituras y pronunciación (`node tools/llenar-pronunciacion.mjs ID "palabra:pron …"`). Antes de la primera clase B1, sumá el bloque `/B1-*` en `src/_headers-practica`, igual que `/A2-*`. Cada clase: agregarla a `src/ramas-publicadas.json`, `npm test`, `node tools/responder-clase.mjs ID` (tiene que dar «respuestas 72 []»), revisar a 320, 360, 390 y 768 px que nada desborde, bitácora con fecha, commit y push a main. Inglés correcto y verificable; no enseñar estructuras que todavía no se vieron. Después siguen B2 (10), C1 (7) y C2 (5).
+
 ## 29/12/2026 · A2-13 pronombres objeto y posesivos (v0.36.0) · Claude (sesión en la nube)
 
 Se sumó A2-13 (pronombres objeto y posesivos) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px.

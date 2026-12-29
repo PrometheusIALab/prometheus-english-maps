@@ -29,5 +29,6 @@
   "A2-10": ["siempre", "ahora", "pistas", "temporal", "hacer", "estado"],
   "A2-11": ["must", "haveto", "prohibido", "nohace", "pregunta", "pasado"],
   "A2-12": ["cual", "ly", "ily", "rebeldes", "lugar", "parece"],
-  "A2-13": ["objeto", "donde", "mine", "mymine", "whose", "suyo"]
+  "A2-13": ["objeto", "donde", "mine", "mymine", "whose", "suyo"],
+  "A2-14": ["dinero", "precios", "cuanto", "pedir", "pagar", "caro"]
 }

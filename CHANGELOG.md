@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.37.0 · 29/12/2026 · A2-14 de compras
+
+Nueva clase A2-14: dinero, cómo decir precios, How much is/are, I'd like, pagar by card / in cash y cheap/expensive. Con esta clase A2 está completo (14 clases).
+
 ## 0.36.0 · 29/12/2026 · A2-13 pronombres
 
 Nueva clase A2-13: me/him/us/them, dónde van, mine/yours/hers/ours/theirs, my o mine, whose y su/suyo según el dueño.
