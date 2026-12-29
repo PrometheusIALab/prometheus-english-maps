@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.51.0 · 29/12/2026 · B2-02 estilo indirecto
+
+Nueva clase B2-02: estilo indirecto (reported speech): el paso atrás de los tiempos, say o tell, palabras de tiempo y lugar, pronombres y cuándo no cambia nada.
+
 ## 0.50.0 · 29/12/2026 · B2-01 tercer condicional
 
 Empieza B2: clase B2-01 tercer condicional (if + had, would have), negativas y preguntas, could/might have, pasado que cambia el presente y la contracción ’d.

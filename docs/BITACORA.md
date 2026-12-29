@@ -1,5 +1,9 @@
 # Bitácora
 
+## 29/12/2026 · B2-02 estilo indirecto (v0.51.0) · Claude (sesión en la nube)
+
+Se sumó B2-02 (estilo indirecto) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. La tabla de tiempo y lugar se quitó porque desbordaba a 320 px; las palabras quedan en la explicación. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B2-03, preguntas en estilo indirecto.
+
 ## 29/12/2026 · B2-01 tercer condicional (v0.50.0) · Claude (sesión en la nube)
 
 **Clase:** `src/clases/B2-01.js`, sobre el mapa B2-01. Ramas: `que`, `forma`, `negpreg`, `could`, `mixto`, `contraccion`. Primera clase de B2: se sumó `/B2-*` en `src/_headers-practica`.
