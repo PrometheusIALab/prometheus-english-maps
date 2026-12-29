@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.70.0 · 29/12/2026 · C2-04 idioms
+
+Nueva clase C2-04: expresiones idiomáticas: qué son, qué parte cambia y cuál queda fija, registro, idioms por tema, trampas de traducción (an arm and a leg, it’s all Greek to me) y uso en la conversación.
+
 ## 0.69.0 · 29/12/2026 · C2-03 hedging y énfasis
 
 Nueva clase C2-03: matizar con seem, appear, tend, may, is likely to, arguably, roughly e is thought to, y reforzar con did, the very, herself, whatsoever, by far, highly y absolutely.

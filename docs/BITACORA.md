@@ -1,5 +1,9 @@
 # Bitácora
 
+## 29/12/2026 · C2-04 idioms (v0.70.0) · Claude (sesión en la nube)
+
+Se sumó C2-04 (idioms) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Se eligieron idioms frecuentes con significado estable en los diccionarios; beat around the bush acepta también about, la forma británica. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue C2-05, nominalización, la última clase.
+
 ## 29/12/2026 · C2-03 hedging y énfasis (v0.69.0) · Claude (sesión en la nube)
 
 Se sumó C2-03 (hedging y énfasis) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue C2-04, expresiones idiomáticas.

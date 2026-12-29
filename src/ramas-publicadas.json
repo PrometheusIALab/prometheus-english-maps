@@ -62,5 +62,6 @@
   "C1-07": ["que", "rather", "time", "asif", "suppose", "pasado"],
   "C2-01": ["que", "mandativo", "adjetivos", "should", "were", "formulas"],
   "C2-02": ["sonot", "doso", "one", "aux", "to", "neither"],
-  "C2-03": ["que", "verbos", "adverbios", "enfasis", "intens", "consejo"]
+  "C2-03": ["que", "verbos", "adverbios", "enfasis", "intens", "consejo"],
+  "C2-04": ["que", "fijo", "registro", "temas", "trampas", "charla"]
 }
