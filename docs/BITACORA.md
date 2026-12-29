@@ -1,5 +1,18 @@
 # Bitácora
 
+## 29/12/2026 · Preposiciones de tiempo: A2-07 (v0.30.0) · Claude (sesión en la nube)
+
+**Clase:** `src/clases/A2-07.js`, sobre el mapa A2-07. Ramas: `at`, `on`, `in`, `partes`, `sin`, `preguntar`.
+
+**Decisiones**
+- *At the weekend* y *on the weekend* valen las dos.
+- Las fechas van como *on 5 May*: con *5th* la pronunciación por palabra leería «th» suelto.
+- Las tablas quedaron cortas (dos ejemplos y para qué sirven): con frases desbordaban a 320 y 390 px.
+
+**Comprobado antes de publicar:** `npm test`, los 72 ejercicios bien y mal a 320 px y sin desborde de 320 a 768 px. Las suites de Chrome corren en GitHub antes de publicar.
+
+**Sigue:** A2-08, *some, any, much, many*.
+
 ## 29/12/2026 · Superlativos: A2-06 (v0.29.0) · Claude (sesión en la nube)
 
 **Clase:** `src/clases/A2-06.js`, sobre el mapa A2-06. Ramas: `est`, `iest`, `most`, `irreg`, `inof`, `dos`.

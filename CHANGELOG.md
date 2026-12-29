@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.30.0 · 29/12/2026 · Preposiciones de tiempo
+
+- Clase de *at, on, in* para el tiempo en `/A2-07/`: horas, días y fechas, meses y años, partes del día, cuándo no va preposición y cómo preguntar *What time…?* y *When…?*. Seis ramas y 36 ejercicios.
+
 ## 0.29.0 · 29/12/2026 · Superlativos
 
 - Clase de superlativos en `/A2-06/`: *-est*, *-iest*, *the most*, *the best / the worst / the furthest*, *in* u *of*, y cuándo va el comparativo. Seis ramas y 36 ejercicios.
