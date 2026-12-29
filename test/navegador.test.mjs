@@ -129,6 +129,11 @@ test('guardar falla con aviso claro si no hay espacio o el archivo llega alterad
   await page.until(`!document.querySelector('#guardar').disabled`);
   await click('#guardar');
   await page.until(`/incompleto/.test(${noticeText})`);
+  // Una página de error con 200 en lugar de la vista previa no se guarda (agenda #55).
+  await page.evaluate(`window.fetch = async (u, o) => String(u).endsWith('.webp') ? new Response('<p>error</p>', { headers: { 'Content-Type': 'text/html' } }) : fetch0(u, o)`);
+  await page.until(`!document.querySelector('#guardar').disabled`);
+  await click('#guardar');
+  await page.until(`/otra cosa/.test(${noticeText})`);
   await page.evaluate(`window.fetch = window.fetch0`);
   assert.equal(await page.evaluate(`caches.open('pem-laminas-v1').then((c) => c.keys()).then((k) => k.length)`), 0);
 });

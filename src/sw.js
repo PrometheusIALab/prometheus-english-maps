@@ -11,6 +11,12 @@ const huella = async (r) => [...new Uint8Array(await crypto.subtle.digest('SHA-2
  * Deja los archivos en la caché de esta versión: copia de una versión anterior lo que no cambió y descarga solo el resto.
  * Todo se compara con su huella. Mientras Cloudflare reparte una versión nueva puede llegar un archivo de la vieja: en ese caso no se guarda nada y se reintenta en otra visita.
  */
+/** Con nosniff, una página, un script o una hoja de estilo con otro tipo no funcionarían sin red: no se guardan. */
+const TIPOS = [[/\/$|\.html$/, 'text/html'], [/\.js$/, 'javascript'], [/\.css$/, 'text/css']];
+const tipoEsperado = (u, r) => {
+  const t = (r.headers.get('content-type') || '').toLowerCase(), regla = TIPOS.find(([e]) => e.test(new URL(u, location.origin).pathname));
+  return !regla || t.includes(regla[1]);
+};
 async function traer(urls, previas = []) {
   const destino = await caches.open(APP);
   await Promise.all(urls.map(async (u) => {
@@ -22,6 +28,7 @@ async function traer(urls, previas = []) {
     // Sin la caché HTTP: así este pedido y el de la página, que puede ser del mismo archivo, no se esperan entre sí.
     const r = await fetch(u, { cache: 'no-store' });
     if (!r.ok) throw new Error(`${r.status} ${u}`);
+    if (!tipoEsperado(u, r)) throw new Error(`tipo equivocado en ${u}`);
     if (await huella(r) !== HUELLAS[u]) throw new Error(`otra versión de ${u}`);
     await destino.put(u, r);
   }));

@@ -124,7 +124,15 @@ async function sheetPage() {
   async function store() {
     const cache = await caches.open(SHEETS);
     try {
-      const get = async (u) => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error('red'); return r; };
+      // Además del 200, el tipo: una página de error o de otro tipo no se guarda como la lámina.
+      // El PDF se compara por su huella; la página y las vistas previas, por el tipo.
+      const tipo = (u) => (u.endsWith('.webp') ? 'image/webp' : u === pdf ? '' : 'text/html');
+      const get = async (u) => {
+        const r = await fetch(u, { cache: 'no-cache' });
+        if (!r.ok) throw new Error('red');
+        if (!(r.headers.get('content-type') || '').toLowerCase().startsWith(tipo(u))) throw new Error('tipo');
+        return r;
+      };
       const res = await get(pdf);
       const body = await res.arrayBuffer();
       if (await gitSha(body) !== sha) throw new Error('integridad');
@@ -179,6 +187,7 @@ async function sheetPage() {
       tell(saved ? 'No se pudo quitar la copia. Probá de nuevo.'
         : e.name === 'QuotaExceededError' ? `No queda espacio para guardar esta lámina (${size}). Quitá otra o liberá espacio.`
           : e.message === 'integridad' ? 'El archivo llegó incompleto y no lo guardamos. Probá de nuevo.'
+            : e.message === 'tipo' ? 'El sitio devolvió otra cosa en lugar de la lámina y no la guardamos. Probá de nuevo en un rato.'
             : 'No se pudo guardar. Revisá la conexión y probá de nuevo.');
     } finally { save.disabled = false; paintSave(); }
   });

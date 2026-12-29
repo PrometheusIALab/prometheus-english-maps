@@ -91,10 +91,20 @@ export function leer(almacen) {
   try { return validar(JSON.parse(crudo)); } catch { return null; }
 }
 
+/**
+ * Para escribir: si el navegador no deja leer lo guardado, corta con «lectura» en lugar de partir de cero,
+ * porque escribir encima borraría el progreso que no se pudo leer. Si está dañado, corta con «dañado».
+ */
+function leerParaEscribir(almacen) {
+  let crudo;
+  try { crudo = almacen.getItem(CLAVE); } catch { throw new Error('lectura'); }
+  if (!crudo) return vacio();
+  try { return validar(JSON.parse(crudo)); } catch { throw new Error('dañado'); }
+}
+
 /** Relee, cambia solo lo suyo y escribe: así no pisa lo que guardó otra pestaña. */
 export function cambiar(almacen, id, fn) {
-  const p = leer(almacen);
-  if (!p) throw new Error('dañado');
+  const p = leerParaEscribir(almacen);
   fn(p.clases[id] ??= nuevaClase());
   almacen.setItem(CLAVE, JSON.stringify(p));
   return p;
@@ -135,8 +145,7 @@ export function armarTanda(ejercicios, puntos, clase, porPunto, azar = Math.rand
 
 /** Suma el progreso que llega de la dirección vieja. Si una clase ya tiene avance acá, gana el de acá. */
 export function recibir(almacen, texto) {
-  const viejo = validar(JSON.parse(texto)), p = leer(almacen);
-  if (!p) throw new Error('dañado');
+  const viejo = validar(JSON.parse(texto)), p = leerParaEscribir(almacen);
   almacen.setItem(CLAVE, JSON.stringify({ ...p, clases: { ...viejo.clases, ...p.clases } }));
 }
 
@@ -146,8 +155,7 @@ const validarEstudiadas = (e) => {
   return { ...e };
 };
 export function crearRespaldo(almacen, dia) {
-  const practica = leer(almacen);
-  if (!practica) throw new Error('dañado');
+  const practica = leerParaEscribir(almacen); // una copia vacía por no poder leer engañaría al restaurarla
   let estudiadas;
   try { estudiadas = validarEstudiadas(JSON.parse(almacen.getItem(CLAVE_ESTUDIADAS) || '{}')); } catch { throw new Error('dañado'); }
   return JSON.stringify({ app: 'prometheus-english-maps', formato: 1, fecha: dia, estudiadas, practica }, null, 1);

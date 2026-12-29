@@ -97,6 +97,16 @@ test('recibir no toca un progreso dañado', () => {
   assert.equal(b.datos[M.CLAVE], '{roto');
 });
 
+test('si el navegador no deja leer, no escribe encima del progreso (agenda #55)', () => {
+  const guardado = JSON.stringify({ v: 1, clases: { 'A1-02': { ramas: { formas: '2026-12-01' }, puntos: {}, textos: {} } } });
+  const b = caja({ [M.CLAVE]: guardado });
+  b.getItem = () => { throw new Error('SecurityError'); };
+  assert.throws(() => M.cambiar(b, 'A1-02', (c) => { c.ramas.negativa = '2026-12-29'; }), /lectura/);
+  assert.throws(() => M.recibir(b, JSON.stringify(M.vacio())), /lectura/);
+  assert.throws(() => M.crearRespaldo(b, '2026-12-29'), /lectura/);
+  assert.equal(b.datos[M.CLAVE], guardado);
+});
+
 test('si la segunda escritura falla al restaurar, vuelve el progreso anterior', () => {
   const a = caja();
   M.cambiar(a, 'A1-02', (c) => { c.ramas.formas = '2026-12-01'; });

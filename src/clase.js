@@ -27,6 +27,7 @@ const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 
 const aviso = $('#aviso'); let reloj;
 function avisar(texto) { aviso.textContent = texto; clearTimeout(reloj); reloj = setTimeout(() => { aviso.textContent = ''; }, 8000); }
+const NO_LEE = 'El navegador no dejó leer tu progreso guardado, así que no lo modificamos. Podés seguir practicando; probá recargar la página más tarde.';
 const DANADO = 'El progreso guardado en este navegador está dañado. No lo modificamos. Podés cargar una copia desde «Copia de tu progreso».';
 /** Pide al navegador que no borre el progreso cuando le falte espacio. Una vez por visita y recién cuando hay algo guardado. */
 let pedido = false;
@@ -38,7 +39,7 @@ function cuidar() {
 /** Devuelve si se guardó. Nunca corta la práctica: la corrección sigue funcionando aunque no se pueda guardar. */
 function guardar(fn) {
   try { M.cambiar(almacen, id, fn); cuidar(); return true; } catch (e) {
-    avisar(e.message === 'dañado' ? DANADO : 'No se pudo guardar tu progreso: el navegador no permite escribir o no queda espacio. Podés seguir practicando.');
+    avisar(e.message === 'dañado' ? DANADO : e.message === 'lectura' ? NO_LEE : 'No se pudo guardar tu progreso: el navegador no permite escribir o no queda espacio. Podés seguir practicando.');
     return false;
   } finally { pintar(); }
 }

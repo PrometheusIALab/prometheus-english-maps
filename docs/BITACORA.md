@@ -1,5 +1,20 @@
 # Bitácora
 
+## 29/12/2026 · Arreglos de la agenda #55 (v0.28.0) · Claude (sesión en la nube)
+
+**Pedido de Edu:** «Sí, arreglalos», sobre los dos fallos que encontró Samuel (agenda #55).
+
+**Qué se hizo**
+1. `src/motor.js`: `leerParaEscribir` corta con «lectura» si `getItem` falla, en lugar de partir de un progreso vacío. La usan `cambiar`, `recibir` y `crearRespaldo`. `leer`, que solo muestra, no cambió. `src/clase.js` tiene un aviso propio para ese caso.
+2. `src/app.js`: al guardar una lámina, la página tiene que llegar como `text/html` y las vistas previas como `image/webp`. El PDF sigue controlado por su huella. Aviso propio si llega otra cosa.
+3. `src/sw.js`: `tipoEsperado` rechaza una página, un script o una hoja de estilo con otro tipo antes de compararles la huella. Los demás archivos no se revisan por tipo.
+
+**Pruebas nuevas:** `test/motor.test.mjs` (no escribe si no puede leer) y un caso más en `test/navegador.test.mjs` (vista previa que llega como HTML). El cambio en `src/sw.js` no tiene prueba propia; las cuatro suites de Chrome pasan con él.
+
+**Comprobado antes de publicar:** `npm test` (52) y las cuatro suites de Chrome de a una (55).
+
+**Sigue:** A2-06, superlativos.
+
 ## 29/12/2026 · Comparativos: A2-05 (v0.27.0) · Claude (sesión en la nube)
 
 **Clase:** `src/clases/A2-05.js`, sobre el mapa A2-05. Ramas: `er`, `ier`, `more`, `irreg`, `than`, `asas`.

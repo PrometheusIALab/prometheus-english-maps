@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.28.0 · 29/12/2026 · Dos arreglos de la agenda #55
+
+- Si el navegador no deja leer el progreso guardado, la app ya no escribe encima: avisa y no lo toca. Lo mismo al traer el progreso de la dirección vieja y al crear la copia.
+- «Guardar sin conexión» de una lámina revisa que la página y las vistas previas lleguen con su tipo de archivo. El service worker hace lo mismo con páginas, scripts y estilos antes de guardarlos.
+
 ## 0.27.0 · 29/12/2026 · Comparativos
 
 - Clase de comparativos en `/A2-05/`: adjetivos cortos con *-er*, los que terminan en y, *more*, *better / worse / further*, *than* y *as … as*. Seis ramas y 36 ejercicios.
