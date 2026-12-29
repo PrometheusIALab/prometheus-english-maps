@@ -1,5 +1,17 @@
 # Bitácora
 
+## 29/12/2026 · Going to: A2-09 (v0.32.0) · Claude (sesión en la nube)
+
+**Clase:** `src/clases/A2-09.js`, sobre el mapa A2-09. Ramas: `formas`, `planes`, `prediccion`, `negar`, `pregunta`, `corta`.
+
+**Decisiones**
+- La respuesta corta afirmativa no se acorta (*Yes, I am*): se marca *Yes, I’m* como error.
+- *There’s going to be* se presenta en la rama de predicciones, porque es la forma futura de *there is*, ya vista.
+
+**Comprobado antes de publicar:** `npm test`, los 72 ejercicios bien y mal a 320 px y sin desborde de 320 a 768 px. Las suites de Chrome corren en GitHub antes de publicar.
+
+**Sigue:** A2-10, presente simple y continuo.
+
 ## 29/12/2026 · Cantidades: A2-08 (v0.31.0) · Claude (sesión en la nube)
 
 **Clase:** `src/clases/A2-08.js`, sobre el mapa A2-08. Ramas: `contar`, `someany`, `muchmany`, `alot`, `how`, `poco`.

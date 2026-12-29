@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.32.0 · 29/12/2026 · Going to
+
+- Clase de *going to* en `/A2-09/`: cómo se arma, planes, lo que se ve venir, negar, preguntar y respuestas cortas. Seis ramas y 36 ejercicios.
+
 ## 0.31.0 · 29/12/2026 · Some, any, much, many
 
 - Clase de cantidades en `/A2-08/`: contables e incontables, *some / any*, *much / many*, *a lot of*, *how much / how many* y *a few / a little*. Seis ramas y 36 ejercicios.
