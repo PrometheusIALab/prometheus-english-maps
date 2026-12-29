@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.27.0 · 29/12/2026 · Comparativos
+
+- Clase de comparativos en `/A2-05/`: adjetivos cortos con *-er*, los que terminan en y, *more*, *better / worse / further*, *than* y *as … as*. Seis ramas y 36 ejercicios.
+
 ## 0.26.0 · 29/12/2026 · Did y didn’t
 
 - Clase de *did / didn’t* en `/A2-04/`: negar, preguntar, respuestas cortas, preguntas con *what, where, when, why, how*, *did … do / have* y cuándo va *was / were* en lugar de *did*. Seis ramas y 36 ejercicios.

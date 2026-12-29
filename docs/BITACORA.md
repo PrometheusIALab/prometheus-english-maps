@@ -1,5 +1,18 @@
 # Bitácora
 
+## 29/12/2026 · Comparativos: A2-05 (v0.27.0) · Claude (sesión en la nube)
+
+**Clase:** `src/clases/A2-05.js`, sobre el mapa A2-05. Ramas: `er`, `ier`, `more`, `irreg`, `than`, `asas`.
+
+**Decisiones**
+- La letra doble (*bigger*) va dentro de la rama de adjetivos cortos, y *as … as* tiene rama propia.
+- *Further* y *farther* valen las dos. *Elder* se explica como error con *than*.
+- La tabla de adjetivos largos muestra solo el adjetivo: con *more* adelante desbordaba a 320 px.
+
+**Comprobado antes de publicar:** `npm test`, los 72 ejercicios bien y mal a 320 px y sin desborde de 320 a 768 px. Las suites de Chrome corren en GitHub antes de publicar.
+
+**Sigue:** los dos fallos de la agenda #55 (Edu los aprobó) y después A2-06, superlativos.
+
 ## 29/12/2026 · Did y didn’t: A2-04 (v0.26.0) · Claude (sesión en la nube)
 
 **Clase:** `src/clases/A2-04.js`, sobre el mapa A2-04. Ramas: `negar`, `pregunta`, `corta`, `wh`, `hacer`, `be`.
