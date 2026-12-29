@@ -1,5 +1,9 @@
 # Bitácora
 
+## 29/12/2026 · B1-05 past continuous (v0.42.0) · Claude (sesión en la nube)
+
+Se sumó B1-05 (past continuous) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. La tabla de formas quedó con *was/were* solos: con la frase entera desbordaba a 320 px. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B1-06, formas de futuro.
+
 ## 29/12/2026 · B1-04 present perfect o pasado simple (v0.41.0) · Claude (sesión en la nube)
 
 Se sumó B1-04 (present perfect o pasado simple) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Las horas van en palabras (*ten in the morning*) y no como a.m./p.m., porque la ayuda de pronunciación leería la «a» como artículo. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B1-05, past continuous.

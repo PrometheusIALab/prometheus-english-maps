@@ -34,5 +34,6 @@
   "B1-01": ["forma", "experiencia", "never", "ever", "beengone", "participio"],
   "B1-02": ["already", "yet", "pregunta", "just", "still", "ya"],
   "B1-03": ["for", "since", "howlong", "presente", "negar", "ago"],
-  "B1-04": ["pasado", "perfecto", "noticia", "when", "manana", "espanol"]
+  "B1-04": ["pasado", "perfecto", "noticia", "when", "manana", "espanol"],
+  "B1-05": ["forma", "negpreg", "momento", "interrumpe", "while", "historia"]
 }

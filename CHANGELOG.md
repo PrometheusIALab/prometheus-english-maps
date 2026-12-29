@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.42.0 · 29/12/2026 · B1-05 past continuous
+
+Nueva clase B1-05: past continuous (was/were + -ing), negar y preguntar, qué estabas haciendo, acción interrumpida, when o while y el fondo de una historia.
+
 ## 0.41.0 · 29/12/2026 · B1-04 present perfect o pasado simple
 
 Nueva clase B1-04: cuándo va present perfect y cuándo pasado simple (tiempo terminado, sin fecha, noticia y detalles, When…?, this morning y la trampa del «fui» rioplatense).
