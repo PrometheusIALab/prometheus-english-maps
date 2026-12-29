@@ -58,5 +58,6 @@
   "C1-03": ["ahora", "pasado", "unless", "provided", "hipotesis", "incase"],
   "C1-04": ["que", "ing", "ed", "having", "relativas", "sujeto"],
   "C1-05": ["continuo", "perfecto", "perfcont", "inminente", "pasado", "claves"],
-  "C1-06": ["should", "need", "could", "might", "would", "forma"]
+  "C1-06": ["should", "need", "could", "might", "would", "forma"],
+  "C1-07": ["que", "rather", "time", "asif", "suppose", "pasado"]
 }

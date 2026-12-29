@@ -1,5 +1,11 @@
 # Bitácora
 
+## 29/12/2026 · C1-07 pasado irreal: C1 completo (v0.66.0) · Claude (sesión en la nube)
+
+Se sumó C1-07 (pasado irreal) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras; C1 queda completo con 7 clases. En as if se aclara que al hablar también se oye el presente, y el ejercicio lo explica sin marcarlo como un error grave. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px.
+
+Prompt de continuidad: seguir con C2 (5 clases: C2-01 subjunctive, C2-02 ellipsis y substitution, C2-03 hedging y emphasis, C2-04 idioms, C2-05 nominalisation) con el mismo formato y rutina. Revisar el contraste del color de C2 (#0EB5D6) en la prueba de accesibilidad.
+
 ## 29/12/2026 · C1-06 modales en pasado (v0.65.0) · Claude (sesión en la nube)
 
 Se sumó C1-06 (modales en pasado) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue C1-07, pasado irreal, y con ella C1 queda completo.

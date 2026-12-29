@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.66.0 · 29/12/2026 · C1-07 pasado irreal: C1 completo
+
+Nueva clase C1-07: pasado irreal con would rather, it’s (high) time, as if y as though, suppose, imagine y what if, y el past perfect para lo irreal en el pasado. Con ella C1 queda completo (7 clases).
+
 ## 0.65.0 · 29/12/2026 · C1-06 modales en pasado
 
 Nueva clase C1-06: should have para criticar y lamentar, needn’t have y didn’t need to, could have, may y might have, would have, y la forma correcta (nunca should of; must have es «seguro que»).
