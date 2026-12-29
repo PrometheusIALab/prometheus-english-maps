@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.43.0 · 29/12/2026 · B1-06 formas de futuro
+
+Nueva clase B1-06: will (decisión del momento, promesas, opiniones), going to (planes y lo que se ve venir), present continuous para citas, won't y preguntas.
+
 ## 0.42.0 · 29/12/2026 · B1-05 past continuous
 
 Nueva clase B1-05: past continuous (was/were + -ing), negar y preguntar, qué estabas haciendo, acción interrumpida, when o while y el fondo de una historia.
