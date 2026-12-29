@@ -168,3 +168,10 @@ test('números y hora: pide letras, acepta la hora con cifras sueltas y avisa an
   for (const [id, t] of [['n2', '12'], ['l5', '45'], ['l5', 'forty five'], ['o2', '3rd'], ['h2', '8:30'], ['h2', 'eight thirty'], ['c5', '4:15'], ['c2', 'till']]) assert.equal(g(id, t).r, 'casi', `${id}: ${t}`);
   for (const [id, t] of [['n5', 'thirty'], ['c2', 'past'], ['h2', 'eight and half'], ['h5', 'its']]) { assert.equal(g(id, t).r, 'mal', `${id}: ${t}`); assert.ok(g(id, t).texto, id); }
 });
+
+test('«used to» se pronuncia con s y used solo sigue con z', async () => {
+  const { default: B } = await import('../src/clases/B1-10.js');
+  assert.match(M.pronunciar(B, 'I used to play the piano.').texto, /iúst tu/);
+  assert.match(M.pronunciar(B, 'I’m used to getting up early.').texto, /iúst tu/);
+  assert.match(M.pronunciar(B, 'She used my pen.').texto, /iusd/);
+});

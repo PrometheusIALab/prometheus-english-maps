@@ -1,5 +1,15 @@
 # Bitácora
 
+## 29/12/2026 · B1-10 used to (v0.47.0) · Claude (sesión en la nube)
+
+Se sumó B1-10 (used to) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras.
+
+**Cambio en el motor (aditivo):** `pronunciar` en `src/motor.js` dice «iúst» cuando *used* va seguido de *to*, porque *used to* suena con s y *used* (usé) con z. Igual que el caso de *the* ante vocal. Prueba nueva en `test/motor.test.mjs`.
+
+**Decisión:** se enseña *didn't use to* (sin d), que es la forma que dan Cambridge y Oxford; *used not to* se menciona como formal.
+
+Probada: `npm test` (53), suites de Chrome, 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B1-11, gerundio o infinitivo.
+
 ## 29/12/2026 · B1-09 oraciones de relativo (v0.46.0) · Claude (sesión en la nube)
 
 Se sumó B1-09 (oraciones de relativo) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B1-10, used to.

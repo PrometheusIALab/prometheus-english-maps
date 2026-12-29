@@ -52,7 +52,8 @@ export function pronunciar(clase, frase) {
   const texto = limpiar(frase).replace(/[\p{L}']+/gu, (w) => {
     const k = w.toLowerCase(), sig = palabras[++i];
     if (!t.has(k)) { faltan.push(w); return w; }
-    const dicho = k === 'the' && /^[aeiou]/i.test(sig || '') ? 'di' : t.get(k);
+    // «used to» (costumbre del pasado) suena «iúst tu», distinto de used «usé» (iusd).
+    const dicho = k === 'the' && /^[aeiou]/i.test(sig || '') ? 'di' : k === 'used' && /^to$/i.test(sig || '') ? 'iúst' : t.get(k);
     return /^\p{Lu}/u.test(w) && !/^i(?:'|$)/.test(k) ? dicho[0].toUpperCase() + dicho.slice(1) : dicho;
   });
   return { texto: texto.replace(/(^|[.!?]\s+)(\p{L})/gu, (_, a, b) => a + b.toUpperCase()), faltan };
