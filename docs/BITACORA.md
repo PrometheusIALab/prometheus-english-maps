@@ -1,5 +1,17 @@
 # Bitácora
 
+## 29/12/2026 · Did y didn’t: A2-04 (v0.26.0) · Claude (sesión en la nube)
+
+**Clase:** `src/clases/A2-04.js`, sobre el mapa A2-04. Ramas: `negar`, `pregunta`, `corta`, `wh`, `hacer`, `be`.
+
+**Decisiones**
+- Dos tablas con frases enteras desbordaban a 390 px: la de palabras para preguntar quedó con la forma corta (*What did…?*) y la de *be* frente a *did* pasó a las frases.
+- Respuestas correctas con otro verbo cuentan: *watch* por *see*, *have* por *eat*.
+
+**Comprobado antes de publicar:** `npm test`, los 72 ejercicios bien y mal a 320 px y sin desborde de 320 a 768 px. Las suites de Chrome corren en GitHub antes de publicar.
+
+**Sigue:** A2-05, comparativos.
+
 ## 29/12/2026 · Pasado irregular: A2-03 (v0.25.0) · Claude (sesión en la nube)
 
 **Clase:** `src/clases/A2-03.js`, sobre el mapa A2-03. Ramas: `igual`, `ought`, `vocal`, `ew`, `td`, `rebeldes`.

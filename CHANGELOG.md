@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.26.0 · 29/12/2026 · Did y didn’t
+
+- Clase de *did / didn’t* en `/A2-04/`: negar, preguntar, respuestas cortas, preguntas con *what, where, when, why, how*, *did … do / have* y cuándo va *was / were* en lugar de *did*. Seis ramas y 36 ejercicios.
+
 ## 0.25.0 · 29/12/2026 · Pasado irregular
 
 - Clase del pasado irregular en `/A2-03/`, por familias: los que no cambian, *-ought*, cambio de vocal, *-ew*, los que terminan en t o d, y *went, saw, ate, did, took*. Seis ramas y 36 ejercicios.
