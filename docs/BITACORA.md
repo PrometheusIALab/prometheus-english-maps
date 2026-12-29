@@ -1,5 +1,15 @@
 # Bitácora
 
+## 29/12/2026 · B2-01 tercer condicional (v0.50.0) · Claude (sesión en la nube)
+
+**Clase:** `src/clases/B2-01.js`, sobre el mapa B2-01. Ramas: `que`, `forma`, `negpreg`, `could`, `mixto`, `contraccion`. Primera clase de B2: se sumó `/B2-*` en `src/_headers-practica`.
+
+**Decisiones**
+- Se explica que *would of* es un error de oído y que siempre se escribe *would have*.
+- El condicional mixto se presenta en una rama básica, como en el mapa; el detalle queda para C1-03.
+
+**Comprobado antes de publicar:** `npm test`, los 72 ejercicios bien y mal y sin desborde de 320 a 768 px. El prompt de continuidad de v0.49.0 sigue valiendo, desde B2-02.
+
 ## 29/12/2026 · B1-12 voz pasiva, B1 completo (v0.49.0) · Claude (sesión en la nube)
 
 **Clase:** `src/clases/B1-12.js`, sobre el mapa B1-12. Ramas: `que`, `forma`, `presente`, `pasado`, `by`, `negpreg`. Con esta clase **B1 queda completo: 12 clases** (A1 18, A2 14, B1 12).

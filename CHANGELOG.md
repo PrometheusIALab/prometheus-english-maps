@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.50.0 · 29/12/2026 · B2-01 tercer condicional
+
+Empieza B2: clase B2-01 tercer condicional (if + had, would have), negativas y preguntas, could/might have, pasado que cambia el presente y la contracción ’d.
+
 ## 0.49.0 · 29/12/2026 · B1-12 voz pasiva
 
 Nueva clase B1-12: voz pasiva en presente y pasado (be + participio), by, negativas y preguntas. Con esta clase B1 está completo (12 clases).

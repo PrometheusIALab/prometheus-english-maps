@@ -42,5 +42,6 @@
   "B1-09": ["who", "which", "that", "where", "whose", "quitar"],
   "B1-10": ["que", "afirmativa", "negativa", "pregunta", "ahora", "beused"],
   "B1-11": ["ing", "to", "prep", "sujeto", "like", "truco"],
-  "B1-12": ["que", "forma", "presente", "pasado", "by", "negpreg"]
+  "B1-12": ["que", "forma", "presente", "pasado", "by", "negpreg"],
+  "B2-01": ["que", "forma", "negpreg", "could", "mixto", "contraccion"]
 }
