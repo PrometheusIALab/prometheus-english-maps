@@ -10,6 +10,8 @@
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /A1-*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+/A2-*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 /creditos/*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /sin-conexion/*

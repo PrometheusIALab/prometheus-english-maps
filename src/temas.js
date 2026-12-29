@@ -43,7 +43,7 @@ async function pintarGuardadas() {
     const boton = $('.guardar-nivel button', d), nota = $('.guardar-nivel .nota', d), ids = deNivel(d).map((a) => a.dataset.practica), n = ids.filter((id) => hay.has(id)).length;
     if (boton.disabled) continue; // está guardando: el resultado lo escribe él
     boton.hidden = n === ids.length;
-    nota.textContent = n === ids.length ? 'Nivel guardado: todas sus clases abren sin internet.' : `Para usar sin internet las ${ids.length} clases. ${n ? `Ya hay ${n} ${n === 1 ? 'guardada' : 'guardadas'}.` : 'Las que abras se guardan solas.'}`;
+    nota.textContent = n === ids.length ? 'Nivel guardado: todas sus clases abren sin internet.' : `Para usar sin internet ${ids.length === 1 ? 'la clase' : `las ${ids.length} clases`}. ${n ? `Ya hay ${n} ${n === 1 ? 'guardada' : 'guardadas'}.` : 'Las que abras se guardan solas.'}`;
   }
 }
 for (const d of niveles) {

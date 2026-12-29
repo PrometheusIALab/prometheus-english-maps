@@ -1,5 +1,21 @@
 # Bitácora
 
+## 29/12/2026 · Primera clase de A2: *was / were* (v0.23.0) · Claude (sesión en la nube)
+
+**Clase:** `src/clases/A2-01.js`, sobre el mapa A2-01. Ramas: `formas`, `negativa`, `pregunta`, `habia`, `nacer`, `tener`. Ruta `/A2-*` sumada en `src/_headers-practica`.
+
+**Decisiones**
+- La rama `pregunta` no tiene tabla: las respuestas cortas con su pronunciación no entraban a 390 px. Van en las frases.
+- El mapa dice «tenía miedo» con *scared*; se mantiene. «Hacía calor / frío» va en la misma rama que el hambre y la sed, porque es el mismo error: traducir con *have* o *make*.
+- `test/guardado.test.mjs` suponía que todas las clases eran de A1. Ahora el botón del nivel se prueba con las de A1 y el conteo de páginas guardadas mira todos los niveles.
+- `src/temas.js`: «la clase» en lugar de «las 1 clases».
+
+**Comprobado antes de publicar:** `npm test` (51), las cuatro suites de Chrome de a una, los 72 ejercicios de la clase bien y mal a 320 px y sin desborde de 320 a 768 px.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
+**Sigue:** A2-02, pasado regular (*-ed*). Los dos fallos de la agenda #55 siguen esperando el OK de Edu.
+
 ## 29/12/2026 · Nivel A1 completo (v0.22.0) · Claude (sesión en la nube)
 
 **Pedido de Edu:** retomar el Trainer donde quedó y revisar si A1 está completo. Faltaban dos láminas como clase: A1-01 (el alfabeto, que nunca se hizo porque el encargo de la fase 2 arrancó en *to be*) y A1-18 (describir personas, donde se pausó el 27/12).
@@ -25,7 +41,7 @@
 
 **No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
 
-**Sigue (prompt de continuidad):** «Retomá English Maps Trainer. Leé `docs/BITACORA.md` y `docs/HACER-UNA-CLASE.md`. A1 está completo (18 clases). Empezá el nivel A2 por A2-01 *was / were*: sumá `/A2-*` en `src/_headers-practica` y revisá cómo muestra la portada el nivel nuevo (hoy dice “Todavía no hay clases de A2…”). Una clase por commit, con el mismo control: build, `tools/responder-clase.mjs`, desborde a 320 y 390 px y las suites de Chrome de a una.»
+**Sigue:** el nivel A2, que empezó en la entrada de arriba.
 
 ## 27/12/2026 · Pausa del proyecto · Claude Code
 

@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.23.0 · 29/12/2026 · Primera clase de A2
+
+- Clase de *was / were* en `/A2-01/`: formas, negación, preguntas con respuesta corta, *there was / there were*, *be born* y hambre, frío y miedo con *be*. Seis ramas y 36 ejercicios.
+- La portada muestra el nivel A2 con su propio botón «Guardar este nivel».
+- Con una sola clase en el nivel, la nota dice «la clase» y no «las 1 clases».
+
 ## 0.22.0 · 29/12/2026 · Nivel A1 completo
 
 - Clase del alfabeto en `/A1-01/`: letras por familias que riman, las que engañan, deletrear, mayúsculas, letras que no suenan y siglas. Seis ramas y 36 ejercicios.

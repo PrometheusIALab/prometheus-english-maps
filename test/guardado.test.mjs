@@ -10,6 +10,7 @@ import { serve } from '../serve.mjs';
 import { launch } from '../tools/chrome.mjs';
 
 const CLASES = (await readdir(new URL('../src/clases/', import.meta.url))).sort().map((f) => ({ id: f.replace('.js', '') }));
+const A1 = CLASES.filter(({ id }) => id.startsWith('A1-')); // el botón «Guardar este nivel» de la prueba es el de A1
 const J = JSON.stringify, shots = process.env.CAPTURAS;
 let out, chrome;
 before(async () => { out = await mkdtemp(join(tmpdir(), 'pem-gua-')); await buildPractica({ out }); chrome = await launch(); if (shots) await mkdir(shots, { recursive: true }); });
@@ -44,10 +45,10 @@ test('se guarda solo la clase que se abre; el botón guarda el nivel; sin intern
     s = await serve({ dir: out, port });
     await p.evaluate(`document.querySelector('.guardar-nivel button').click()`);
     await p.until(`/Nivel guardado/.test(document.querySelector('.guardar-nivel .nota').textContent)`);
-    assert.equal(await p.evaluate(`document.querySelectorAll('.guardada:not([hidden])').length`), CLASES.length);
+    assert.equal(await p.evaluate(`document.querySelectorAll('.guardada:not([hidden])').length`), A1.length);
     if (shots) await writeFile(join(shots, 'nivel-guardado-390.png'), await p.shot());
     await s.close();
-    for (const { id } of CLASES) { await p.goto(`${s.url}/${id}/`); await p.until(`document.querySelector('[data-lista]')`); }
+    for (const { id } of A1) { await p.goto(`${s.url}/${id}/`); await p.until(`document.querySelector('[data-lista]')`); }
     for (const f of ['/app.js', '/app.css', '/app.00000000.js']) assert.equal(await p.evaluate(`fetch(${J(f)}).then((r) => r.ok)`), true, f);
   } finally { await s.close().catch(() => {}); }
 });
@@ -90,11 +91,11 @@ test('al publicar una versión nueva se baja solo lo que cambió y no se pierde 
     await writeFile(join(dir, 'A1-05/index.html'), cambiada);
     assert.deepEqual(await actualizar(nueva, antes), ['/A1-05/']);
     assert.match(await p.evaluate(`caches.match('/A1-05/').then((r) => r.text())`), /<!-- nueva -->/);
-    assert.equal((await ficheros(p)).filter((u) => /^\/A1-/.test(u)).length, CLASES.length);
+    assert.equal((await ficheros(p)).filter((u) => /^\/[ABC][12]-/.test(u)).length, CLASES.length);
     // Y si no hay clases guardadas, no aparece ninguna.
     await p.evaluate(`caches.open('pem-app-otra').then((c) => Promise.all(${J(CLASES.map((x) => `/${x.id}/`))}.map((u) => c.delete(u))))`);
     assert.deepEqual(await actualizar(sw), []);
-    assert.equal((await ficheros(p)).filter((u) => /^\/A1-/.test(u)).length, 0);
+    assert.equal((await ficheros(p)).filter((u) => /^\/[ABC][12]-/.test(u)).length, 0);
     assert.deepEqual(p.errors, []);
   } finally { await s.close(); await rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); }
 });
