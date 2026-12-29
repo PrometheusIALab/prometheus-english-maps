@@ -1,4 +1,5 @@
 {
+  "A1-01": ["letras", "traviesas", "deletrear", "mayusculas", "mudas", "siglas"],
   "A1-02": ["formas", "negativa", "pregunta", "respuesta", "tener", "sujeto"],
   "A1-03": ["formas", "negativa", "pregunta", "respuesta", "trampa", "otra"],
   "A1-04": ["uso", "base", "ese", "letra", "sonido", "cuando"],
@@ -14,5 +15,6 @@
   "A1-14": ["forma", "ing", "no", "pregunta", "que", "ahora"],
   "A1-15": ["que", "donde", "porque", "como", "cuanto", "orden"],
   "A1-16": ["antes", "plural", "ser", "muy", "contrario", "hambre"],
-  "A1-17": ["numeros", "letras", "ordinales", "fecha", "hora", "cuarto"]
+  "A1-17": ["numeros", "letras", "ordinales", "fecha", "hora", "cuarto"],
+  "A1-18": ["nombre", "edad", "origen", "como", "tiene", "pelo"]
 }

@@ -1,5 +1,32 @@
 # Bitácora
 
+## 29/12/2026 · Nivel A1 completo (v0.22.0) · Claude (sesión en la nube)
+
+**Pedido de Edu:** retomar el Trainer donde quedó y revisar si A1 está completo. Faltaban dos láminas como clase: A1-01 (el alfabeto, que nunca se hizo porque el encargo de la fase 2 arrancó en *to be*) y A1-18 (describir personas, donde se pausó el 27/12).
+
+**Clases**
+- `src/clases/A1-01.js`, sobre el mapa A1-01. Ramas: `letras`, `traviesas`, `deletrear`, `mayusculas`, `mudas`, `siglas`.
+- `src/clases/A1-18.js`, sobre el mapa A1-18. Ramas: `nombre`, `edad`, `origen`, `como`, `tiene`, `pelo`.
+
+**Decisiones**
+- La pronunciación escrita es por palabra y «a» ya es el artículo. Por eso, en las frases con pronunciación de A1-01 no aparece la letra A sola; se nombra en la teoría y en las opciones, que no se pronuncian.
+- Las letras sueltas tienen su pronunciación (b:bi, g:yi, j:yéi, w:dábeliu…). Si una clase futura usa «e», «o» o «u» como palabra, va a chocar: el control del build lo avisa.
+- A1-18 usa el español del Río de la Plata (anteojos, lacio, con rulos, colorado). Sin «a bit big» del mapa.
+- Respuestas correctas que no son las que se practican quedan como «casi»: *I have blue eyes*, *nice*, *spectacles*, *chestnut*.
+- Dos tablas se acortaron porque desbordaban a 320 y 390 px (nacionalidades y siglas).
+- A1-01 pasa a ser la primera clase: la portada se la propone a quien no empezó. Quien ya tenía avance sigue viendo su repaso o su clase empezada.
+- `test/practica.test.mjs` suponía que la primera clase era *to be*. Ahora busca la tarjeta de *to be* por su dirección. No cambió qué se comprueba.
+
+**Comprobado antes de publicar:** `npm test` (51), las cuatro suites de Chrome de a una (50), los 72 ejercicios de cada clase nueva respondidos bien y mal a 320 px, y sin desborde a 320, 360, 390 y 768 px. Chrome sin pantalla en la nube: `@sparticuz/chromium` fuera del repo, solo para probar.
+
+**Revisado, sin tocar (espera el OK de Edu, agenda #55):** los dos fallos que encontró Samuel siguen.
+1. `leer` en `src/motor.js` devuelve progreso vacío si el navegador no deja leer; `cambiar` y `recibir` escriben encima y se pierde el avance guardado.
+2. «Guardar sin conexión» de una lámina (`store` en `src/app.js`) guarda la página y las vistas previas solo con mirar que la respuesta sea 200, sin revisar el tipo de archivo. El PDF sí se verifica por su huella.
+
+**No se probó:** Safari, Firefox, lector de pantalla ni celular físico.
+
+**Sigue (prompt de continuidad):** «Retomá English Maps Trainer. Leé `docs/BITACORA.md` y `docs/HACER-UNA-CLASE.md`. A1 está completo (18 clases). Empezá el nivel A2 por A2-01 *was / were*: sumá `/A2-*` en `src/_headers-practica` y revisá cómo muestra la portada el nivel nuevo (hoy dice “Todavía no hay clases de A2…”). Una clase por commit, con el mismo control: build, `tools/responder-clase.mjs`, desborde a 320 y 390 px y las suites de Chrome de a una.»
+
 ## 27/12/2026 · Pausa del proyecto · Claude Code
 
 Edu pausa el proyecto. Queda publicada la v0.21.0, con 16 clases (A1-02 a A1-17), todo en `main` y sin otras ramas.

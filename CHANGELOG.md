@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.22.0 · 29/12/2026 · Nivel A1 completo
+
+- Clase del alfabeto en `/A1-01/`: letras por familias que riman, las que engañan, deletrear, mayúsculas, letras que no suenan y siglas. Seis ramas y 36 ejercicios.
+- Clase para describir personas en `/A1-18/`: nombre, edad, de dónde es, cómo es, qué tiene y el orden de los adjetivos del pelo. Seis ramas y 36 ejercicios.
+- El nivel A1 tiene ahora sus 18 clases, una por lámina. La portada propone el alfabeto a quien empieza de cero.
+
 ## 0.21.1 · 29/12/2026 · Licencia
 
 - Archivo LICENSE: todos los derechos reservados sobre la interfaz y las clases. Los mapas conservan CC BY 4.0. El pie lo aclara.

@@ -36,6 +36,8 @@ const responder = async (bien, clase = C) => {
   assert.match(await texto('.pregunta-tanda .veredicto'), bien ? /^Bien$/ : /No es así/, e.id);
   return e;
 };
+// La clase con avance en los datos de prueba es to be (A1-02); A1-01 va antes en la portada.
+const TEMA = `.tema[href="/${C.id}/"]`;
 const NUEVE = J({ v: 1, clases: { 'A1-02': { ramas: { formas: '2026-12-01', tener: '2026-12-01' }, puntos: { formas: { bien: 1, mal: 0, nivel: 1, dia: '2026-12-01', vence: '2026-12-02', vistos: ['f1'] } }, textos: {} } } });
 
 before(async () => {
@@ -48,10 +50,10 @@ after(async () => { await chrome?.close(); await server?.close().catch(() => {})
 test('la portada de la app lista los temas y muestra el avance de cada uno', async () => {
   await abrir(NUEVE, URL_CLASE);
   await page.goto(server.url + '/');
-  await page.until(`/1 rama para repasar hoy/.test(document.querySelector('.tema').textContent)`);
+  await page.until(`/1 rama para repasar hoy/.test(document.querySelector('${TEMA}').textContent)`);
   await foto('temas-390');
   assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('.tema')].map((a) => [a.pathname, a.querySelector('.estado').textContent])`),
-    CLASES.map((c, i) => [`/${c.id}/`, i ? 'Sin empezar' : '1 rama para repasar hoy']));
+    CLASES.map((c) => [`/${c.id}/`, c.id === C.id ? '1 rama para repasar hoy' : 'Sin empezar']));
   assert.equal(await page.evaluate(`document.querySelector('.logo').pathname`), '/');
   await tocar('.tema', 'Have got');
   await page.until(`location.pathname === '/A1-03/' && document.querySelector('[data-lista]')`);
@@ -77,7 +79,7 @@ test('la dirección vieja pasa el progreso a la nueva, sin pisar lo que ya haya 
   try {
     await mudar(NUEVE);
     assert.deepEqual(await guardado(), JSON.parse(NUEVE));
-    assert.match(await texto('.tema'), /1 rama para repasar hoy/);
+    assert.match(await texto(TEMA), /1 rama para repasar hoy/);
     const propio = { v: 1, clases: { 'A1-02': { ramas: { formas: '2026-12-20' }, puntos: {}, textos: {} } } };
     const viejo = JSON.parse(NUEVE); viejo.clases['A1-03'] = { ramas: { formas: '2026-12-02' }, puntos: {}, textos: { w1: 'Ñandú & 100% <b>' } };
     await mudar(J(viejo), J(propio));
@@ -100,7 +102,7 @@ test('practica.… lleva a la dirección actual con el progreso; en la actual no
     new MutationObserver(() => { const c = document.querySelector('[rel=canonical]'); if (c && c.href === ${J(PRACTICA)}) c.href = ${J(server.url + '/')}; }).observe(document, { childList: true, subtree: true });
   }` });
   await page.send('Page.navigate', { url: viejo + '/A1-02/' });
-  await page.until(`location.href === ${J(server.url + '/')} && /1 rama para repasar/.test(document.querySelector('.tema').textContent)`);
+  await page.until(`location.href === ${J(server.url + '/')} && /1 rama para repasar/.test(document.querySelector('${TEMA}').textContent)`);
   assert.deepEqual(await guardado(), JSON.parse(NUEVE));
   await page.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
 });
@@ -171,7 +173,7 @@ test('se completa una pregunta solo con teclado', async () => {
   assert.ok(await page.evaluate(`document.querySelector('.pregunta-tanda').contains(document.activeElement)`));
 });
 
-for (const X of CLASES.slice(1)) test(`${X.corto}: seis ramas con su guiada, tanda completa y progreso separado de to be`, async () => {
+for (const X of CLASES.filter((x) => x.id !== C.id)) test(`${X.corto}: seis ramas con su guiada, tanda completa y progreso separado de to be`, async () => {
   await abrir(NUEVE, `/${X.id}/`);
   assert.match(await texto('#avance-texto'), /Todavía no empezaste/);
   for (const r of X.ramas) {
@@ -215,7 +217,7 @@ test('repaso vencido: se anuncia en la clase y en la portada, con una variante d
   assert.ok((await guardado()).clases['A1-02'].puntos.formas.vence > hoy());
   await page.evaluate(`localStorage.setItem('pem:practica:v1', ${J(NUEVE)})`);
   await page.goto(server.url + '/');
-  await page.until(`/1 rama para repasar hoy/.test(document.querySelector('.tema').textContent)`);
+  await page.until(`/1 rama para repasar hoy/.test(document.querySelector('${TEMA}').textContent)`);
 });
 
 test('una rama que ya no existe no impide abrir la clase ni aparece para repasar', async () => {
@@ -227,7 +229,7 @@ test('una rama que ya no existe no impide abrir la clase ni aparece para repasar
   await responder(true);
   assert.ok((await guardado()).clases['A1-02'].puntos.vieja, 'no la borra');
   await page.goto(server.url + '/');
-  await page.until(`/1 de 6 ramas vistas/.test(document.querySelector('.tema .estado').textContent)`);
+  await page.until(`/1 de 6 ramas vistas/.test(document.querySelector('${TEMA} .estado').textContent)`);
 });
 
 test('con bastante progreso recuerda la copia, se puede postergar y pide que el navegador no lo borre', async () => {
@@ -355,7 +357,7 @@ test('la portada propone por dónde seguir: primero el repaso, después lo empez
   assert.match(await texto('.nivel-nombre small'), /clases, 1 completa$/);
   const media = { ramas: { [c.ramas[0].punto]: '2026-12-01' }, puntos: {}, textos: {} };
   assert.deepEqual(await portada({ [a.id]: vista(a), [c.id]: media }), [false, 'Seguí con esta clase', `/${c.id}/`, '1 de 6 ramas vistas']);
-  assert.deepEqual(await portada({ ...JSON.parse(NUEVE).clases, [c.id]: media }), [false, 'Hoy toca repasar', `/${a.id}/`, '1 rama para repasar hoy']);
+  assert.deepEqual(await portada({ ...JSON.parse(NUEVE).clases, [c.id]: media }), [false, 'Hoy toca repasar', `/${C.id}/`, '1 rama para repasar hoy']);
   assert.equal((await portada(Object.fromEntries(CLASES.map((x) => [x.id, vista(x)]))))[0], true);
   await page.goto(server.url + `/${b.id}/`);
   await tocar('.volver');
