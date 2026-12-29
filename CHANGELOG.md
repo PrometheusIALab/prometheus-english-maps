@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.60.0 · 29/12/2026 · C1-01 inversión
+
+Nueva clase C1-01, la primera de C1: inversión con never, rarely y seldom, hardly y no sooner, not only y only when, condicionales formales (had I known, should you need) y cuándo usarla.
+
 ## 0.59.0 · 29/12/2026 · B2-10 conectores: B2 completo
 
 Nueva clase B2-10: conectores de contraste (although, despite, however, whereas), resultado (therefore, so) y finalidad (to, in order to, so that). Con ella B2 queda completo (10 clases). Encabezados de caché listos para C1 y C2.
