@@ -29,7 +29,7 @@ const foto = async (n) => { if (shots) { await mkdir(shots, { recursive: true })
 const responder = async (bien, clase = C) => {
   const es = await texto('.pregunta-tanda .pregunta span'), e = clase.ejercicios.find((x) => x.es === es);
   assert.ok(e, es);
-  if (e.tipo === 'elegir') await page.evaluate(`[...document.querySelectorAll('.pregunta-tanda input')].find((i) => (i.value === ${J(e.ok[0])}) === ${bien}).click()`);
+  if (e.tipo === 'elegir') await page.evaluate(`[...document.querySelectorAll('.pregunta-tanda input')].find((i) => (i.value.replaceAll('\\u2060', '') === ${J(e.ok[0])}) === ${bien}).click()`);
   else if (e.tipo === 'escribir') await page.evaluate(`document.querySelector('#respuesta').value = ${J(bien ? e.ok[0] : 'zzz')}`);
   else for (const p of bien ? e.ok[0].replace(/[.?]$/, '').split(' ') : e.ok[0].replace(/[.?]$/, '').split(' ').reverse()) await page.evaluate(`[...document.querySelectorAll('.fichas button')].find((b) => b.textContent === ${J(p)}).click()`);
   await tocar('.pregunta-tanda [type=submit]');

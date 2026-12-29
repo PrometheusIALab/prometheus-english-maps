@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.49.0 · 29/12/2026 · B1-12 voz pasiva
+
+Nueva clase B1-12: voz pasiva en presente y pasado (be + participio), by, negativas y preguntas. Con esta clase B1 está completo (12 clases).
+
 ## 0.48.0 · 29/12/2026 · B1-11 gerundio o infinitivo
 
 Nueva clase B1-11: verbos con -ing (enjoy, finish, avoid…), verbos con to (want, decide, hope…), preposición y -ing, -ing como sujeto, like/love/hate y would like to.

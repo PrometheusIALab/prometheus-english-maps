@@ -13,19 +13,28 @@ const CANDIDATES = [process.env.CHROME_PATH,
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function launch() {
-  const bin = CANDIDATES.find((p) => p && existsSync(p));
-  if (!bin) throw new Error('No se encontró Chrome ni Edge. Indicá la ruta en CHROME_PATH.');
+/** Abre Chrome y espera su puerto hasta 30 s. En GitHub, con varias pruebas a la vez, a veces tarda más de 10 s. */
+async function arrancar(bin) {
   const dir = await mkdtemp(join(tmpdir(), 'pem-'));
   const proc = spawn(bin, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`,
     '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
   let port;
-  for (let i = 0; i < 100 && !port; i++) {
+  for (let i = 0; i < 300 && !port && proc.exitCode === null; i++) {
     await sleep(100);
     port = (await readFile(join(dir, 'DevToolsActivePort'), 'utf8').catch(() => '')).split('\n').slice(0, 2);
     if (port.length < 2) port = null;
   }
-  if (!port) { proc.kill(); throw new Error('Chrome no arrancó'); }
+  if (!port) proc.kill();
+  return { dir, proc, port };
+}
+
+export async function launch() {
+  const bin = CANDIDATES.find((p) => p && existsSync(p));
+  if (!bin) throw new Error('No se encontró Chrome ni Edge. Indicá la ruta en CHROME_PATH.');
+  // Un segundo intento antes de rendirse: la falla en GitHub es de arranque, no de las páginas.
+  let { dir, proc, port } = await arrancar(bin);
+  if (!port) { await rm(dir, { recursive: true, force: true }).catch(() => {}); ({ dir, proc, port } = await arrancar(bin)); }
+  if (!port) throw new Error('Chrome no arrancó');
   const ws = new WebSocket(`ws://127.0.0.1:${port[0]}${port[1]}`);
   await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
   let n = 0; const wait = new Map(); const subs = new Set();

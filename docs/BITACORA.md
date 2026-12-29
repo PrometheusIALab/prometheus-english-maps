@@ -1,5 +1,22 @@
 # Bitácora
 
+## 29/12/2026 · B1-12 voz pasiva, B1 completo (v0.49.0) · Claude (sesión en la nube)
+
+**Clase:** `src/clases/B1-12.js`, sobre el mapa B1-12. Ramas: `que`, `forma`, `presente`, `pasado`, `by`, `negpreg`. Con esta clase **B1 queda completo: 12 clases** (A1 18, A2 14, B1 12).
+
+**Decisiones**
+- El diálogo es en la Casa Histórica de Tucumán y solo afirma lo que está documentado: que ahí se firmó la Declaración de la Independencia en 1816, por representantes de las provincias.
+- Sin tabla de tiempos: sus nombres en español iban en columnas que llevan pronunciación.
+
+**Comprobado antes de publicar:** `npm test`, los 72 ejercicios bien y mal y sin desborde de 320 a 768 px.
+
+**Pruebas de navegador arregladas**
+- `test/practica.test.mjs` no encontraba la opción correcta de B1-11 «con -ing»: `build.mjs` pone un separador invisible después del guion y la prueba comparaba sin sacarlo. La app ya comparaba bien. Ahora la prueba lo ignora, igual que `tools/responder-clase.mjs`.
+- En GitHub, Chrome a veces tardaba más de 10 s en arrancar y fallaban todas las pruebas con «Chrome no arrancó» (pasó en 0f61d53, f75222d, 5a5e82e y 976ce3e). `tools/chrome.mjs` ahora espera hasta 30 s y prueba una segunda vez. Mientras esas versiones fallaron, Cloudflare no las publicó; esta versión publica todo lo anterior.
+
+**Prompt de continuidad**
+> Seguí con el nivel B2 de English Maps Trainer (repo PrometheusIALab/prometheus-english-maps, rama main). Leé `docs/HACER-UNA-CLASE.md` y esta bitácora. Empezá por B2-01 (`content/B2/B2-01-third-conditional.json`) y seguí hasta B2-10, una clase por versión, con el mismo formato que A1, A2 y B1: 6 ramas, 36 ejercicios, diálogo, 3 escrituras y pronunciación (`node tools/llenar-pronunciacion.mjs ID "palabra:pron …"`). Antes de la primera clase B2, sumá el bloque `/B2-*` en `src/_headers-practica`, igual que `/B1-*`. Cada clase: agregarla a `src/ramas-publicadas.json`, `npm test`, `node build.mjs`, `node tools/responder-clase.mjs ID` (tiene que dar «respuestas 72 []»), revisar a 320, 360, 390 y 768 px que nada desborde, bitácora con fecha, commit y push a main. Cuidados que aprendimos: nada de «a.m.», «5th» ni la letra «a» sola en frases en inglés (la ayuda de pronunciación lee palabras); las tablas solo con palabras cortas en las dos primeras columnas y nunca español en ellas; en huecos con contracción, la opción lleva el sujeto (*I’ll*); no repetir consignas dentro de una clase; *read* en pasado no se puede usar (una pronunciación por palabra). Inglés correcto y verificable; no enseñar estructuras que todavía no se vieron. Después siguen C1 (7) y C2 (5).
+
 ## 29/12/2026 · B1-11 gerundio o infinitivo (v0.48.0) · Claude (sesión en la nube)
 
 Se sumó B1-11 (gerundio o infinitivo) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras.
