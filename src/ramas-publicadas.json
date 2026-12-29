@@ -17,5 +17,6 @@
   "A1-16": ["antes", "plural", "ser", "muy", "contrario", "hambre"],
   "A1-17": ["numeros", "letras", "ordinales", "fecha", "hora", "cuarto"],
   "A1-18": ["nombre", "edad", "origen", "como", "tiene", "pelo"],
-  "A2-01": ["formas", "negativa", "pregunta", "habia", "nacer", "tener"]
+  "A2-01": ["formas", "negativa", "pregunta", "habia", "nacer", "tener"],
+  "A2-02": ["ed", "de", "ied", "doble", "suena", "cuando"]
 }

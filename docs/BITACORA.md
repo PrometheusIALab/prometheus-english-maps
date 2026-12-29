@@ -1,5 +1,18 @@
 # Bitácora
 
+## 29/12/2026 · Pasado regular: A2-02 (v0.24.0) · Claude (sesión en la nube)
+
+**Clase:** `src/clases/A2-02.js`, sobre el mapa A2-02. Ramas: `ed`, `de`, `ied`, `doble`, `suena`, `cuando`.
+
+**Decisiones**
+- *Travelled* y *traveled* valen las dos: el mapa trae solo la británica.
+- El diálogo no usa *did*: esa clase es la A2-04.
+- La pronunciación del pasado sigue la misma notación: worked «uérkt», wanted «uóntid».
+
+**Comprobado antes de publicar:** `npm test`, los 72 ejercicios bien y mal a 320 px y sin desborde de 320 a 768 px. Las suites de Chrome corren en GitHub antes de publicar.
+
+**Sigue:** A2-03, pasado irregular.
+
 ## 29/12/2026 · Primera clase de A2: *was / were* (v0.23.0) · Claude (sesión en la nube)
 
 **Clase:** `src/clases/A2-01.js`, sobre el mapa A2-01. Ramas: `formas`, `negativa`, `pregunta`, `habia`, `nacer`, `tener`. Ruta `/A2-*` sumada en `src/_headers-practica`.

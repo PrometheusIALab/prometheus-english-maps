@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.24.0 · 29/12/2026 · Pasado regular
+
+- Clase del pasado con *-ed* en `/A2-02/`: la regla general, los verbos que terminan en e, la y que pasa a i, la letra doble, cómo suena la -ed y *yesterday / last / ago*. Seis ramas y 36 ejercicios.
+
 ## 0.23.0 · 29/12/2026 · Primera clase de A2
 
 - Clase de *was / were* en `/A2-01/`: formas, negación, preguntas con respuesta corta, *there was / there were*, *be born* y hambre, frío y miedo con *be*. Seis ramas y 36 ejercicios.
