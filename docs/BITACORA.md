@@ -1,5 +1,13 @@
 # Bitácora
 
+## 29/12/2026 · Contraste del violeta de B2 (v0.51.1) · Claude (sesión en la nube)
+
+**Qué pasó:** la prueba de contraste falló en GitHub con B2-01 (eb53ff8): el nombre de la rama debajo de cada línea del diálogo (`.usa`) usaba el violeta de B2 (#7B5CE6) y daba 4,15 sobre el fondo oscuro, por debajo del 4,5 que pide WCAG AA. Esa versión y la siguiente no se publicaron.
+
+**Arreglo (aditivo):** `src/app.css` suma `--nivel-texto: #8F74EC` solo en `.B2`, y `.usa` usa `var(--nivel-texto, var(--nivel))`. Los otros niveles no cambian. Pasan las 78 pruebas de Chrome.
+
+**README:** los temas del Trainer ahora van separados por nivel (A2, B1, B2); antes B1 y B2 se sumaban a la lista de A2.
+
 ## 29/12/2026 · B2-02 estilo indirecto (v0.51.0) · Claude (sesión en la nube)
 
 Se sumó B2-02 (estilo indirecto) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. La tabla de tiempo y lugar se quitó porque desbordaba a 320 px; las palabras quedan en la explicación. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B2-03, preguntas en estilo indirecto.

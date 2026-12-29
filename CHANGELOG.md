@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.51.1 · 29/12/2026 · Contraste del violeta de B2
+
+El nombre de la rama debajo de cada línea del diálogo usa un violeta más claro en B2, para llegar al contraste WCAG AA; el README separa los temas por nivel.
+
 ## 0.51.0 · 29/12/2026 · B2-02 estilo indirecto
 
 Nueva clase B2-02: estilo indirecto (reported speech): el paso atrás de los tiempos, say o tell, palabras de tiempo y lugar, pronombres y cuándo no cambia nada.

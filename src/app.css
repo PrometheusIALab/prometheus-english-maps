@@ -12,7 +12,7 @@
 }
 /* Colores funcionales del Brand Book, en el mismo orden de niveles que usa el autor. */
 .A1 { --nivel: #22B573; } .A2 { --nivel: #2F7BEA; } .B1 { --nivel: #F59E0B; }
-.B2 { --nivel: #7B5CE6; --sobre-nivel: #fff; } .C1 { --nivel: #EF4469; } .C2 { --nivel: #0EB5D6; }
+.B2 { --nivel: #7B5CE6; --sobre-nivel: #fff; --nivel-texto: #8F74EC; } /* violeta más claro para texto sobre fondo oscuro (WCAG AA) */ .C1 { --nivel: #EF4469; } .C2 { --nivel: #0EB5D6; }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -258,7 +258,7 @@ td:last-child { color: var(--suave); font-weight: 400; }
 .dialogo { display: grid; gap: 1.1rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
 .dialogo li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0 .8rem; }
 .quien { color: var(--suave); font-size: .92rem; line-height: 1.65; }
-.usa { grid-column: 2; margin-top: .2rem; color: var(--nivel); font-size: .85rem; font-weight: 600; }
+.usa { grid-column: 2; margin-top: .2rem; color: var(--nivel-texto, var(--nivel)); font-size: .85rem; font-weight: 600; }
 #tanda { margin-top: 1rem; }
 .tanda, .tanda-menu { display: grid; gap: 1rem; justify-items: start; }
 .tanda { padding: 1rem; border: 1px solid var(--linea); border-radius: 12px; background: var(--mesa); }
