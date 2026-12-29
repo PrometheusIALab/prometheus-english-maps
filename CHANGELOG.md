@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.46.0 · 29/12/2026 · B1-09 oraciones de relativo
+
+Nueva clase B1-09: who, which, that, where, whose y cuándo se puede quitar el relativo.
+
 ## 0.45.0 · 29/12/2026 · B1-08 segundo condicional
 
 Nueva clase B1-08: segundo condicional (if + pasado, would/could), were, If I were you para aconsejar, negativas y preguntas, y cuándo usar el primero o el segundo.

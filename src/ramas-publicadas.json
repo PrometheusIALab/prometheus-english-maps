@@ -38,5 +38,6 @@
   "B1-05": ["forma", "negpreg", "momento", "interrumpe", "while", "historia"],
   "B1-06": ["ahora", "promesa", "plan", "pruebas", "cita", "negpreg"],
   "B1-07": ["que", "estructura", "orden", "negpreg", "unless", "ifwhen"],
-  "B1-08": ["que", "estructura", "were", "consejo", "negpreg", "cual"]
+  "B1-08": ["que", "estructura", "were", "consejo", "negpreg", "cual"],
+  "B1-09": ["who", "which", "that", "where", "whose", "quitar"]
 }

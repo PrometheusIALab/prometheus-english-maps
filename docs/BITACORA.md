@@ -1,5 +1,9 @@
 # Bitácora
 
+## 29/12/2026 · B1-09 oraciones de relativo (v0.46.0) · Claude (sesión en la nube)
+
+Se sumó B1-09 (oraciones de relativo) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B1-10, used to.
+
 ## 29/12/2026 · B1-08 segundo condicional (v0.45.0) · Claude (sesión en la nube)
 
 Se sumó B1-08 (segundo condicional) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras.
