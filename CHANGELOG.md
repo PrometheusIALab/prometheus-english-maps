@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.53.0 · 29/12/2026 · B2-04 pasiva avanzada
+
+Nueva clase B2-04: pasiva en todos los tiempos, con modales, have/get algo done, it is said that / he is said to be, pasiva con -ing y con to, y preguntas.
+
 ## 0.52.0 · 29/12/2026 · B2-03 preguntas y órdenes indirectas
 
 Nueva clase B2-03: preguntas en estilo indirecto (where I lived, if I was ready), órdenes y pedidos con to, verbos para contar (offer, remind, suggest, admit) y preguntas amables.
