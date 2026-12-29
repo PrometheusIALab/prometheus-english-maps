@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.36.0 · 29/12/2026 · A2-13 pronombres
+
+Nueva clase A2-13: me/him/us/them, dónde van, mine/yours/hers/ours/theirs, my o mine, whose y su/suyo según el dueño.
+
 ## 0.35.0 · 29/12/2026 · A2-12 adverbios de modo
 
 Nueva clase A2-12: adverbios de modo (-ly, y→ily, -le→ly, well/fast/hard/late, dónde van, adjetivo con be/look/feel).
