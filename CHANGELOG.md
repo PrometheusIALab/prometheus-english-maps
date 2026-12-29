@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.58.0 · 29/12/2026 · B2-09 phrasal verbs
+
+Nueva clase B2-09: phrasal verbs: qué son, separables, pronombre en el medio, inseparables, sin objeto, de tres palabras y sus equivalentes formales.
+
 ## 0.57.0 · 29/12/2026 · B2-08 wish / if only
 
 Nueva clase B2-08: wish e if only para el presente (pasado simple) y el pasado (past perfect), quejas con would, was o were, y la diferencia con hope.

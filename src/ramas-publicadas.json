@@ -50,5 +50,6 @@
   "B2-05": ["forma", "antes", "claves", "continuo", "simplecont", "consejo"],
   "B2-06": ["forma", "duracion", "huella", "negpreg", "simplecont", "estado"],
   "B2-07": ["certeza", "presente", "pasado", "ahora", "negar", "pistas"],
-  "B2-08": ["presente", "pasado", "quejas", "ifonly", "were", "hope"]
+  "B2-08": ["presente", "pasado", "quejas", "ifonly", "were", "hope"],
+  "B2-09": ["que", "separa", "pronombre", "inseparable", "sinobjeto", "tres"]
 }

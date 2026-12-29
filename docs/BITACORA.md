@@ -1,5 +1,9 @@
 # Bitácora
 
+## 29/12/2026 · B2-09 phrasal verbs (v0.58.0) · Claude (sesión en la nube)
+
+Se sumó B2-09 (phrasal verbs) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B2-10, conectores, y con ella B2 queda completo.
+
 ## 29/12/2026 · B2-08 wish / if only (v0.57.0) · Claude (sesión en la nube)
 
 Se sumó B2-08 (wish / if only) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. *I wish I was* se acepta como informal, con *were* como forma cuidada. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B2-09, phrasal verbs.
