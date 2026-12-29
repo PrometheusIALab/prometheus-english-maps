@@ -1,5 +1,17 @@
 # Bitácora
 
+## 29/12/2026 · Cantidades: A2-08 (v0.31.0) · Claude (sesión en la nube)
+
+**Clase:** `src/clases/A2-08.js`, sobre el mapa A2-08. Ramas: `contar`, `someany`, `muchmany`, `alot`, `how`, `poco`.
+
+**Decisiones**
+- Varias respuestas cuentan: *a lot of* o *lots of* donde también va *many*; *some* o *a bit of* donde va *a little*. *Much* en una afirmación da «casi»: es correcto, pero suena raro.
+- Incontables que confunden a los hispanohablantes: *information, advice, furniture, money*.
+
+**Comprobado antes de publicar:** `npm test`, los 72 ejercicios bien y mal a 320 px y sin desborde de 320 a 768 px. Las suites de Chrome corren en GitHub antes de publicar.
+
+**Sigue:** A2-09, *going to*.
+
 ## 29/12/2026 · Preposiciones de tiempo: A2-07 (v0.30.0) · Claude (sesión en la nube)
 
 **Clase:** `src/clases/A2-07.js`, sobre el mapa A2-07. Ramas: `at`, `on`, `in`, `partes`, `sin`, `preguntar`.

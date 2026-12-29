@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.31.0 · 29/12/2026 · Some, any, much, many
+
+- Clase de cantidades en `/A2-08/`: contables e incontables, *some / any*, *much / many*, *a lot of*, *how much / how many* y *a few / a little*. Seis ramas y 36 ejercicios.
+
 ## 0.30.0 · 29/12/2026 · Preposiciones de tiempo
 
 - Clase de *at, on, in* para el tiempo en `/A2-07/`: horas, días y fechas, meses y años, partes del día, cuándo no va preposición y cómo preguntar *What time…?* y *When…?*. Seis ramas y 36 ejercicios.
