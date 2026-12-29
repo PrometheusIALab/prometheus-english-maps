@@ -1,5 +1,17 @@
 # Bitácora
 
+## 29/12/2026 · Simple o continuous: A2-10 (v0.33.0) · Claude (sesión en la nube)
+
+**Clase:** `src/clases/A2-10.js`, sobre el mapa A2-10. Ramas: `siempre`, `ahora`, `pistas`, `temporal`, `hacer`, `estado`.
+
+**Decisiones**
+- *What do you do?* se enseña como «¿a qué te dedicás?», que es su uso más frecuente.
+- Tabla de palabras que ayudan reducida a tres filas: con más, desbordaba a 320 y 390 px.
+
+**Comprobado antes de publicar:** `npm test`, los 72 ejercicios bien y mal a 320 px y sin desborde de 320 a 768 px. Las suites de Chrome corren en GitHub antes de publicar.
+
+**Sigue:** A2-11, *must / have to*.
+
 ## 29/12/2026 · Going to: A2-09 (v0.32.0) · Claude (sesión en la nube)
 
 **Clase:** `src/clases/A2-09.js`, sobre el mapa A2-09. Ramas: `formas`, `planes`, `prediccion`, `negar`, `pregunta`, `corta`.

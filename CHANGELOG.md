@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.33.0 · 29/12/2026 · Simple o continuous
+
+- Clase de *present simple* frente a *present continuous* en `/A2-10/`: lo de siempre, lo de ahora, palabras que ayudan, lo permanente y lo temporal, *What do you do?* y *What are you doing?*, y los verbos de estado. Seis ramas y 36 ejercicios.
+
 ## 0.32.0 · 29/12/2026 · Going to
 
 - Clase de *going to* en `/A2-09/`: cómo se arma, planes, lo que se ve venir, negar, preguntar y respuestas cortas. Seis ramas y 36 ejercicios.
