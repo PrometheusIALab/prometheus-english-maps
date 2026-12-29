@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.64.0 · 29/12/2026 · C1-05 futuro avanzado
+
+Nueva clase C1-05: future continuous, future perfect, future perfect continuous, about to, on the point of, due to, was going to y would, y presente después de by the time, when y until.
+
 ## 0.63.0 · 29/12/2026 · C1-04 participle clauses
 
 Nueva clase C1-04: participle clauses con -ing (activa), participio (pasiva), having + participio, relativas reducidas y la regla del mismo sujeto.

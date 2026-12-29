@@ -56,5 +56,6 @@
   "C1-01": ["que", "adverbios", "sooner", "notonly", "condicional", "cuando"],
   "C1-02": ["que", "itwas", "what", "all", "cuando", "until"],
   "C1-03": ["ahora", "pasado", "unless", "provided", "hipotesis", "incase"],
-  "C1-04": ["que", "ing", "ed", "having", "relativas", "sujeto"]
+  "C1-04": ["que", "ing", "ed", "having", "relativas", "sujeto"],
+  "C1-05": ["continuo", "perfecto", "perfcont", "inminente", "pasado", "claves"]
 }
