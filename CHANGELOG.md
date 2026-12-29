@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.39.0 · 29/12/2026 · B1-02 already, yet, just, still
+
+Nueva clase B1-02: already, yet (negativa y pregunta), just, still y los «ya» del español (not… any more).
+
 ## 0.38.0 · 29/12/2026 · B1-01 present perfect
 
 Empieza B1: clase B1-01 present perfect para experiencias (have/has + participio, never, ever, been o gone, participios).
