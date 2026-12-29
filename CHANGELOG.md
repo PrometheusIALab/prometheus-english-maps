@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.41.0 · 29/12/2026 · B1-04 present perfect o pasado simple
+
+Nueva clase B1-04: cuándo va present perfect y cuándo pasado simple (tiempo terminado, sin fecha, noticia y detalles, When…?, this morning y la trampa del «fui» rioplatense).
+
 ## 0.40.0 · 29/12/2026 · B1-03 for / since
 
 Nueva clase B1-03: for y since con present perfect, How long…?, el error «I live here since…», negativas y la diferencia con ago.
