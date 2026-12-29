@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.34.0 · 29/12/2026 · A2-11 must / have to
+
+Nueva clase A2-11: must, have to, mustn't (prohibido), don't have to (no hace falta), preguntas y had to.
+
 ## 0.33.0 · 29/12/2026 · Simple o continuous
 
 - Clase de *present simple* frente a *present continuous* en `/A2-10/`: lo de siempre, lo de ahora, palabras que ayudan, lo permanente y lo temporal, *What do you do?* y *What are you doing?*, y los verbos de estado. Seis ramas y 36 ejercicios.
