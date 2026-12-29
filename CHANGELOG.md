@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.45.0 · 29/12/2026 · B1-08 segundo condicional
+
+Nueva clase B1-08: segundo condicional (if + pasado, would/could), were, If I were you para aconsejar, negativas y preguntas, y cuándo usar el primero o el segundo.
+
 ## 0.44.0 · 29/12/2026 · B1-07 primer condicional
 
 Nueva clase B1-07: primer condicional (if + presente, will), orden y coma, negativas y preguntas, unless y la diferencia entre if y when.

@@ -1,5 +1,13 @@
 # Bitácora
 
+## 29/12/2026 · B1-08 segundo condicional (v0.45.0) · Claude (sesión en la nube)
+
+Se sumó B1-08 (segundo condicional) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras.
+
+**Decisión:** *If I was* se acepta en los ejercicios de escribir, porque Cambridge y Oxford lo dan como uso informal; *were* es la forma que se enseña y la única en *If I were you*.
+
+Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B1-09, oraciones de relativo.
+
 ## 29/12/2026 · B1-07 primer condicional (v0.44.0) · Claude (sesión en la nube)
 
 Se sumó B1-07 (primer condicional) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B1-08, segundo condicional.
