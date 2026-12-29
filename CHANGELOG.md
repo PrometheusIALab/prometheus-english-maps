@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.54.0 · 29/12/2026 · B2-05 past perfect
+
+Nueva clase B2-05: past perfect (had + participio), lo que pasó antes, by the time y never… before, had been + -ing, simple o continuo y cuidados (had gone, before/after).
+
 ## 0.53.0 · 29/12/2026 · B2-04 pasiva avanzada
 
 Nueva clase B2-04: pasiva en todos los tiempos, con modales, have/get algo done, it is said that / he is said to be, pasiva con -ing y con to, y preguntas.

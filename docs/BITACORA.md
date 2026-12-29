@@ -1,5 +1,9 @@
 # Bitácora
 
+## 29/12/2026 · B2-05 past perfect (v0.54.0) · Claude (sesión en la nube)
+
+Se sumó B2-05 (past perfect) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Se aclara que con *before* o *after* el pasado simple también vale, como indican Cambridge y Oxford. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B2-06, present perfect continuous.
+
 ## 29/12/2026 · B2-04 pasiva avanzada (v0.53.0) · Claude (sesión en la nube)
 
 Se sumó B2-04 (pasiva avanzada) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. La tabla de tiempos se quitó porque desbordaba a 320 y 390 px. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue B2-05, past perfect.
