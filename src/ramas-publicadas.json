@@ -47,5 +47,6 @@
   "B2-02": ["cambia", "atras", "saytell", "tiempolugar", "pronombres", "nocambia"],
   "B2-03": ["wh", "sino", "ordenes", "pedidos", "verbos", "signo"],
   "B2-04": ["tiempos", "modales", "hecho", "dicen", "ingto", "cuando"],
-  "B2-05": ["forma", "antes", "claves", "continuo", "simplecont", "consejo"]
+  "B2-05": ["forma", "antes", "claves", "continuo", "simplecont", "consejo"],
+  "B2-06": ["forma", "duracion", "huella", "negpreg", "simplecont", "estado"]
 }

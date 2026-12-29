@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.55.0 · 29/12/2026 · B2-06 present perfect continuous
+
+Nueva clase B2-06: present perfect continuous (have been + -ing) para «llevo una hora…», lo que se nota ahora, negar y preguntar, simple o continuo y verbos de estado.
+
 ## 0.54.0 · 29/12/2026 · B2-05 past perfect
 
 Nueva clase B2-05: past perfect (had + participio), lo que pasó antes, by the time y never… before, had been + -ing, simple o continuo y cuidados (had gone, before/after).
