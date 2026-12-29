@@ -1,5 +1,9 @@
 # Bitácora
 
+## 29/12/2026 · C2-01 subjuntivo (v0.67.0) · Claude (sesión en la nube)
+
+Se sumó C2-01 (subjuntivo) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Es la primera clase de C2. Donde el inglés británico acepta should o el presente, los ejercicios de escribir también los aceptan. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue C2-02, elipsis y sustitución.
+
 ## 29/12/2026 · C1-07 pasado irreal: C1 completo (v0.66.0) · Claude (sesión en la nube)
 
 Se sumó C1-07 (pasado irreal) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras; C1 queda completo con 7 clases. En as if se aclara que al hablar también se oye el presente, y el ejercicio lo explica sin marcarlo como un error grave. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px.

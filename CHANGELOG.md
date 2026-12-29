@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.67.0 · 29/12/2026 · C2-01 subjuntivo
+
+Nueva clase C2-01, la primera de C2: subjuntivo con insist, demand, suggest y recommend that, adjetivos como essential y vital, el should británico, were to y were it not for, y fórmulas fijas como come what may.
+
 ## 0.66.0 · 29/12/2026 · C1-07 pasado irreal: C1 completo
 
 Nueva clase C1-07: pasado irreal con would rather, it’s (high) time, as if y as though, suppose, imagine y what if, y el past perfect para lo irreal en el pasado. Con ella C1 queda completo (7 clases).
