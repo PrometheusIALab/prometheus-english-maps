@@ -8,8 +8,8 @@ export default {
     {
       punto: 'que', titulo: '¿Qué es?', resumen: 'analyse → analysis',
       texto: ['La <b>nominalización</b> convierte una acción o una cualidad en un <b>sustantivo</b>: <b>analyse</b> → <b>analysis</b>, <b>fail</b> → <b>failure</b>, <b>accurate</b> → <b>accuracy</b>.', 'Así, la idea se vuelve una «cosa» de la que se puede hablar: <b>The analysis took weeks.</b> Es típico del registro formal.'],
-      cabezas: ['Verbo / adjetivo', 'Sustantivo'],
-      tabla: [['analyse', 'analysis'], ['fail', 'failure'], ['accurate', 'accuracy'], ['grow', 'growth']],
+      cabezas: ['Base', 'Nombre', 'Español'],
+      tabla: [['fail', 'failure', 'fracaso'], ['grow', 'growth', 'crecimiento'], ['close', 'closure', 'cierre'], ['decide', 'decision', 'decisión']],
       frases: [['The analysis of the data took weeks.', 'El análisis de los datos llevó semanas.'], ['The failure of the plan surprised everyone.', 'El fracaso del plan sorprendió a todos.'], ['The accuracy of the results is high.', 'La precisión de los resultados es alta.']],
       error: ['The analyse of the data took weeks.', 'The analysis of the data took weeks.'],
       guiada: { es: 'El crecimiento de la ciudad fue rápido.', q: 'The ___ of the city was rapid.', frase: 'The growth of the city was rapid.', ok: 'growth', ops: { growth: 'Sustantivo de <b>grow</b>: <b>growth</b>.', grow: 'Hace falta el sustantivo: <b>growth</b>.', growing: 'El sustantivo formal es <b>growth</b>.' } },
@@ -111,12 +111,12 @@ export default {
     { id: 'w3', es: 'Escribí una causa con «owing to».', modelo: 'Owing to the heavy rain, the concert was postponed.', trad: 'Debido a la lluvia intensa, el concierto se postergó.', mirar: ['Owing to + sustantivo.'] },
   ],
   pron: `a:a accidents:áksidents accuracy:ákiurasi accurate:ákiurat affected:aféktid an:an analyse:ánalais analysis:análisis and:and are:ar area:éria assess:asés assessment:asésment awareness:auéernes because:bicós between:bituíin bought:bot
-bridge:brich but:bat can:can cancelled:kánseld carried:kérid change:chéinch city:síti climate:kláimat closure:klóuyer committee:komíti complaints:kompléints complexity:kompléksiti concert:kónsert conclusion:konklúyon construction:konstrákshon
-contribution:kontribiúshon costs:kosts data:déita decision:disíyon decline:dikláin development:divélopment distinction:distínkshon don't:dóunt draw:dro drought:dráut economic:ikonómik economy:ikónomi everyone:évriuan examine:igsámin
-factory:fáktori fail:féil failure:féiliur fall:fol false:fols fell:fel fewer:fiúer fine:fáin for:for friend:frend gave:guéiv grew:gru grow:gróu growth:gróuz habits:jábits heavy:jévi her:jer high:jái i:ái ideas:aidías important:impórtant
-in:in increase:ínkriis is:is it:it law:lóo led:led less:les made:méid make:méik many:méni match:mach mistake:mistéik more:mor must:mast my:mái need:níid new:niu no:nóu noun:náun of:ov on:on options:ópshons out:áut overdo:ouverdú owing:óuin
-people:píipol plan:plan plant:plant poses:póusis postponed:postpóund poverty:póverti prices:práisis problem:práblem production:prodákshon project:próyekt quickly:kuíkli rain:réin rapid:rápid rapidly:rápidli reached:riicht realised:ríalaisd
-reported:ripórtid researchers:risérchers resulted:risáltid results:risálts rise:ráis rising:ráisin risks:risks rose:róus sales:séils say:séi science:sáians serious:síirias sharp:sharp sharply:shárpli she:shi simple:símpol so:sóu student:stiúdent
-study:stádi surprised:serpráisd survey:sérvei task:task team:tíim that:dat that's:dats the:de there:der they:déi this:dis threat:zret to:tu too:tu took:tuk town:táun traffic:tráfic try:trái two:tu underestimated:anderéstimeitid unemployment:animplóiment
-university:iunivérsiti urban:érban verbs:verbs vital:váital was:uós we:ui weeks:uíiks what:uát will:uíl wrote:róut years:íirs`,
+bridge:brich but:bat can:can cancelled:kánseld carried:kérid change:chéinch city:síti climate:kláimat close:klóus closure:klóuyer committee:komíti complaints:kompléints complexity:kompléksiti concert:kónsert conclusion:konklúyon construction:konstrákshon
+contribution:kontribiúshon costs:kosts data:déita decide:disáid decision:disíyon decline:dikláin development:divélopment distinction:distínkshon don't:dóunt draw:dro drought:dráut economic:ikonómik economy:ikónomi everyone:évriuan
+examine:igsámin factory:fáktori fail:féil failure:féiliur fall:fol false:fols fell:fel fewer:fiúer fine:fáin for:for friend:frend gave:guéiv grew:gru grow:gróu growth:gróuz habits:jábits heavy:jévi her:jer high:jái i:ái ideas:aidías
+important:impórtant in:in increase:ínkriis is:is it:it law:lóo led:led less:les made:méid make:méik many:méni match:mach mistake:mistéik more:mor must:mast my:mái need:níid new:niu no:nóu noun:náun of:ov on:on options:ópshons out:áut
+overdo:ouverdú owing:óuin people:píipol plan:plan plant:plant poses:póusis postponed:postpóund poverty:póverti prices:práisis problem:práblem production:prodákshon project:próyekt quickly:kuíkli rain:réin rapid:rápid rapidly:rápidli
+reached:riicht realised:ríalaisd reported:ripórtid researchers:risérchers resulted:risáltid results:risálts rise:ráis rising:ráisin risks:risks rose:róus sales:séils say:séi science:sáians serious:síirias sharp:sharp sharply:shárpli
+she:shi simple:símpol so:sóu student:stiúdent study:stádi surprised:serpráisd survey:sérvei task:task team:tíim that:dat that's:dats the:de there:der they:déi this:dis threat:zret to:tu too:tu took:tuk town:táun traffic:tráfic try:trái
+two:tu underestimated:anderéstimeitid unemployment:animplóiment university:iunivérsiti urban:érban verbs:verbs vital:váital was:uós we:ui weeks:uíiks what:uát will:uíl wrote:róut years:íirs`,
 };

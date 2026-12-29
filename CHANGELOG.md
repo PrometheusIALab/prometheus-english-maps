@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.71.1 · 29/12/2026 · Tabla de C2-05 con tres columnas
+
+La tabla de la primera rama de C2-05 mostraba una celda «undefined»: ahora tiene las tres columnas (base, nombre y español) y entra en 320 px. La comprobación de clases avisa si una tabla no tiene tres columnas.
+
 ## 0.71.0 · 29/12/2026 · C2-05 nominalización: todas las clases completas
 
 Nueva clase C2-05: nominalización (analyse → analysis), sufijos, de oración a frase nominal, colocaciones formales (carry out, reach, pose), causa y efecto (owing to, lead to, result in) y cómo no abusar. Con ella C2 queda completo y el Trainer tiene las 66 clases de A1 a C2.

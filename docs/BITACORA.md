@@ -1,5 +1,9 @@
 # Bitácora
 
+## 29/12/2026 · Arreglo de la tabla de C2-05 (v0.71.1) · Claude (sesión en la nube)
+
+Al revisar C2-05 en el sitio publicado apareció una celda «undefined» en la tabla de la primera rama, porque tenía dos columnas y la página dibuja tres. Se agregó la columna en español, se cambiaron filas para que entre en 320 px y se sumó a tools/clases.mjs un aviso para tablas que no tengan tres columnas. Las 66 clases pasan la comprobación.
+
 ## 29/12/2026 · C2-05 nominalización: todas las clases completas (v0.71.0) · Claude (sesión en la nube)
 
 Se sumó C2-05 (nominalización) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. C2 queda completo con 5 clases y el Trainer tiene las 66 clases de los 66 mapas: A1 18, A2 14, B1 12, B2 10, C1 7 y C2 5. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px.

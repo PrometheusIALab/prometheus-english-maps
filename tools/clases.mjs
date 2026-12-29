@@ -29,6 +29,8 @@ export function comprobarClase(c) {
     for (const m of Object.keys(e.errs || {})) if (corregir(e, m).texto !== e.errs[m]) mal(`${e.id}: el error previsto «${m}» no se reconoce`);
   }
   for (const e of c.escribir) if (!e.es || !e.modelo || !e.trad || !e.mirar?.length) mal(`${e.id} está incompleto`);
+  // La tabla de una rama se dibuja con tres columnas: con menos, aparece una celda «undefined».
+  for (const r of c.ramas) if (r.tabla && ((r.cabezas && r.cabezas.length !== 3) || r.tabla.some((f) => f.length !== 3))) mal(`la tabla de ${r.punto} necesita tres columnas`);
   const frases = [...c.ramas.flatMap((r) => [...(r.tabla || []).flatMap((f) => f.slice(0, 2)), ...r.frases.map((f) => f[0]), r.guiada.frase]),
     ...c.dialogo.lineas.map((l) => l[1]), ...c.ejercicios.map((e) => e.frase), ...c.escribir.map((e) => e.modelo), c.centro.en];
   const faltan = new Set(frases.flatMap((f) => pronunciar(c, f).faltan));
