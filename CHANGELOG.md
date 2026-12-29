@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.38.0 · 29/12/2026 · B1-01 present perfect
+
+Empieza B1: clase B1-01 present perfect para experiencias (have/has + participio, never, ever, been o gone, participios).
+
 ## 0.37.0 · 29/12/2026 · A2-14 de compras
 
 Nueva clase A2-14: dinero, cómo decir precios, How much is/are, I'd like, pagar by card / in cash y cheap/expensive. Con esta clase A2 está completo (14 clases).

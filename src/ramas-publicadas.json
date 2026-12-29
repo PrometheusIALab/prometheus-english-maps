@@ -30,5 +30,6 @@
   "A2-11": ["must", "haveto", "prohibido", "nohace", "pregunta", "pasado"],
   "A2-12": ["cual", "ly", "ily", "rebeldes", "lugar", "parece"],
   "A2-13": ["objeto", "donde", "mine", "mymine", "whose", "suyo"],
-  "A2-14": ["dinero", "precios", "cuanto", "pedir", "pagar", "caro"]
+  "A2-14": ["dinero", "precios", "cuanto", "pedir", "pagar", "caro"],
+  "B1-01": ["forma", "experiencia", "never", "ever", "beengone", "participio"]
 }

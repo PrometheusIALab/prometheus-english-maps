@@ -1,5 +1,17 @@
 # Bitácora
 
+## 29/12/2026 · B1-01 present perfect: experiencias (v0.38.0) · Claude (sesión en la nube)
+
+**Clase:** `src/clases/B1-01.js`, sobre el mapa B1-01. Ramas: `forma`, `experiencia`, `never`, `ever`, `beengone`, `participio`. Primera clase de B1: se sumó `/B1-*` en `src/_headers-practica`.
+
+**Decisiones**
+- Se aclara que en el Río de la Plata decimos «fui a Londres» y que en inglés, sin fecha, va el present perfect.
+- El diálogo no usa *yet* ni *already*, que llegan en B1-02.
+
+**Comprobado antes de publicar:** `npm test`, suites de Chrome, los 72 ejercicios bien y mal y sin desborde de 320 a 768 px.
+
+**Sigue:** B1-02, *already / yet / just*. El prompt de continuidad de v0.37.0 sigue valiendo.
+
 ## 29/12/2026 · A2-14 de compras y el dinero, A2 completo (v0.37.0) · Claude (sesión en la nube)
 
 **Clase:** `src/clases/A2-14.js`, sobre el mapa A2-14. Ramas: `dinero`, `precios`, `cuanto`, `pedir`, `pagar`, `caro`. Con esta clase **A2 queda completo: 14 clases**.
