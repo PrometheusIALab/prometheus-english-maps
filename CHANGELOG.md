@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.35.0 · 29/12/2026 · A2-12 adverbios de modo
+
+Nueva clase A2-12: adverbios de modo (-ly, y→ily, -le→ly, well/fast/hard/late, dónde van, adjetivo con be/look/feel).
+
 ## 0.34.0 · 29/12/2026 · A2-11 must / have to
 
 Nueva clase A2-11: must, have to, mustn't (prohibido), don't have to (no hace falta), preguntas y had to.

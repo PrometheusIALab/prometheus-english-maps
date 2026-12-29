@@ -1,5 +1,9 @@
 # Bitácora
 
+## 29/12/2026 · A2-12 adverbios de modo (v0.35.0) · Claude (sesión en la nube)
+
+Se sumó A2-12 (adverbios de modo) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px.
+
 ## 29/12/2026 · A2-11 must / have to (v0.34.0) · Claude (sesión en la nube)
 
 Se sumó A2-11 (must / have to) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px.
