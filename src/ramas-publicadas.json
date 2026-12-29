@@ -60,5 +60,6 @@
   "C1-05": ["continuo", "perfecto", "perfcont", "inminente", "pasado", "claves"],
   "C1-06": ["should", "need", "could", "might", "would", "forma"],
   "C1-07": ["que", "rather", "time", "asif", "suppose", "pasado"],
-  "C2-01": ["que", "mandativo", "adjetivos", "should", "were", "formulas"]
+  "C2-01": ["que", "mandativo", "adjetivos", "should", "were", "formulas"],
+  "C2-02": ["sonot", "doso", "one", "aux", "to", "neither"]
 }

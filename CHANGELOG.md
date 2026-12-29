@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.68.0 · 29/12/2026 · C2-02 elipsis y sustitución
+
+Nueva clase C2-02: so y not (I think so, I hope not), do so, one y ones, el auxiliar que queda, el to que queda, y so do I / neither can I.
+
 ## 0.67.0 · 29/12/2026 · C2-01 subjuntivo
 
 Nueva clase C2-01, la primera de C2: subjuntivo con insist, demand, suggest y recommend that, adjetivos como essential y vital, el should británico, were to y were it not for, y fórmulas fijas como come what may.

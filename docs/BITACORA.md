@@ -1,5 +1,9 @@
 # Bitácora
 
+## 29/12/2026 · C2-02 elipsis y sustitución (v0.68.0) · Claude (sesión en la nube)
+
+Se sumó C2-02 (elipsis y sustitución) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue C2-03, hedging y énfasis.
+
 ## 29/12/2026 · C2-01 subjuntivo (v0.67.0) · Claude (sesión en la nube)
 
 Se sumó C2-01 (subjuntivo) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Es la primera clase de C2. Donde el inglés británico acepta should o el presente, los ejercicios de escribir también los aceptan. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue C2-02, elipsis y sustitución.
