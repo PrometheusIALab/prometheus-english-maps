@@ -44,5 +44,6 @@
   "B1-11": ["ing", "to", "prep", "sujeto", "like", "truco"],
   "B1-12": ["que", "forma", "presente", "pasado", "by", "negpreg"],
   "B2-01": ["que", "forma", "negpreg", "could", "mixto", "contraccion"],
-  "B2-02": ["cambia", "atras", "saytell", "tiempolugar", "pronombres", "nocambia"]
+  "B2-02": ["cambia", "atras", "saytell", "tiempolugar", "pronombres", "nocambia"],
+  "B2-03": ["wh", "sino", "ordenes", "pedidos", "verbos", "signo"]
 }
