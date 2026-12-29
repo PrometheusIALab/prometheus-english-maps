@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.21.1 · 29/12/2026 · Licencia
+
+- Archivo LICENSE: todos los derechos reservados sobre la interfaz y las clases. Los mapas conservan CC BY 4.0. El pie lo aclara.
+
 ## 0.21.0 · 27/12/2026 · Clase de números y hora
 
 - Clase de números, fechas y la hora en `/A1-17/`: seis ramas y 36 ejercicios.

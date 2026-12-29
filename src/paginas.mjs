@@ -63,7 +63,7 @@ ${body}
 </main>
 <footer class="foot">
 <p>Mapas: oskarko, CC BY 4.0, con adaptaciones · <a href="/creditos/">Créditos</a></p>
-<p>Interfaz y desarrollo: <a href="https://prometheusialab.com">PrometheusIALab</a> · © 2026</p>
+<p>Interfaz y desarrollo: <a href="https://prometheusialab.com">PrometheusIALab</a> · © 2026. Todos los derechos reservados sobre la interfaz y las clases. Los mapas conservan su licencia.</p>
 </footer>
 <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
 </body>

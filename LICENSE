@@ -1,0 +1,19 @@
+Copyright (c) 2026 PrometheusIALab. Todos los derechos reservados sobre lo propio.
+
+QUÉ ES DE PROMETHEUSIALAB
+La interfaz, las clases interactivas (src/clases/), el código fuera de upstream/,
+el diseño y la marca PrometheusIALab. No pueden copiarse, modificarse,
+distribuirse ni venderse sin permiso escrito de PrometheusIALab, salvo lo que
+permiten los Términos de Servicio de GitHub para los repositorios públicos.
+
+QUÉ ES DE TERCEROS Y CONSERVA SU LICENCIA
+- Mapas, PDF, textos y las adaptaciones de esos materiales (content/, pdf/,
+  previews/): Óscar R. Garrucho (oskarko), CC BY 4.0. Ver
+  upstream/LICENSE-CONTENT.txt.
+- Validador de upstream/tools/: licencia MIT de su autor. Ver upstream/LICENSE.
+- Ilustraciones Twemoji: © Twitter, Inc. y colaboradores, CC BY 4.0.
+- Tipografías: SIL Open Font License 1.1.
+
+Este aviso no agrega restricciones a esos materiales. Usar los sitios
+https://english-maps.prometheusialab.com y
+https://english-maps-trainer.prometheusialab.com no requiere permiso.
