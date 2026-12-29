@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.69.0 · 29/12/2026 · C2-03 hedging y énfasis
+
+Nueva clase C2-03: matizar con seem, appear, tend, may, is likely to, arguably, roughly e is thought to, y reforzar con did, the very, herself, whatsoever, by far, highly y absolutely.
+
 ## 0.68.0 · 29/12/2026 · C2-02 elipsis y sustitución
 
 Nueva clase C2-02: so y not (I think so, I hope not), do so, one y ones, el auxiliar que queda, el to que queda, y so do I / neither can I.

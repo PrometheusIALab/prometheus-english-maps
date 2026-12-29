@@ -1,5 +1,9 @@
 # Bitácora
 
+## 29/12/2026 · C2-03 hedging y énfasis (v0.69.0) · Claude (sesión en la nube)
+
+Se sumó C2-03 (hedging y énfasis) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue C2-04, expresiones idiomáticas.
+
 ## 29/12/2026 · C2-02 elipsis y sustitución (v0.68.0) · Claude (sesión en la nube)
 
 Se sumó C2-02 (elipsis y sustitución) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue C2-03, hedging y énfasis.
