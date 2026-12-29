@@ -1,5 +1,11 @@
 # Bitácora
 
+## 29/12/2026 · C2-05 nominalización: todas las clases completas (v0.71.0) · Claude (sesión en la nube)
+
+Se sumó C2-05 (nominalización) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. C2 queda completo con 5 clases y el Trainer tiene las 66 clases de los 66 mapas: A1 18, A2 14, B1 12, B2 10, C1 7 y C2 5. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px.
+
+Prompt de continuidad: no quedan clases por crear. Si se retoma, lo útil es una revisión de contenido por nivel con alguien que enseñe inglés, mirar en el celular las clases de C1 y C2 (las más largas) y sumar ejercicios nuevos donde los alumnos fallen más. La rutina por clase y las trampas conocidas están en la entrada de v0.49.0.
+
 ## 29/12/2026 · C2-04 idioms (v0.70.0) · Claude (sesión en la nube)
 
 Se sumó C2-04 (idioms) con 6 ramas, 36 ejercicios, diálogo y 3 escrituras. Se eligieron idioms frecuentes con significado estable en los diccionarios; beat around the bush acepta también about, la forma británica. Probada: 72 respuestas correctas aceptadas y sin desborde de 320 a 768 px. Sigue C2-05, nominalización, la última clase.

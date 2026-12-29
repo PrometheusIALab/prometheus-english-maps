@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.71.0 · 29/12/2026 · C2-05 nominalización: todas las clases completas
+
+Nueva clase C2-05: nominalización (analyse → analysis), sufijos, de oración a frase nominal, colocaciones formales (carry out, reach, pose), causa y efecto (owing to, lead to, result in) y cómo no abusar. Con ella C2 queda completo y el Trainer tiene las 66 clases de A1 a C2.
+
 ## 0.70.0 · 29/12/2026 · C2-04 idioms
 
 Nueva clase C2-04: expresiones idiomáticas: qué son, qué parte cambia y cuál queda fija, registro, idioms por tema, trampas de traducción (an arm and a leg, it’s all Greek to me) y uso en la conversación.
